@@ -1,1229 +1,1199 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" class="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منصة مراجعة اللغة العربية | ملخص ص 5 - 102</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        cairo: ['Cairo', 'sans-serif'],
-                        tajawal: ['Tajawal', 'sans-serif'],
-                    }
-                }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مراجعة علم النقوش - المستوى السابع</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'Tajawal', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
             }
+          }
         }
-    </script>
-    <!-- Google Fonts: Cairo & Tajawal -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        body {
-            font-family: 'Tajawal', 'Cairo', sans-serif;
-            scroll-behavior: smooth;
-        }
-        h1, h2, h3, h4, .font-heading {
-            font-family: 'Cairo', sans-serif;
-        }
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 9999px;
-        }
-        .dark ::-webkit-scrollbar-thumb {
-            background: #475569;
-        }
-        .fade-in {
-            animation: fadeIn 0.22s ease-out forwards;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-    </style>
+      }
+    }
+  </script>
+  <!-- Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ltr-term {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: "Times New Roman", Georgia, system-ui, serif;
+      font-weight: 600;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #475569;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-slide {
+      animation: fadeSlide 0.25s ease-out forwards;
+    }
+    .circular-chart {
+      display: block;
+      max-width: 180px;
+      max-height: 180px;
+    }
+    .circle-bg {
+      fill: none;
+      stroke-width: 3.2;
+    }
+    .circle {
+      fill: none;
+      stroke-width: 3.2;
+      stroke-linecap: round;
+      transition: stroke-dasharray 0.8s ease-out;
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col lg:flex-row">
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-300 flex flex-col">
 
-    <!-- Mobile Top Header -->
-    <header class="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
-        <div class="flex items-center gap-2.5">
-            <button id="openSidebarBtn" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="فتح القائمة">
-                <i data-lucide="menu" class="w-6 h-6"></i>
-            </button>
-            <span class="font-heading font-bold text-lg text-indigo-600 dark:text-indigo-400">رفيق العربية</span>
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button onclick="goHome()" class="flex items-center gap-2.5 text-right group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-500 text-white flex items-center justify-center shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
         </div>
-        <button id="themeToggleMobile" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="تبديل المظهر">
-            <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
-            <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+        <div>
+          <h1 class="font-bold text-sm sm:text-lg leading-tight text-slate-900 dark:text-white">مراجعة علم النقوش - المستوى السابع</h1>
+          <p id="header-sub" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">كشكول م7 + أسئلة د. إبراهيم</p>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <!-- Timer -->
+        <div id="header-timer" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 cursor-pointer select-none" onclick="toggleTimerVisibility()" title="إخفاء/إظهار المؤقت">
+          <svg class="w-4 h-4 text-brand-600 dark:text-brand-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="timer-text" class="ltr-term tabular-nums">00:00</span>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 transition-colors border border-slate-200 dark:border-slate-700" aria-label="تبديل المظهر">
+          <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
         </button>
-    </header>
+      </div>
+    </div>
+  </header>
 
-    <!-- Mobile Sidebar Overlay -->
-    <div id="sidebarOverlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden lg:hidden"></div>
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
-    <!-- External Sidebar Navigation Panel -->
-    <aside id="sidebar" class="fixed lg:sticky top-0 right-0 z-50 h-screen w-72 bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 flex flex-col justify-between transform translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out shadow-xl lg:shadow-none">
-        <div class="p-5 flex flex-col h-full overflow-y-auto">
-            <!-- Brand -->
-            <div class="flex items-center justify-between mb-7">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-md">
-                        <i data-lucide="book-open-check" class="w-6 h-6"></i>
-                    </div>
-                    <div>
-                        <h1 class="font-heading font-extrabold text-lg leading-tight text-slate-900 dark:text-white">رفيق العربية</h1>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">ملخص ص 5 - 102</p>
-                    </div>
-                </div>
-                <button id="closeSidebarBtn" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="إغلاق القائمة">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
+    <!-- ==================== 1. DASHBOARD VIEW ==================== -->
+    <section id="view-dashboard" class="space-y-6 animate-fade-slide">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-l from-brand-700 via-brand-600 to-indigo-600 text-white p-6 sm:p-8 shadow-xl shadow-brand-600/15">
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div class="space-y-2.5 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold">
+              🏛️ كشكول م7 نقوش إبراهيم + أسئلة المحاضرات
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold leading-snug">
+              مراجعة علم النقوش - المستوى السابع
+            </h2>
+            <p class="text-brand-100 text-sm sm:text-base leading-relaxed">
+              منصة مراجعة واختبار شاملة تضم الـ 16 نقشًا وأسئلة الجزء الثاني كاملة، مع تمييز النقوش <strong>الهامة جدًا (4، 10، 11)</strong> والتنبيه على الاختلافات بين الكشكول وملف الأسئلة.
+            </p>
+          </div>
+          <div class="grid grid-cols-3 gap-3 shrink-0">
+            <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-3 sm:p-4 text-center border border-white/10">
+              <div id="stat-total-q" class="text-xl sm:text-2xl font-extrabold">--</div>
+              <div class="text-[11px] sm:text-xs text-brand-100">سؤال</div>
             </div>
-
-            <!-- Navigation Menu -->
-            <nav class="space-y-1.5 flex-1">
-                <p class="px-3 text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-2">القائمة الرئيسية</p>
-
-                <button data-view="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
-                    <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
-                    <span>الرئيسية (لوحة التحكم)</span>
-                </button>
-
-                <button data-view="ch1" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
-                    <i data-lucide="list-checks" class="w-5 h-5"></i>
-                    <span>الفصل الأول: قل ولا تقل</span>
-                    <span class="mr-auto text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">65</span>
-                </button>
-
-                <button data-view="ch2" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
-                    <i data-lucide="scale" class="w-5 h-5"></i>
-                    <span>الفصل الثاني: الفروق الدلالية</span>
-                    <span class="mr-auto text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">21</span>
-                </button>
-
-                <button data-view="summary" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
-                    <i data-lucide="table-2" class="w-5 h-5"></i>
-                    <span>الملخص الشامل</span>
-                    <span class="mr-auto text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">86</span>
-                </button>
-
-                <div class="pt-4 pb-2">
-                    <p class="px-3 text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">التدريب والاختبارات</p>
-                </div>
-
-                <button data-view="quiz-ch1" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
-                    <i data-lucide="help-circle" class="w-5 h-5"></i>
-                    <span>الأسئلة التفاعلية - ف1</span>
-                    <span class="mr-auto text-xs px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300">145</span>
-                </button>
-
-                <button data-view="quiz-ch2" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
-                    <i data-lucide="file-question" class="w-5 h-5"></i>
-                    <span>الأسئلة التفاعلية - ف2</span>
-                    <span class="mr-auto text-xs px-2 py-0.5 rounded-full bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300">45</span>
-                </button>
-
-                <button data-view="quiz-50" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
-                    <i data-lucide="shuffle" class="w-5 h-5"></i>
-                    <span>اختبار 50 سؤال عشوائي</span>
-                    <span class="mr-auto text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300">عشوائي</span>
-                </button>
-            </nav>
-
-            <!-- Footer / Theme Toggle Desktop -->
-            <div class="pt-4 mt-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
-                <button id="themeToggleDesktop" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors text-sm font-semibold">
-                    <span class="flex items-center gap-2.5">
-                        <i data-lucide="moon" class="w-4 h-4 dark:hidden text-indigo-600"></i>
-                        <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
-                        <span class="dark:hidden">الوضع الليلي</span>
-                        <span class="hidden dark:inline">الوضع النهاري</span>
-                    </span>
-                    <span class="w-9 h-5 rounded-full bg-slate-300 dark:bg-indigo-600 relative transition-colors">
-                        <span class="w-4 h-4 bg-white rounded-full absolute top-0.5 right-0.5 dark:right-auto dark:left-0.5 transition-all shadow-sm"></span>
-                    </span>
-                </button>
-                <p class="text-[11px] text-center text-slate-400 dark:text-slate-500">حفظ تلقائي للتقدم والنتائج</p>
+            <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-3 sm:p-4 text-center border border-white/10">
+              <div class="text-xl sm:text-2xl font-extrabold">16</div>
+              <div class="text-[11px] sm:text-xs text-brand-100">نقشًا</div>
             </div>
+            <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-3 sm:p-4 text-center border border-white/10">
+              <div id="best-score-badge" class="text-xl sm:text-2xl font-extrabold">--%</div>
+              <div class="text-[11px] sm:text-xs text-brand-100">أعلى درجة</div>
+            </div>
+          </div>
         </div>
-    </aside>
+        <div class="absolute -left-12 -bottom-12 w-48 h-48 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+        <div class="absolute right-1/3 -top-16 w-40 h-40 rounded-full bg-indigo-400/20 blur-2xl pointer-events-none"></div>
+      </div>
 
-    <!-- Main Content Area -->
-    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full">
+      <!-- Top 5 Priority + Topic Table -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- 5 Key Points -->
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <h3 class="font-bold text-base mb-3.5 flex items-center gap-2 text-slate-900 dark:text-white">
+            <span class="w-7 h-7 rounded-lg bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 flex items-center justify-center text-sm">⭐</span>
+            ابدأ بهذه الخمسة أولًا
+          </h3>
+          <ol class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+            <li class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+              <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span><strong>شواهد القبور:</strong> أكبر عدد أسئلة (29 سؤالًا – 26%).</span>
+            </li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+              <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span><strong>النقوش الإهدائية:</strong> ومعها نقش إيزيس (4) المكتوب عليه <span class="px-1.5 py-0.5 rounded bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 text-xs font-bold">هام جدًا</span>.</span>
+            </li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+              <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span><strong>الأسماء المقدسة:</strong> احفظ <span class="ltr-term">313م</span> و<span class="ltr-term">381م</span> وطرق الاختصار.</span>
+            </li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+              <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <span><strong>النقوش الجنائزية:</strong> العمر والطبقة ومعاني الكلمات.</span>
+            </li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+              <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">5</span>
+              <span><strong>النقوش الشرفية:</strong> الأسماء ومعاني الألقاب.</span>
+            </li>
+          </ol>
+          <div class="mt-3 p-3 rounded-xl bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-800/50 text-xs text-rose-800 dark:text-rose-200 font-semibold">
+            🔥 النقوش المكتوب عليها «هام جدًا» في ملف الأسئلة: النقوش <strong>4</strong> و <strong>10</strong> و <strong>11</strong>.
+          </div>
+        </div>
 
-        <!-- VIEW 1: DASHBOARD -->
-        <section id="view-dashboard" class="view-section fade-in space-y-6">
-            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-l from-indigo-700 via-indigo-600 to-violet-600 text-white p-6 sm:p-8 lg:p-10 shadow-lg">
-                <div class="relative z-10 max-w-2xl space-y-4">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold">
-                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                        مراجعة شاملة (ص 5 - 102)
-                    </span>
-                    <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight">
-                        أتقن قواعد «قل ولا تقل» والفروق الدلالية بسهولة
-                    </h2>
-                    <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
-                        جميع القواعد (65 + 21) وجميع الأسئلة التفاعلية (145 + 45 = 190 سؤالاً) في مكان واحد، مع اختبار عشوائي من 50 سؤالاً يتجدد في كل محاولة.
-                    </p>
-                    <div class="flex flex-wrap gap-3 pt-2">
-                        <button onclick="switchView('quiz-50')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-indigo-700 font-bold text-sm hover:bg-indigo-50 transition-all shadow-md">
-                            <i data-lucide="play" class="w-4 h-4"></i>
-                            ابدأ اختبار 50 سؤال عشوائي
-                        </button>
-                        <button onclick="switchView('summary')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white font-semibold text-sm transition-all">
-                            <i data-lucide="book-open" class="w-4 h-4"></i>
-                            الملخص الشامل
-                        </button>
-                    </div>
-                </div>
-                <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+        <!-- Topics Summary Table -->
+        <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <h3 class="font-bold text-base mb-3.5 flex items-center gap-2 text-slate-900 dark:text-white">
+            <span class="w-7 h-7 rounded-lg bg-brand-100 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center text-sm">📊</span>
+            ملخص جدول الموضوعات (من إجمالي أسئلة الملف)
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-right text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                  <th class="pb-2.5 font-bold">الموضوع</th>
+                  <th class="pb-2.5 font-bold text-center">الحجم</th>
+                  <th class="pb-2.5 font-bold">نوع السؤال المعتاد</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800/70">
+                <tr><td class="py-2 font-semibold">شواهد القبور</td><td class="py-2 text-center font-bold text-brand-600 dark:text-brand-400">29 (26%)</td><td class="py-2 text-slate-500 dark:text-slate-400">النوع، التاريخ، المكان، العمر، سبب الوفاة</td></tr>
+                <tr><td class="py-2 font-semibold">النقوش الإهدائية</td><td class="py-2 text-center font-bold text-brand-600 dark:text-brand-400">21 (19%)</td><td class="py-2 text-slate-500 dark:text-slate-400">النوع، التاريخ، المكان، معنى كلمة</td></tr>
+                <tr><td class="py-2 font-semibold">الأسماء المقدسة والمسيحية</td><td class="py-2 text-center font-bold text-brand-600 dark:text-brand-400">17 (15%)</td><td class="py-2 text-slate-500 dark:text-slate-400">تواريخ، أباطرة، طرق الاختصار</td></tr>
+                <tr><td class="py-2 font-semibold">النقوش الجنائزية</td><td class="py-2 text-center font-bold text-brand-600 dark:text-brand-400">13 (12%)</td><td class="py-2 text-slate-500 dark:text-slate-400">النوع، التاريخ، المكان، معنى كلمة</td></tr>
+                <tr><td class="py-2 font-semibold">النقوش الشرفية</td><td class="py-2 text-center font-bold text-brand-600 dark:text-brand-400">13 (12%)</td><td class="py-2 text-slate-500 dark:text-slate-400">النوع، التاريخ، المكان، معنى كلمة</td></tr>
+                <tr><td class="py-2 font-semibold">أدوات النشر</td><td class="py-2 text-center font-bold text-brand-600 dark:text-brand-400">8 (7%)</td><td class="py-2 text-slate-500 dark:text-slate-400">معنى كل قوس ورمز</td></tr>
+                <tr><td class="py-2 font-semibold">مقارنة النقوش والبردي</td><td class="py-2 text-center font-bold text-brand-600 dark:text-brand-400">7 (6%)</td><td class="py-2 text-slate-500 dark:text-slate-400">أوجه الشبه والاختلاف</td></tr>
+                <tr><td class="py-2 font-semibold">طرق التأريخ</td><td class="py-2 text-center font-bold text-brand-600 dark:text-brand-400">3 (3%)</td><td class="py-2 text-slate-500 dark:text-slate-400">التأريخ البطلمي والروماني</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exam Settings -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <h3 class="font-bold text-base mb-4 flex items-center gap-2 text-slate-800 dark:text-slate-100">
+          <svg class="w-5 h-5 text-brand-600 dark:text-brand-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+          </svg>
+          إعدادات الاختبار
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80">
+            <div>
+              <div class="font-semibold text-sm text-slate-800 dark:text-slate-100">التصحيح الفوري (وضع المذاكرة)</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">إظهار الإجابة والملاحظة فور الاختيار</div>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input id="opt-instant" type="checkbox" checked class="sr-only peer" />
+              <div class="w-11 h-6 bg-slate-300 rounded-full peer dark:bg-slate-700 peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-600"></div>
+            </label>
+          </div>
+          <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80">
+            <div>
+              <div class="font-semibold text-sm text-slate-800 dark:text-slate-100">خلط ترتيب الأسئلة</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">عرض الأسئلة بترتيب عشوائي</div>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input id="opt-shuffle-q" type="checkbox" class="sr-only peer" />
+              <div class="w-11 h-6 bg-slate-300 rounded-full peer dark:bg-slate-700 peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-600"></div>
+            </label>
+          </div>
+          <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80">
+            <div>
+              <div class="font-semibold text-sm text-slate-800 dark:text-slate-100">خلط الاختيارات</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">تغيير ترتيب (أ، ب، ج) عشوائيًا</div>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input id="opt-shuffle-o" type="checkbox" class="sr-only peer" />
+              <div class="w-11 h-6 bg-slate-300 rounded-full peer dark:bg-slate-700 peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-600"></div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Start -->
+      <div>
+        <h3 class="font-bold text-base sm:text-lg mb-3 text-slate-800 dark:text-slate-100">ابدأ الاختبار</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <button onclick="startExam('all')" class="text-right p-5 rounded-2xl bg-gradient-to-br from-brand-600 to-indigo-700 text-white shadow-lg shadow-brand-600/20 hover:shadow-xl hover:-translate-y-0.5 transition-all">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xl">🎯</span>
+              <span id="badge-all-count" class="text-xs font-bold bg-white/20 px-2.5 py-0.5 rounded-full">الكل</span>
+            </div>
+            <div class="font-bold text-base mb-1">الامتحان الشامل</div>
+            <div class="text-xs text-brand-100">الـ 16 نقشًا + الجزء الثاني</div>
+          </button>
+
+          <button onclick="startExam('important')" class="text-right p-5 rounded-2xl bg-gradient-to-br from-rose-600 to-orange-600 text-white shadow-lg shadow-rose-600/15 hover:shadow-xl hover:-translate-y-0.5 transition-all">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xl">🔥</span>
+              <span id="badge-imp-count" class="text-xs font-bold bg-white/20 px-2.5 py-0.5 rounded-full">هام جدًا</span>
+            </div>
+            <div class="font-bold text-base mb-1">النقوش الهامة جدًا</div>
+            <div class="text-xs text-rose-100">النقوش 4 و 10 و 11 فقط</div>
+          </button>
+
+          <button onclick="startExam('part1')" class="text-right p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-brand-400 dark:hover:border-brand-500 hover:-translate-y-0.5 transition-all">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xl">🏛️</span>
+              <span id="badge-p1-count" class="text-xs font-bold bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 px-2.5 py-0.5 rounded-full">الجزء 1</span>
+            </div>
+            <div class="font-bold text-base mb-1 text-slate-900 dark:text-white">الـ 16 نقشًا كاملة</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">كل أسئلة النقوش + الكشكول</div>
+          </button>
+
+          <button onclick="startExam('part2')" class="text-right p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-brand-400 dark:hover:border-brand-500 hover:-translate-y-0.5 transition-all">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xl">📚</span>
+              <span id="badge-p2-count" class="text-xs font-bold bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 px-2.5 py-0.5 rounded-full">الجزء 2</span>
+            </div>
+            <div class="font-bold text-base mb-1 text-slate-900 dark:text-white">باقي المعلومات</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">البردي، الأقواس، التأريخ، المقدسة</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sections Grid by Topic -->
+      <div>
+        <h3 class="font-bold text-base sm:text-lg mb-3 text-slate-800 dark:text-slate-100">التدريب حسب الموضوع</h3>
+        <div id="sections-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. EXAM VIEW ==================== -->
+    <section id="view-exam" class="hidden space-y-5 animate-fade-slide">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div class="flex items-center gap-2.5">
+            <button onclick="confirmExit()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors" title="العودة للرئيسية">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </button>
+            <div>
+              <h2 id="exam-title" class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">الامتحان الشامل</h2>
+              <p id="exam-mode-label" class="text-xs text-brand-600 dark:text-brand-400 font-semibold">وضع التصحيح الفوري</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleGridDrawer()" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-200 dark:border-slate-700">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+              </svg>
+              الأسئلة
+            </button>
+            <button onclick="finishExam()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">
+              إنهاء الامتحان
+            </button>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+            <span id="q-counter">سؤال 1 من 100</span>
+            <span id="answered-counter">تمت الإجابة على 0</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-gradient-to-l from-brand-500 to-indigo-600 rounded-full transition-all duration-300" style="width: 1%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-8 space-y-4">
+          <div id="question-card" class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm animate-fade-slide">
+            <!-- Badges -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="q-topic-badge" class="inline-flex items-center px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 text-xs font-bold">
+                  الموضوع
+                </span>
+                <span id="q-important-badge" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 text-xs font-extrabold">
+                  🔥 هام جدًا
+                </span>
+              </div>
+              <span id="q-ref-label" class="text-xs font-semibold text-slate-400 dark:text-slate-500">س 26</span>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
-                        <i data-lucide="list-checks" class="w-6 h-6"></i>
-                    </div>
-                    <div>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">قواعد الفصل الأول</p>
-                        <p class="font-heading text-2xl font-extrabold">65</p>
-                    </div>
-                </div>
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-violet-50 dark:bg-violet-950/60 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0">
-                        <i data-lucide="scale" class="w-6 h-6"></i>
-                    </div>
-                    <div>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">فروق الفصل الثاني</p>
-                        <p class="font-heading text-2xl font-extrabold">21</p>
-                    </div>
-                </div>
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-                        <i data-lucide="database" class="w-6 h-6"></i>
-                    </div>
-                    <div>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">إجمالي الأسئلة</p>
-                        <p class="font-heading text-2xl font-extrabold" id="statTotalQuestions">190</p>
-                    </div>
-                </div>
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
-                        <i data-lucide="trophy" class="w-6 h-6"></i>
-                    </div>
-                    <div>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">أفضل نتيجة (50)</p>
-                        <p class="font-heading text-2xl font-extrabold" id="statBestScore">--</p>
-                    </div>
-                </div>
+            <!-- Inscription Header -->
+            <div id="q-insc-header" class="hidden mb-4 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200"></div>
+
+            <!-- Question Text -->
+            <h3 id="q-text" class="text-lg sm:text-xl font-bold leading-relaxed text-slate-900 dark:text-white mb-6"></h3>
+
+            <!-- Options -->
+            <div id="q-options" class="space-y-3"></div>
+
+            <!-- Note Alert (if conflict between notes & questions) -->
+            <div id="q-note-box" class="hidden mt-5 p-3.5 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-300 dark:border-amber-800/60 text-amber-900 dark:text-amber-200 text-xs sm:text-sm flex items-start gap-2.5">
+              <span class="text-base shrink-0">⚠️</span>
+              <div>
+                <span class="font-bold">ملاحظة للمراجعة قبل الامتحان: </span>
+                <span id="q-note-text"></span>
+              </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <button onclick="switchView('quiz-ch1')" class="text-right group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 rounded-2xl p-5 transition-all shadow-sm">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
-                            <i data-lucide="help-circle" class="w-5 h-5"></i>
-                        </span>
-                        <i data-lucide="arrow-left" class="w-5 h-5 text-slate-400 group-hover:text-indigo-600"></i>
-                    </div>
-                    <h3 class="font-heading font-bold text-lg mb-1">أسئلة الفصل الأول (145)</h3>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">جمل ومعاني + أسئلة إضافية مع تصفية وشرح فوري.</p>
-                </button>
-                <button onclick="switchView('quiz-ch2')" class="text-right group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-violet-400 rounded-2xl p-5 transition-all shadow-sm">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="w-10 h-10 rounded-xl bg-violet-50 dark:bg-violet-950/60 text-violet-600 dark:text-violet-400 flex items-center justify-center">
-                            <i data-lucide="file-question" class="w-5 h-5"></i>
-                        </span>
-                        <i data-lucide="arrow-left" class="w-5 h-5 text-slate-400 group-hover:text-violet-600"></i>
-                    </div>
-                    <h3 class="font-heading font-bold text-lg mb-1">أسئلة الفصل الثاني (45)</h3>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">الفروق الدلالية ومعاني الألفاظ المتقاربة.</p>
-                </button>
-                <button onclick="switchView('quiz-50')" class="text-right group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-400 rounded-2xl p-5 transition-all shadow-sm">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-                            <i data-lucide="shuffle" class="w-5 h-5"></i>
-                        </span>
-                        <i data-lucide="arrow-left" class="w-5 h-5 text-slate-400 group-hover:text-emerald-600"></i>
-                    </div>
-                    <h3 class="font-heading font-bold text-lg mb-1">اختبار 50 سؤال عشوائي</h3>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">سحب عشوائي وخلط للخيارات مع مراجعة كاملة.</p>
-                </button>
+            <!-- Feedback Box -->
+            <div id="q-feedback" class="hidden mt-4 p-4 rounded-xl border text-sm flex flex-wrap items-center justify-between gap-2">
+              <div id="q-feedback-text" class="font-bold flex items-center gap-2"></div>
             </div>
-        </section>
+          </div>
 
-        <!-- VIEW 2: CHAPTER 1 RULES -->
-        <section id="view-ch1" class="view-section hidden fade-in space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <h2 class="font-heading text-2xl font-extrabold">الفصل الأول: قل ولا تقل (65 قاعدة)</h2>
-                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">ملخص قواعد الفصل الأول من ص 5 إلى 76</p>
-                </div>
-                <div class="relative w-full sm:w-80">
-                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
-                    <input type="text" id="searchCh1" placeholder="ابحث في قواعد الفصل الأول..." class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                </div>
+          <!-- Nav Buttons -->
+          <div class="flex items-center justify-between gap-3">
+            <button id="btn-prev" onclick="prevQuestion()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 font-bold text-sm hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+              السابق
+            </button>
+            <button id="btn-next" onclick="nextQuestion()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md shadow-brand-600/20 disabled:opacity-40 transition-all">
+              التالي
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Grid Navigator -->
+        <aside class="hidden lg:block lg:col-span-4 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm sticky top-24">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="font-bold text-sm text-slate-800 dark:text-slate-100">لوحة الأسئلة</h4>
+            <div class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>صحيح</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>خطأ</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span>مجاب</span>
             </div>
-            <div id="ch1Grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
-            <div id="ch1Empty" class="hidden text-center py-12 text-slate-500">لا توجد قواعد مطابقة لبحثك.</div>
-        </section>
+          </div>
+          <div id="question-grid" class="grid grid-cols-5 sm:grid-cols-6 gap-2 max-h-[60vh] overflow-y-auto p-1"></div>
+        </aside>
+      </div>
+    </section>
 
-        <!-- VIEW 3: CHAPTER 2 RULES -->
-        <section id="view-ch2" class="view-section hidden fade-in space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <h2 class="font-heading text-2xl font-extrabold">الفصل الثاني: الفروق الدلالية (21 فرقاً)</h2>
-                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">الفروق بين الألفاظ المتقاربة من ص 77 إلى 102</p>
-                </div>
-                <div class="relative w-full sm:w-80">
-                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
-                    <input type="text" id="searchCh2" placeholder="ابحث في فروق الفصل الثاني..." class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500">
-                </div>
+    <!-- Mobile Grid Modal -->
+    <div id="mobile-grid-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-white dark:bg-slate-900 w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 border border-slate-200 dark:border-slate-800 max-h-[80vh] flex flex-col">
+        <div class="flex items-center justify-between mb-4">
+          <h4 class="font-bold text-base text-slate-900 dark:text-white">لوحة التنقل بين الأسئلة</h4>
+          <button onclick="toggleGridDrawer()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div id="mobile-question-grid" class="grid grid-cols-6 gap-2 overflow-y-auto p-1 flex-1"></div>
+      </div>
+    </div>
+
+    <!-- Custom Confirm Modal -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white dark:bg-slate-900 w-full max-w-sm rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-2xl text-center space-y-4">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <div>
+          <h3 id="confirm-title" class="font-bold text-lg text-slate-900 dark:text-white mb-1">تأكيد</h3>
+          <p id="confirm-msg" class="text-sm text-slate-500 dark:text-slate-400">هل أنت متأكد من المغادرة؟</p>
+        </div>
+        <div class="flex items-center gap-3 pt-2">
+          <button onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-bold text-sm text-slate-700 dark:text-slate-200 transition-colors">إلغاء</button>
+          <button id="confirm-ok-btn" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 font-bold text-sm text-white transition-colors">نعم، متابعة</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 3. RESULTS VIEW ==================== -->
+    <section id="view-results" class="hidden space-y-6 animate-fade-slide">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-col md:flex-row items-center gap-8">
+          <div class="relative shrink-0">
+            <svg viewBox="0 0 36 36" class="circular-chart w-36 h-36 sm:w-44 sm:h-44">
+              <path class="circle-bg stroke-slate-200 dark:stroke-slate-800" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              <path id="result-circle" class="circle stroke-brand-600" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="result-percent" class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">0%</span>
+              <span id="result-grade-label" class="text-xs font-bold text-brand-600 dark:text-brand-400">ممتاز</span>
             </div>
-            <div id="ch2Grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-            <div id="ch2Empty" class="hidden text-center py-12 text-slate-500">لا توجد فروق مطابقة لبحثك.</div>
-        </section>
+          </div>
 
-        <!-- VIEW 4: SUMMARY TABLE -->
-        <section id="view-summary" class="view-section hidden fade-in space-y-6">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <div>
-                    <h2 class="font-heading text-2xl font-extrabold">الملخص الشامل (ص 5 - 102)</h2>
-                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">جدول مرجعي موحد مع بحث وتصفية فورية</p>
-                </div>
-                <div class="flex flex-col sm:flex-row gap-3">
-                    <div class="inline-flex rounded-xl bg-slate-200/70 dark:bg-slate-800 p-1 text-xs font-bold">
-                        <button data-filter="all" class="summary-filter-btn px-3 py-1.5 rounded-lg bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm">الكل (86)</button>
-                        <button data-filter="ch1" class="summary-filter-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300">ف1 (65)</button>
-                        <button data-filter="ch2" class="summary-filter-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300">ف2 (21)</button>
-                    </div>
-                    <div class="relative w-full sm:w-64">
-                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2"></i>
-                        <input type="text" id="searchSummary" placeholder="بحث سريع..." class="w-full pr-9 pl-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                    </div>
-                </div>
+          <div class="flex-1 text-center md:text-right space-y-4 w-full">
+            <div>
+              <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-1">انتهى الاختبار!</h2>
+              <p id="result-subtitle" class="text-sm text-slate-500 dark:text-slate-400"></p>
             </div>
-            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
-                <div class="overflow-x-auto">
-                    <table class="w-full text-right border-collapse">
-                        <thead>
-                            <tr class="bg-slate-100 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300">
-                                <th class="py-3.5 px-4 w-16">#</th>
-                                <th class="py-3.5 px-4 w-32">الفصل</th>
-                                <th class="py-3.5 px-4 w-56">الموضوع</th>
-                                <th class="py-3.5 px-4">الخلاصة</th>
-                            </tr>
-                        </thead>
-                        <tbody id="summaryTableBody" class="divide-y divide-slate-100 dark:divide-slate-800 text-sm"></tbody>
-                    </table>
-                </div>
+            <div class="grid grid-cols-3 gap-3">
+              <div class="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800/50">
+                <div id="res-correct" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">0</div>
+                <div class="text-xs font-bold text-emerald-700 dark:text-emerald-300">صحيحة</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-800/50">
+                <div id="res-wrong" class="text-2xl font-extrabold text-rose-600 dark:text-rose-400">0</div>
+                <div class="text-xs font-bold text-rose-700 dark:text-rose-300">خاطئة</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <div id="res-unanswered" class="text-2xl font-extrabold text-slate-600 dark:text-slate-300">0</div>
+                <div class="text-xs font-bold text-slate-500 dark:text-slate-400">غير مجاب</div>
+              </div>
             </div>
-        </section>
-
-        <!-- VIEW 5: QUIZ CHAPTER 1 -->
-        <section id="view-quiz-ch1" class="view-section hidden fade-in space-y-6">
-            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div>
-                        <h2 class="font-heading text-xl sm:text-2xl font-extrabold">الأسئلة التفاعلية - الفصل الأول (145 سؤالاً)</h2>
-                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">1-70 جمل، 71-100 معاني، 101-130 إضافية جمل، 131-145 إضافية معاني</p>
-                    </div>
-                    <div class="flex items-center gap-2.5 flex-wrap">
-                        <span class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 text-sm font-bold">صح: <span id="ch1CorrectCount">0</span></span>
-                        <span class="px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 text-sm font-bold">خطأ: <span id="ch1WrongCount">0</span></span>
-                        <button id="resetCh1QuizBtn" class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-semibold flex items-center gap-1.5">
-                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i> إعادة ضبط
-                        </button>
-                    </div>
-                </div>
-                <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
-                    <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-bold">
-                        <button data-ch1-filter="all" class="ch1-filter-btn px-3 py-1.5 rounded-lg bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm">الكل (145)</button>
-                        <button data-ch1-filter="grammar" class="ch1-filter-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300">جمل (100)</button>
-                        <button data-ch1-filter="meaning" class="ch1-filter-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300">معاني (45)</button>
-                    </div>
-                    <span id="ch1ProgressText" class="text-xs font-bold text-slate-500">0 / 145 مجاب</span>
-                </div>
-                <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
-                    <div id="ch1ProgressBar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
-                </div>
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-1">
+              <button id="btn-retry-wrong" onclick="retryWrongAnswers()" class="hidden px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold shadow-sm transition-colors">
+                إعادة الأسئلة الخاطئة فقط
+              </button>
+              <button onclick="goHome()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-sm transition-colors">
+                العودة للرئيسية
+              </button>
             </div>
-            <div id="ch1QuestionsContainer" class="space-y-4"></div>
-        </section>
+          </div>
+        </div>
+      </div>
 
-        <!-- VIEW 6: QUIZ CHAPTER 2 -->
-        <section id="view-quiz-ch2" class="view-section hidden fade-in space-y-6">
-            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div>
-                        <h2 class="font-heading text-xl sm:text-2xl font-extrabold">الأسئلة التفاعلية - الفصل الثاني (45 سؤالاً)</h2>
-                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">1-30 جمل الفروق الدلالية، 31-45 أسئلة المعاني</p>
-                    </div>
-                    <div class="flex items-center gap-2.5 flex-wrap">
-                        <span class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 text-sm font-bold">صح: <span id="ch2CorrectCount">0</span></span>
-                        <span class="px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 text-sm font-bold">خطأ: <span id="ch2WrongCount">0</span></span>
-                        <button id="resetCh2QuizBtn" class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-semibold flex items-center gap-1.5">
-                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i> إعادة ضبط
-                        </button>
-                    </div>
-                </div>
-                <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
-                    <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-bold">
-                        <button data-ch2-filter="all" class="ch2-filter-btn px-3 py-1.5 rounded-lg bg-white dark:bg-slate-700 text-violet-600 dark:text-violet-300 shadow-sm">الكل (45)</button>
-                        <button data-ch2-filter="grammar" class="ch2-filter-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300">جمل (30)</button>
-                        <button data-ch2-filter="meaning" class="ch2-filter-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300">معاني (15)</button>
-                    </div>
-                    <span id="ch2ProgressText" class="text-xs font-bold text-slate-500">0 / 45 مجاب</span>
-                </div>
-                <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
-                    <div id="ch2ProgressBar" class="h-full bg-violet-600 rounded-full transition-all duration-300" style="width: 0%"></div>
-                </div>
+      <!-- Topic Breakdown -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <h3 class="font-bold text-base mb-3 text-slate-900 dark:text-white">الدرجة لكل موضوع</h3>
+        <div id="topic-breakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </div>
+
+      <!-- Review List -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="font-bold text-lg text-slate-900 dark:text-white">مراجعة الإجابات</h3>
+          <div class="flex items-center gap-2 bg-white dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-slate-800">
+            <button onclick="filterReview('all')" id="filter-all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-600 text-white transition-colors">الكل</button>
+            <button onclick="filterReview('wrong')" id="filter-wrong" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">الخاطئة فقط</button>
+            <button onclick="filterReview('correct')" id="filter-correct" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">الصحيحة فقط</button>
+          </div>
+        </div>
+        <div id="review-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="py-5 text-center text-xs text-slate-400 dark:text-slate-500 border-t border-slate-200/70 dark:border-slate-800/70">
+    مراجعة علم النقوش - المستوى السابع (كشكول م7 نقوش إبراهيم + أسئلة د. إبراهيم فاينل)
+  </footer>
+
+  <!-- ==================== SCRIPT ==================== -->
+  <script>
+    // ---------- Topics ----------
+    const TOPICS = [
+      { id: 'tombstones', title: 'شواهد القبور', icon: '🪦' },
+      { id: 'dedicatory', title: 'النقوش الإهدائية', icon: '🪔' },
+      { id: 'sacred', title: 'الأسماء المقدسة والمسيحية', icon: '✝️' },
+      { id: 'funerary', title: 'النقوش الجنائزية', icon: '⚱️' },
+      { id: 'honorific', title: 'النقوش الشرفية', icon: '🏆' },
+      { id: 'tools', title: 'أدوات النشر', icon: 'Bracket' },
+      { id: 'papyrus', title: 'مقارنة النقوش والبردي', icon: '📜' },
+      { id: 'dating', title: 'طرق التأريخ', icon: '⏳' },
+    ];
+    TOPICS[5].icon = '🔤';
+
+    // ---------- Questions Data ----------
+    const QUESTIONS = [
+      // === (1) إهداء إلى أسكليبيوس وهيجيا ===
+      { id: '26', ref: 'س 26', part: 1, insc: '(1) إهداء إلى أسكليبيوس وهيجيا', topic: 'dedicatory', q: 'نوع النقش:', opts: ['شرفي', 'إهدائي', 'جنائزي'], ans: 1 },
+      { id: '27', ref: 'س 27', part: 1, insc: '(1) إهداء إلى أسكليبيوس وهيجيا', topic: 'dedicatory', q: 'تاريخه:', opts: ['القرن 4 ق.م', 'القرن 2 م', 'القرن 6 م'], ans: 0 },
+      { id: '28', ref: 'س 28', part: 1, insc: '(1) إهداء إلى أسكليبيوس وهيجيا', topic: 'dedicatory', q: 'مكانه:', opts: ['ساردس', 'الفيوم', 'ميلوس - اليونان'], ans: 2 },
+      { id: '29', ref: 'س 29', part: 1, insc: '(1) إهداء إلى أسكليبيوس وهيجيا', topic: 'dedicatory', q: 'كلمة <span class="ltr-term">εὐχαριστήριον</span> تشير إلى:', opts: ['معبد', 'الشكر والامتنان', 'المنقذ'], ans: 1 },
+
+      // === (2) إهداء إلى إيزيس ===
+      { id: '30', ref: 'س 30', part: 1, insc: '(2) إهداء إلى إيزيس', topic: 'dedicatory', q: 'نوع النقش:', opts: ['إهدائي', 'شاهد قبر', 'شرفي'], ans: 0 },
+      { id: '31', ref: 'س 31', part: 1, insc: '(2) إهداء إلى إيزيس', topic: 'dedicatory', q: 'تاريخه:', opts: ['34 م', 'القرن 4 ق.م', '51 ق.م'], ans: 2, note: 'س 31 مكتوب «القرن 51 ق.م»، والكشكول يقول 51 ق.م (سنة وليست قرنًا).' },
+      { id: '32', ref: 'س 32', part: 1, insc: '(2) إهداء إلى إيزيس', topic: 'dedicatory', q: 'مكانه:', opts: ['المنشأة', 'جزيرة فيلة (أسوان)', 'كانوبوس'], ans: 1 },
+      { id: '33', ref: 'س 33', part: 1, insc: '(2) إهداء إلى إيزيس', topic: 'dedicatory', q: 'كلمة <span class="ltr-term">Ἐρυθρᾶς</span> تشير إلى:', opts: ['البحر الأحمر', 'المحيط الهندي', 'النيل'], ans: 0 },
+      { id: '34', ref: 'س 34', part: 1, insc: '(2) إهداء إلى إيزيس', topic: 'dedicatory', q: 'كلمة <span class="ltr-term">Ἰνδικῆς</span> تشير إلى:', opts: ['البحر الأحمر', 'طيبة', 'المحيط الهندي'], ans: 2 },
+      { id: '35', ref: 'س 35', part: 1, insc: '(2) إهداء إلى إيزيس', topic: 'dedicatory', q: 'من ألقاب كاليماخوس:', opts: ['عضو مجلس الشورى', 'صهر الملك وحاكم إقليم طيبة', 'مراقب السوق'], ans: 1 },
+
+      // === (3) إهداء معبد ===
+      { id: '36', ref: 'س 36', part: 1, insc: '(3) إهداء معبد', topic: 'dedicatory', q: 'نوع النقش:', opts: ['جنائزي', 'شرفي', 'إهدائي'], ans: 2 },
+      { id: '37', ref: 'س 37', part: 1, insc: '(3) إهداء معبد', topic: 'dedicatory', q: 'تاريخه:', opts: ['القرن 3 ق.م (بطليموس الثالث)', 'القرن 1 م', 'القرن 4 م'], ans: 0 },
+      { id: '38', ref: 'س 38', part: 1, insc: '(3) إهداء معبد', topic: 'dedicatory', q: 'مكانه:', opts: ['أسوان', 'الفيوم', 'سوهاج'], ans: 1, note: 'الكشكول يكتب المكان «كانوبوس أبو قير - الفيوم»، وملف الأسئلة يكتب «الفيوم».' },
+      { id: '39', ref: 'س 39', part: 1, insc: '(3) إهداء معبد', topic: 'dedicatory', q: 'كلمة <span class="ltr-term">Ἰουδαῖοι</span> تشير إلى:', opts: ['اليونانيين', 'الرومان', 'اليهود'], ans: 2 },
+      { id: '40', ref: 'س 40', part: 1, insc: '(3) إهداء معبد', topic: 'dedicatory', q: 'كلمة <span class="ltr-term">προσευχήν</span> تشير إلى:', opts: ['معبد', 'مقبرة', 'مجلس'], ans: 0 },
+      { id: '41', ref: 'س 41', part: 1, insc: '(3) إهداء معبد', topic: 'dedicatory', q: 'يشير النقش إلى:', opts: ['ضعف السلطة', 'قوة السلطة الحاكمة', 'الاضطهاد'], ans: 1 },
+      { id: 'k3a', ref: 'كشكول', part: 1, insc: '(3) إهداء معبد', topic: 'dedicatory', q: 'كلمة <span class="ltr-term">γυναικός</span> تعني:', opts: ['أخت', 'ابنة', 'زوجة'], ans: 2 },
+      { id: 'k3b', ref: 'كشكول', part: 1, insc: '(3) إهداء معبد', topic: 'dedicatory', q: 'كلمة <span class="ltr-term">ἀδελφῆς</span> تعني:', opts: ['أخت', 'أم', 'ملكة'], ans: 0 },
+
+      // === (4) إهداء إلى إيزيس [هام جدًا] ===
+      { id: '42', ref: 'س 42', part: 1, insc: '(4) إهداء إلى إيزيس', important: true, topic: 'dedicatory', q: 'نوع النقش:', opts: ['شرفي', 'إهدائي', 'شاهد قبر'], ans: 1 },
+      { id: '43', ref: 'س 43', part: 1, insc: '(4) إهداء إلى إيزيس', important: true, topic: 'dedicatory', q: 'تاريخه:', opts: ['34/35 م', '51 ق.م', '117-137 م (هادريان)'], ans: 2, note: 'س 43 مكتوب في الأسئلة «ق.م»، والصحيح من الكشكول «م» (عصر هادريان 117-137 م).' },
+      { id: '44', ref: 'س 44', part: 1, insc: '(4) إهداء إلى إيزيس', important: true, topic: 'dedicatory', q: 'مكانه:', opts: ['المنشأة - سوهاج', 'الفيوم', 'روما'], ans: 0 },
+      { id: '45', ref: 'س 45', part: 1, insc: '(4) إهداء إلى إيزيس', important: true, topic: 'dedicatory', q: 'كلمة <span class="ltr-term">ἀνέθηκα</span> تشير إلى:', opts: ['أبني', 'أُكرّس / أنذر', 'أدفن'], ans: 1 },
+      { id: '46', ref: 'س 46', part: 1, insc: '(4) إهداء إلى إيزيس', important: true, topic: 'dedicatory', q: 'كلمة <span class="ltr-term">τέμενος</span> تشير إلى:', opts: ['قبر', 'مدينة', 'معبد'], ans: 2 },
+      { id: 'k4a', ref: 'كشكول', part: 1, insc: '(4) إهداء إلى إيزيس', important: true, topic: 'dedicatory', q: 'صاحب الإهداء:', opts: ['كيلسوس', 'سارابيون', 'ميناندروس'], ans: 0 },
+      { id: 'k4b', ref: 'كشكول', part: 1, insc: '(4) إهداء إلى إيزيس', important: true, topic: 'dedicatory', q: 'شيّد المدينة البطلمية:', opts: ['بطليموس الثالث', 'بطليموس الأول', 'هادريان'], ans: 1 },
+
+      // === (5) جنائزي لميناندروس ===
+      { id: '47', ref: 'س 47', part: 1, insc: '(5) جنائزي لميناندروس', topic: 'funerary', q: 'نوع النقش:', opts: ['إهدائي', 'شرفي', 'جنائزي'], ans: 2 },
+      { id: '48', ref: 'س 48', part: 1, insc: '(5) جنائزي لميناندروس', topic: 'funerary', q: 'تاريخه:', opts: ['القرن 2 م', 'القرن 4 ق.م', 'القرن 6 م'], ans: 0 },
+      { id: '49', ref: 'س 49', part: 1, insc: '(5) جنائزي لميناندروس', topic: 'funerary', q: 'مكانه:', opts: ['روما', 'ساردس - تركيا', 'ميلوس'], ans: 1 },
+      { id: '50', ref: 'س 50', part: 1, insc: '(5) جنائزي لميناندروس', topic: 'funerary', q: 'كلمة <span class="ltr-term">μνημεῖον</span> تشير إلى:', opts: ['معبد', 'تمثال', 'مقبرة'], ans: 2 },
+      { id: '51', ref: 'س 51', part: 1, insc: '(5) جنائزي لميناندروس', topic: 'funerary', q: 'كلمة <span class="ltr-term">συμβίῳ</span> تشير إلى:', opts: ['زوجة', 'ابنة', 'أم'], ans: 0 },
+      { id: 'k5a', ref: 'كشكول', part: 1, insc: '(5) جنائزي لميناندروس', topic: 'funerary', q: 'المعتق المذكور في النقش:', opts: ['أبولونيوس', 'أونيسيموس', 'كيلسوس'], ans: 1 },
+
+      // === (6) جنائزي لماركيلا ===
+      { id: '52', ref: 'س 52', part: 1, insc: '(6) جنائزي لماركيلا', topic: 'funerary', q: 'نوع النقش:', opts: ['شرفي', 'إهدائي', 'جنائزي'], ans: 2 },
+      { id: '53', ref: 'س 53', part: 1, insc: '(6) جنائزي لماركيلا', topic: 'funerary', q: 'تاريخه:', opts: ['القرن 3-4 م', 'القرن 1 ق.م', 'القرن 6 م'], ans: 0 },
+      { id: '54', ref: 'س 54', part: 1, insc: '(6) جنائزي لماركيلا', topic: 'funerary', q: 'مكانه:', opts: ['ساردس', 'روما - إيطاليا', 'الأناضول'], ans: 1 },
+      { id: 'k6a', ref: 'كشكول', part: 1, insc: '(6) جنائزي لماركيلا', topic: 'funerary', q: 'عمرها عند الوفاة:', opts: ['16', '28', '20 عامًا'], ans: 2 },
+      { id: 'k6b', ref: 'كشكول', part: 1, insc: '(6) جنائزي لماركيلا', topic: 'funerary', q: 'الذي كرس النقش:', opts: ['أمها', 'زوجها', 'أبوها'], ans: 0 },
+
+      // === (7) شاهد قبر ماركوس أولبيوس ===
+      { id: '55', ref: 'س 55', part: 1, insc: '(7) شاهد قبر ماركوس أولبيوس', topic: 'tombstones', q: 'نوع النقش:', opts: ['شرفي', 'شاهد قبر', 'إهدائي'], ans: 1 },
+      { id: '56', ref: 'س 56', part: 1, insc: '(7) شاهد قبر ماركوس أولبيوس', topic: 'tombstones', q: 'تاريخه:', opts: ['القرن 4 م', 'القرن 1 ق.م', 'القرن 2 م'], ans: 2 },
+      { id: '57', ref: 'س 57', part: 1, insc: '(7) شاهد قبر ماركوس أولبيوس', topic: 'tombstones', q: 'مكانه:', opts: ['روما - إيطاليا', 'مصر', 'اليونان'], ans: 0 },
+      { id: '58', ref: 'س 58', part: 1, insc: '(7) شاهد قبر ماركوس أولبيوس', topic: 'tombstones', q: 'العمر عند الوفاة:', opts: ['6 سنوات و9 أشهر', '9 سنوات و6 أشهر', '20 سنة'], ans: 1 },
+      { id: '59', ref: 'س 59', part: 1, insc: '(7) شاهد قبر ماركوس أولبيوس', topic: 'tombstones', q: 'سبب الوفاة:', opts: ['الولادة', 'المرض', 'الغرق (جرته الحوريات)'], ans: 2 },
+
+      // === (8) شرفي لبوبليكيوس نيكيفوروس ===
+      { id: '60', ref: 'س 60', part: 1, insc: '(8) شرفي لبوبليكيوس نيكيفوروس', topic: 'honorific', q: 'نوع النقش:', opts: ['شرفي', 'جنائزي', 'إهدائي'], ans: 0 },
+      { id: '61', ref: 'س 61', part: 1, insc: '(8) شرفي لبوبليكيوس نيكيفوروس', topic: 'honorific', q: 'تاريخه:', opts: ['القرن 4 م', 'القرن 2 م', 'القرن 3 ق.م'], ans: 1 },
+      { id: '62', ref: 'س 62', part: 1, insc: '(8) شرفي لبوبليكيوس نيكيفوروس', topic: 'honorific', q: 'مكانه:', opts: ['الفيوم', 'روما', 'ساردس - تركيا'], ans: 2 },
+      { id: '63', ref: 'س 63', part: 1, insc: '(8) شرفي لبوبليكيوس نيكيفوروس', topic: 'honorific', q: 'كلمة <span class="ltr-term">βουλήν</span> تشير إلى:', opts: ['مجلس الشورى', 'الجمعية الشعبية', 'السوق'], ans: 0 },
+      { id: '64', ref: 'س 64', part: 1, insc: '(8) شرفي لبوبليكيوس نيكيفوروس', topic: 'honorific', q: 'كلمة <span class="ltr-term">βουλευτήν</span> تشير إلى:', opts: ['مراقب السوق', 'عضو مجلس الشورى', 'ضابط الشرطة'], ans: 1 },
+
+      // === (9) شرفي لبوبليوس بترونيوس ===
+      { id: '65', ref: 'س 65', part: 1, insc: '(9) شرفي لبوبليوس بترونيوس', topic: 'honorific', q: 'نوع النقش:', opts: ['إهدائي', 'شاهد قبر', 'شرفي'], ans: 2 },
+      { id: '66', ref: 'س 66', part: 1, insc: '(9) شرفي لبوبليوس بترونيوس', topic: 'honorific', q: 'تاريخه:', opts: ['34/35 م', '51 ق.م', '313 م'], ans: 0 },
+      { id: '67', ref: 'س 67', part: 1, insc: '(9) شرفي لبوبليوس بترونيوس', topic: 'honorific', q: 'مكانه:', opts: ['ميلوس', 'ساردس - تركيا', 'أسوان'], ans: 1 },
+      { id: 'k9a', ref: 'كشكول', part: 1, insc: '(9) شرفي لبوبليوس بترونيوس', topic: 'honorific', q: 'كان حاكمًا للمرة:', opts: ['الثانية', 'الرابعة', 'السادسة'], ans: 2 },
+      { id: 'k9b', ref: 'كشكول', part: 1, insc: '(9) شرفي لبوبليوس بترونيوس', topic: 'honorific', q: 'كلمة <span class="ltr-term">εὐεργεσίας</span> تعني:', opts: ['الخير', 'النصر', 'الحزن'], ans: 0 },
+
+      // === (10) شاهد قبر [هام جدًا] ===
+      { id: '78', ref: 'س 78', part: 1, insc: '(10) شاهد قبر', important: true, topic: 'tombstones', q: 'نوع النقش:', opts: ['شرفي', 'شاهد قبر', 'إهدائي'], ans: 1 },
+      { id: '79', ref: 'س 79', part: 1, insc: '(10) شاهد قبر', important: true, topic: 'tombstones', q: 'تاريخه:', opts: ['القرن 2 م', 'القرن 4 م', 'القرن 6 م'], ans: 2 },
+      { id: '80', ref: 'س 80', part: 1, insc: '(10) شاهد قبر', important: true, topic: 'tombstones', q: 'مكانه:', opts: ['الفيوم', 'سوهاج', 'روما'], ans: 0 },
+      { id: '81', ref: 'س 81', part: 1, insc: '(10) شاهد قبر', important: true, topic: 'tombstones', q: 'كلمة <span class="ltr-term">κύριε</span> تشير إلى:', opts: ['اسم شهر', 'اسم مقدس', 'دورة زراعية'], ans: 1 },
+      { id: '82', ref: 'س 82', part: 1, insc: '(10) شاهد قبر', important: true, topic: 'tombstones', q: 'يشير إلى:', opts: ['اسم مقدس', 'اسم شخص', 'شهر مصري'], ans: 2 },
+      { id: '83', ref: 'س 83', part: 1, insc: '(10) شاهد قبر', important: true, topic: 'tombstones', q: 'كلمة <span class="ltr-term">ἰνδικτιῶνος</span> تشير إلى:', opts: ['دورة زراعية', 'لقب إمبراطور', 'اسم مدينة'], ans: 0 },
+
+      // === (11) شاهد قبر [هام جدًا] ===
+      { id: '84', ref: 'س 84', part: 1, insc: '(11) شاهد قبر', important: true, topic: 'tombstones', q: 'نوع النقش:', opts: ['إهدائي', 'شرفي', 'شاهد قبر'], ans: 2 },
+      { id: '85', ref: 'س 85', part: 1, insc: '(11) شاهد قبر', important: true, topic: 'tombstones', q: 'تاريخه:', opts: ['القرن 4 م', 'القرن 1 م', 'القرن 2 ق.م'], ans: 0 },
+      { id: '86', ref: 'س 86', part: 1, insc: '(11) شاهد قبر', important: true, topic: 'tombstones', q: 'مكانه:', opts: ['تركيا', 'مصر', 'إيطاليا'], ans: 1 },
+      { id: '87', ref: 'س 87', part: 1, insc: '(11) شاهد قبر', important: true, topic: 'tombstones', q: 'يشير إلى:', opts: ['شهر مصري', 'حروف زائدة', 'اسم مقدس'], ans: 2 },
+
+      // === (12) شرفي لكوادراتوس ===
+      { id: '88', ref: 'س 88', part: 1, insc: '(12) شرفي لكوادراتوس', topic: 'honorific', q: 'نوع النقش:', opts: ['شرفي', 'جنائزي', 'إهدائي'], ans: 0 },
+      { id: '89', ref: 'س 89', part: 1, insc: '(12) شرفي لكوادراتوس', topic: 'honorific', q: 'تاريخه:', opts: ['القرن 4 م', 'القرن 1 م', 'القرن 6 م'], ans: 1 },
+      { id: '90', ref: 'س 90', part: 1, insc: '(12) شرفي لكوادراتوس', topic: 'honorific', q: 'مكانه:', opts: ['روما', 'الفيوم', 'ساردس - تركيا'], ans: 2 },
+      { id: '91', ref: 'س 91', part: 1, insc: '(12) شرفي لكوادراتوس', topic: 'honorific', q: 'كلمة <span class="ltr-term">σωτῆρα</span> تعني:', opts: ['المنقذ', 'المؤسس', 'الحاكم'], ans: 0 },
+      { id: '92', ref: 'س 92', part: 1, insc: '(12) شرفي لكوادراتوس', topic: 'honorific', q: 'كلمة <span class="ltr-term">κτίστην</span> تعني:', opts: ['المنقذ', 'المؤسس', 'العضو'], ans: 1 },
+
+      // === (13) جنائزي لهادريانوس ===
+      { id: '88d', ref: 'س 88 (مكرر)', part: 1, insc: '(13) جنائزي لهادريانوس', topic: 'funerary', q: 'نوع النقش:', opts: ['إهدائي', 'جنائزي', 'شرفي'], ans: 1 },
+      { id: '89d', ref: 'س 89 (مكرر)', part: 1, insc: '(13) جنائزي لهادريانوس', topic: 'funerary', q: 'تاريخه:', opts: ['القرن 6 م', 'القرن 1 ق.م', 'القرن 2 م'], ans: 2 },
+      { id: '90d', ref: 'س 90 (مكرر)', part: 1, insc: '(13) جنائزي لهادريانوس', topic: 'funerary', q: 'مكانه:', opts: ['ساردس - تركيا', 'روما', 'مصر'], ans: 0 },
+      { id: '91d', ref: 'س 91 (مكرر)', part: 1, insc: '(13) جنائزي لهادريانوس', topic: 'funerary', q: 'عبارة <span class="ltr-term">στολάτης ματρώνης</span> تشير إلى:', opts: ['طبقة العبيد', 'طبقة الفرسان', 'مجلس الشورى'], ans: 1 },
+      { id: '92d', ref: 'س 92 (مكرر)', part: 1, insc: '(13) جنائزي لهادريانوس', topic: 'funerary', q: 'العمر عند الوفاة:', opts: ['20', '28', '16 عامًا'], ans: 2 },
+
+      // === (14) شاهد قبر ديوس ===
+      { id: '93', ref: 'س 93', part: 1, insc: '(14) شاهد قبر ديوس', topic: 'tombstones', q: 'نوع النقش:', opts: ['شاهد قبر', 'شرفي', 'إهدائي'], ans: 0 },
+      { id: '94', ref: 'س 94', part: 1, insc: '(14) شاهد قبر ديوس', topic: 'tombstones', q: 'تاريخه:', opts: ['القرن 4 ق.م', 'القرن 2 م', 'القرن 6 م'], ans: 1 },
+      { id: '95', ref: 'س 95', part: 1, insc: '(14) شاهد قبر ديوس', topic: 'tombstones', q: 'مكانه:', opts: ['الفيوم', 'ميلوس', 'الأناضول - تركيا'], ans: 2 },
+      { id: '96', ref: 'س 96', part: 1, insc: '(14) شاهد قبر ديوس', topic: 'tombstones', q: 'العمر عند الوفاة:', opts: ['28 عامًا', '16', '20'], ans: 0 },
+
+      // === (15) شاهد قبر كارفينيا ===
+      { id: '97', ref: 'س 97', part: 1, insc: '(15) شاهد قبر كارفينيا', topic: 'tombstones', q: 'نوع النقش:', opts: ['إهدائي', 'شاهد قبر', 'شرفي'], ans: 1 },
+      { id: '98', ref: 'س 98', part: 1, insc: '(15) شاهد قبر كارفينيا', topic: 'tombstones', q: 'تاريخه:', opts: ['القرن 4 م', 'القرن 3 ق.م', 'القرن 1 م'], ans: 2 },
+      { id: '99', ref: 'س 99', part: 1, insc: '(15) شاهد قبر كارفينيا', topic: 'tombstones', q: 'مكانه:', opts: ['روما - إيطاليا', 'ساردس', 'أسوان'], ans: 0 },
+      { id: '100', ref: 'س 100', part: 1, insc: '(15) شاهد قبر كارفينيا', topic: 'tombstones', q: 'كلمة <span class="ltr-term">liberta</span> تشير إلى:', opts: ['الزوجة', 'العتيقة أو المحررة', 'الابنة'], ans: 1 },
+      { id: '101', ref: 'س 101', part: 1, insc: '(15) شاهد قبر كارفينيا', topic: 'tombstones', q: 'العمر عند الوفاة:', opts: ['9', '16', '20 عامًا'], ans: 2 },
+
+      // === (16) شاهد قبر يوليا دوناتا ===
+      { id: '97d', ref: 'س 97 (مكرر)', part: 1, insc: '(16) شاهد قبر يوليا دوناتا', topic: 'tombstones', q: 'نوع النقش:', opts: ['شاهد قبر', 'جنائزي يوناني', 'شرفي'], ans: 0 },
+      { id: '98d', ref: 'س 98 (مكرر)', part: 1, insc: '(16) شاهد قبر يوليا دوناتا', topic: 'tombstones', q: 'تاريخه:', opts: ['القرن 4 م', 'القرن 1 م', 'القرن 6 م'], ans: 1, note: 'الأسئلة تقول القرن 1 م، والكشكول يقول القرن الأول ق.م — اسأل الدكتور.' },
+      { id: '99d', ref: 'س 99 (مكرر)', part: 1, insc: '(16) شاهد قبر يوليا دوناتا', topic: 'tombstones', q: 'مكانه:', opts: ['الفيوم', 'ساردس', 'روما - إيطاليا'], ans: 2 },
+      { id: '101d', ref: 'س 101 (مكرر)', part: 1, insc: '(16) شاهد قبر يوليا دوناتا', topic: 'tombstones', q: 'سبب الوفاة:', opts: ['أثناء الولادة', 'الغرق', 'المرض'], ans: 0 },
+      { id: 'k16', ref: 'كشكول', part: 1, insc: '(16) شاهد قبر يوليا دوناتا', topic: 'tombstones', q: 'كلمة <span class="ltr-term">ossa</span> تعني:', opts: ['قبر', 'العظام', 'الروح'], ans: 1 },
+
+      // === الجزء الثاني: النقوش والبردي ===
+      { id: '1', ref: 'س 1', part: 2, topic: 'papyrus', q: 'النقوش والعملة والكتابات من مصادر دراسة الحضارات ضمن:', opts: ['العناصر الحديثة', 'العناصر القديمة', 'العناصر الشفوية'], ans: 1 },
+      { id: '2', ref: 'س 2', part: 2, topic: 'papyrus', q: 'تشترك النقوش مع البردي في:', opts: ['المادة', 'سهولة التلف', 'اللغة وأحوال المجتمع'], ans: 2 },
+      { id: '3', ref: 'س 3', part: 2, topic: 'papyrus', q: 'تُصنع النقوش من:', opts: ['الرخام والصخر', 'الورق', 'الخشب'], ans: 0 },
+      { id: '4', ref: 'س 4', part: 2, topic: 'papyrus', q: 'يُصنع البردي من:', opts: ['الصخر', 'الورق', 'الرخام'], ans: 1 },
+      { id: '13', ref: 'س 13', part: 2, topic: 'papyrus', q: 'من المقارنة بين البردي والنقوش:', opts: ['النقوش سهلة التلف', 'كلاهما صعب التلف', 'البردي أصدق لكنه سهل التلف'], ans: 2 },
+      { id: '14', ref: 'س 14', part: 2, topic: 'papyrus', q: 'كثرة ألقاب الحاكم تدل غالبًا على أن السلطة المركزية البطلمية:', opts: ['ضعيفة', 'قوية', 'مستقرة'], ans: 0 },
+      { id: '15', ref: 'س 15', part: 2, topic: 'papyrus', q: 'النقوش:', opts: ['تذكر كل شيء', 'لا تذكر كل شيء', 'تطابق البردي دائمًا'], ans: 1 },
+
+      // === الجزء الثاني: أدوات النشر ===
+      { id: '5', ref: 'س 5', part: 2, topic: 'tools', q: 'القوسان <span class="ltr-term">[ ]</span> يدلان على:', opts: ['حروف زائدة', 'اختصار', 'ثقب أو نقص في النص'], ans: 2 },
+      { id: '6', ref: 'س 6', part: 2, topic: 'tools', q: 'القوسان <span class="ltr-term">( )</span> يدلان على:', opts: ['اختصار أو رمز', 'خطأ مصحح', 'نقص'], ans: 0 },
+      { id: '7', ref: 'س 7', part: 2, topic: 'tools', q: 'القوسان <span class="ltr-term">&lt; &gt;</span> يدلان على:', opts: ['حروف زائدة', 'خطأ وتم تصحيحه', 'حروف غير مؤكدة'], ans: 1 },
+      { id: '8', ref: 'س 8', part: 2, topic: 'tools', q: 'القوسان <span class="ltr-term">{ }</span> يدلان على:', opts: ['ثقب', 'اختصار', 'حروف زائدة'], ans: 2 },
+      { id: '12', ref: 'س 12', part: 2, topic: 'tools', q: 'الحروف غير المتأكد منها يُعبر عنها بـ:', opts: ['نقط أسفل الحروف', 'خط فوقها', 'قوسين مربعين'], ans: 0 },
+
+      // === الجزء الثاني: التأريخ ===
+      { id: '16', ref: 'س 16', part: 2, topic: 'dating', q: 'من طرق تأريخ البردي والنقوش:', opts: ['شخصية معروفة فقط', 'الشخصية المعروفة والدورة الزراعية وطريقة الكتابة', 'طريقة الكتابة فقط'], ans: 1 },
+      { id: '17', ref: 'س 17', part: 2, topic: 'dating', q: 'يعتمد التأريخ البطلمي على:', opts: ['سنة القنصلية', 'الدورة الزراعية', 'لقب واسم الملك'], ans: 2 },
+      { id: '18', ref: 'س 18', part: 2, topic: 'dating', q: 'يعتمد التأريخ الروماني على:', opts: ['لقب الإمبراطور وسنة قنصلية الوالي', 'اسم الملك فقط', 'شكل الحجر'], ans: 0 },
+
+      // === الجزء الثاني: الأسماء المقدسة والمسيحية ===
+      { id: '19', ref: 'س 19', part: 2, topic: 'sacred', q: 'كُتبت الأسماء المقدسة مشفرة بسبب:', opts: ['ضيق الحجر', 'الاضطهادات والخوف من الانكشاف', 'الزخرفة'], ans: 1 },
+      { id: '20', ref: 'س 20', part: 2, topic: 'sacred', q: 'سُمّي عهد دقلديانوس (284-305م) عصر الشهداء بسبب أمره بـ:', opts: ['بناء المعابد', 'الاعتراف بالمسيحية', 'حرق الأناجيل'], ans: 2 },
+      { id: '21', ref: 'س 21', part: 2, topic: 'sacred', q: 'عدد الأسماء المقدسة:', opts: ['15', '10', '20'], ans: 0 },
+      { id: '22', ref: 'س 22', part: 2, topic: 'sacred', q: 'استمر التشفير حتى عهد:', opts: ['نيرون', 'قسطنطين', 'هادريان'], ans: 1 },
+      { id: '23', ref: 'س 23', part: 2, topic: 'sacred', q: 'في 313م اعترف قسطنطين بالمسيحية:', opts: ['ديانة رسمية وحيدة', 'ديانة محظورة', 'ديانة ضمن الأديان'], ans: 2 },
+      { id: '24', ref: 'س 24', part: 2, topic: 'sacred', q: 'في 381م جعل المسيحية ديانة رسمية:', opts: ['ثيودوسيوس', 'قسطنطين', 'دقلديانوس'], ans: 0 },
+      { id: '25', ref: 'س 25', part: 2, topic: 'sacred', q: 'كتابة <span class="ltr-term">Κύριος</span> كاملة تشير غالبًا إلى:', opts: ['القرن 1 م', 'أواخر القرن 4 أو أوائل 5', 'القرن 2 ق.م'], ans: 1 },
+      { id: '68', ref: 'س 68', part: 2, topic: 'sacred', q: 'الأسماء المقدسة نوع من:', opts: ['التأريخ', 'الزخرفة', 'الاختصار والتشفير'], ans: 2 },
+      { id: '69', ref: 'س 69', part: 2, topic: 'sacred', q: 'من طرق اختصارها:', opts: ['الأول والأخير، أو الأول والثاني، أو الأول والأوسط والأخير', 'الأخير فقط', 'حذف الأول'], ans: 0 },
+      { id: '70', ref: 'س 70', part: 2, topic: 'sacred', q: 'دخلت المسيحية مصر في القرن الأول على يد:', opts: ['قسطنطين', 'مار مرقس', 'ثيودوسيوس'], ans: 1 },
+      { id: '71', ref: 'س 71', part: 2, topic: 'sacred', q: 'بدأ الاضطهاد بنيرون، وبلغ أقصاه في عهد:', opts: ['قسطنطين', 'هادريان', 'دقلديانوس'], ans: 2, note: 'ملف الأسئلة كتب «قسطنطين»، لكن س 20 وس 72 يدلان على أن الصحيح هو «دقلديانوس».' },
+      { id: '72', ref: 'س 72', part: 2, topic: 'sacred', q: 'اضطهد دقلديانوس المسيحيين لأن ديانتهم تهدد:', opts: ['عبادة الإمبراطور', 'الزراعة', 'التجارة'], ans: 0 },
+      { id: '73', ref: 'س 73', part: 2, topic: 'sacred', q: 'من بنود المراسيم الثلاثة:', opts: ['بناء الكنائس', 'حرق الكتاب المقدس وهدم الكنائس وإلزام الناس بالسجود للإمبراطور أو تقديم القرابين', 'الاعتراف بالمسيحية'], ans: 1 },
+      { id: '74', ref: 'س 74', part: 2, topic: 'sacred', q: 'من أسباب محاربة الدين:', opts: ['قلة أتباعه', 'اختفاؤه', 'سرعة انتشاره'], ans: 2, note: 'صياغة س 74 الأصلية في الملف غير مفهومة؛ يُنصح بالسؤال عنها.' },
+      { id: '76', ref: 'س 76', part: 2, topic: 'sacred', q: 'في حالة الجر تُختصر <span class="ltr-term">Θεοῦ</span> و<span class="ltr-term">Κυρίου</span> إلى:', opts: ['ΘΥ (أو ΘΕ) و ΚΥ', 'Θ و Κ', 'ΘΝ و ΚΝ'], ans: 0 },
+      { id: '77', ref: 'س 77', part: 2, topic: 'sacred', q: 'ارتبط انتهاء الخوف بحلم قسطنطين ووصوله في:', opts: ['مايو 305 م', 'أكتوبر 312 م', 'يناير 381 م'], ans: 1 },
+    ];
+
+    const ARABIC_LETTERS = ['أ', 'ب', 'ج', 'د'];
+    const STORAGE_THEME = 'epigraphy_l7_theme';
+    const STORAGE_BEST = 'epigraphy_l7_best_score';
+
+    let state = {
+      examQuestions: [],
+      answers: {},
+      currentIndex: 0,
+      instantMode: true,
+      examTitle: '',
+      timerSeconds: 0,
+      timerInterval: null,
+      timerHidden: false,
+      lastWrongQuestions: [],
+    };
+
+    function init() {
+      const savedTheme = localStorage.getItem(STORAGE_THEME) || 'light';
+      document.documentElement.classList.toggle('dark', savedTheme === 'dark');
+
+      document.getElementById('stat-total-q').textContent = QUESTIONS.length;
+      document.getElementById('badge-all-count').textContent = `${QUESTIONS.length} سؤال`;
+      document.getElementById('badge-imp-count').textContent = `${QUESTIONS.filter(q => q.important).length} سؤال`;
+      document.getElementById('badge-p1-count').textContent = `${QUESTIONS.filter(q => q.part === 1).length} سؤال`;
+      document.getElementById('badge-p2-count').textContent = `${QUESTIONS.filter(q => q.part === 2).length} سؤال`;
+
+      updateBestScoreUI();
+      renderSectionsGrid();
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(STORAGE_THEME, isDark ? 'dark' : 'light');
+    }
+
+    function updateBestScoreUI() {
+      const best = localStorage.getItem(STORAGE_BEST);
+      document.getElementById('best-score-badge').textContent = best !== null ? `${best}%` : '--%';
+    }
+
+    function renderSectionsGrid() {
+      const grid = document.getElementById('sections-grid');
+      grid.innerHTML = TOPICS.map(t => {
+        const count = QUESTIONS.filter(q => q.topic === t.id).length;
+        return `
+          <button onclick="startExam('topic', '${t.id}')" class="text-right p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-brand-400 dark:hover:border-brand-500 hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between w-full">
+              <span class="text-2xl">${t.icon}</span>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${count} سؤال</span>
             </div>
-            <div id="ch2QuestionsContainer" class="space-y-4"></div>
-        </section>
+            <div class="font-bold text-sm text-slate-900 dark:text-white leading-snug">${t.title}</div>
+          </button>
+        `;
+      }).join('');
+    }
 
-        <!-- VIEW 7: RANDOM 50 QUESTION QUIZ -->
-        <section id="view-quiz-50" class="view-section hidden fade-in space-y-6">
-            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <h2 class="font-heading text-xl sm:text-2xl font-extrabold flex items-center gap-2">
-                        <i data-lucide="shuffle" class="w-6 h-6 text-indigo-600 dark:text-indigo-400"></i>
-                        اختبار 50 سؤالاً عشوائياً
-                    </h2>
-                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">سحب عشوائي لـ 50 سؤالاً من إجمالي 190 سؤالاً مع خلط الخيارات في كل محاولة</p>
-                </div>
-                <button id="startRandomQuizBtn" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition-all">
-                    <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-                    اختبار عشوائي جديد
-                </button>
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function switchView(viewId) {
+      ['view-dashboard', 'view-exam', 'view-results'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(viewId).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.timerSeconds = 0;
+      const el = document.getElementById('header-timer');
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      document.getElementById('timer-text').textContent = '00:00';
+      state.timerInterval = setInterval(() => {
+        state.timerSeconds++;
+        if (!state.timerHidden) {
+          const m = String(Math.floor(state.timerSeconds / 60)).padStart(2, '0');
+          const s = String(state.timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timer-text').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+      const el = document.getElementById('header-timer');
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function toggleTimerVisibility() {
+      state.timerHidden = !state.timerHidden;
+      const txt = document.getElementById('timer-text');
+      if (state.timerHidden) {
+        txt.textContent = '••:••';
+      } else {
+        const m = String(Math.floor(state.timerSeconds / 60)).padStart(2, '0');
+        const s = String(state.timerSeconds % 60).padStart(2, '0');
+        txt.textContent = `${m}:${s}`;
+      }
+    }
+
+    function startExam(type, topicId = null, customList = null) {
+      state.instantMode = document.getElementById('opt-instant').checked;
+      const shuffleQ = document.getElementById('opt-shuffle-q').checked;
+      const shuffleO = document.getElementById('opt-shuffle-o').checked;
+
+      let selected = [];
+      if (customList) {
+        selected = [...customList];
+        state.examTitle = 'إعادة الأسئلة الخاطئة فقط';
+      } else if (type === 'all') {
+        selected = [...QUESTIONS];
+        state.examTitle = 'الامتحان الشامل';
+      } else if (type === 'important') {
+        selected = QUESTIONS.filter(q => q.important);
+        state.examTitle = 'النقوش الهامة جدًا (4 و 10 و 11)';
+      } else if (type === 'part1') {
+        selected = QUESTIONS.filter(q => q.part === 1);
+        state.examTitle = 'الجزء الأول: الـ 16 نقشًا';
+      } else if (type === 'part2') {
+        selected = QUESTIONS.filter(q => q.part === 2);
+        state.examTitle = 'الجزء الثاني: باقي المعلومات';
+      } else if (type === 'topic') {
+        const t = TOPICS.find(item => item.id === topicId);
+        selected = QUESTIONS.filter(q => q.topic === topicId);
+        state.examTitle = t.title;
+      }
+
+      if (shuffleQ) selected = shuffleArray(selected);
+
+      state.examQuestions = selected.map(q => {
+        let displayOpts = q.opts.map((text, origIdx) => ({ text, origIdx }));
+        if (shuffleO) displayOpts = shuffleArray(displayOpts);
+        return { ...q, displayOpts };
+      });
+
+      state.answers = {};
+      state.currentIndex = 0;
+
+      document.getElementById('exam-title').textContent = state.examTitle;
+      document.getElementById('exam-mode-label').textContent = state.instantMode
+        ? 'وضع المذاكرة (التصحيح الفوري)'
+        : 'وضع الاختبار النهائي';
+
+      startTimer();
+      switchView('view-exam');
+      renderQuestion();
+      renderGrids();
+    }
+
+    function renderQuestion() {
+      const q = state.examQuestions[state.currentIndex];
+      const total = state.examQuestions.length;
+      const topic = TOPICS.find(t => t.id === q.topic);
+      const userAns = state.answers[state.currentIndex];
+      const isAnswered = userAns !== undefined;
+
+      document.getElementById('q-counter').textContent = `سؤال ${state.currentIndex + 1} من ${total}`;
+      document.getElementById('answered-counter').textContent = `تمت الإجابة على ${Object.keys(state.answers).length}`;
+      document.getElementById('progress-bar').style.width = `${((state.currentIndex + 1) / total) * 100}%`;
+
+      document.getElementById('q-topic-badge').textContent = topic ? topic.title : '';
+      document.getElementById('q-ref-label').textContent = q.ref;
+
+      const impBadge = document.getElementById('q-important-badge');
+      impBadge.classList.toggle('hidden', !q.important);
+
+      const inscHeader = document.getElementById('q-insc-header');
+      if (q.insc) {
+        inscHeader.textContent = `📜 ${q.insc}`;
+        inscHeader.classList.remove('hidden');
+      } else {
+        inscHeader.classList.add('hidden');
+      }
+
+      document.getElementById('q-text').innerHTML = q.q;
+
+      const optsContainer = document.getElementById('q-options');
+      optsContainer.innerHTML = q.displayOpts.map((opt, idx) => {
+        let classes = 'border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/50 hover:border-brand-400 dark:hover:border-brand-500 text-slate-800 dark:text-slate-100';
+        let letterClasses = 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+
+        if (state.instantMode && isAnswered) {
+          if (opt.origIdx === q.ans) {
+            classes = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/25 text-emerald-900 dark:text-emerald-100';
+            letterClasses = 'bg-emerald-500 text-white border-emerald-500';
+          } else if (opt.origIdx === userAns) {
+            classes = 'border-rose-500 bg-rose-50 dark:bg-rose-900/25 text-rose-900 dark:text-rose-100';
+            letterClasses = 'bg-rose-500 text-white border-rose-500';
+          } else {
+            classes = 'border-slate-200 dark:border-slate-800 bg-slate-50/30 dark:bg-slate-800/20 text-slate-400 dark:text-slate-500 opacity-75';
+          }
+        } else if (!state.instantMode && userAns === opt.origIdx) {
+          classes = 'border-brand-600 bg-brand-50 dark:bg-brand-900/30 text-brand-900 dark:text-brand-100 ring-1 ring-brand-500';
+          letterClasses = 'bg-brand-600 text-white border-brand-600';
+        }
+
+        const disabledAttr = (state.instantMode && isAnswered) ? 'disabled' : '';
+        return `
+          <button onclick="selectOption(${opt.origIdx})" ${disabledAttr}
+            class="w-full text-right p-3.5 sm:p-4 rounded-xl border-2 transition-all flex items-center gap-3.5 ${classes} ${disabledAttr ? 'cursor-default' : 'cursor-pointer active:scale-[0.99]'}">
+            <span class="w-8 h-8 rounded-lg border shrink-0 flex items-center justify-center font-bold text-sm ${letterClasses}">
+              ${ARABIC_LETTERS[idx]}
+            </span>
+            <span class="font-semibold text-sm sm:text-base leading-snug">${opt.text}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Note box
+      const noteBox = document.getElementById('q-note-box');
+      if (q.note) {
+        document.getElementById('q-note-text').textContent = q.note;
+        noteBox.classList.remove('hidden');
+      } else {
+        noteBox.classList.add('hidden');
+      }
+
+      // Feedback box
+      const fb = document.getElementById('q-feedback');
+      const fbText = document.getElementById('q-feedback-text');
+      if (state.instantMode && isAnswered) {
+        const isCorrect = userAns === q.ans;
+        fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-800', 'dark:bg-emerald-900/25', 'dark:border-emerald-800', 'dark:text-emerald-300', 'bg-rose-50', 'border-rose-300', 'text-rose-800', 'dark:bg-rose-900/25', 'dark:border-rose-800', 'dark:text-rose-300');
+        if (isCorrect) {
+          fb.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-800', 'dark:bg-emerald-900/25', 'dark:border-emerald-800', 'dark:text-emerald-300');
+          fbText.innerHTML = '✅ إجابة صحيحة! أحسنت';
+        } else {
+          fb.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-800', 'dark:bg-rose-900/25', 'dark:border-rose-800', 'dark:text-rose-300');
+          fbText.innerHTML = `❌ إجابة خاطئة — الصحيح: <span class="underline">${q.opts[q.ans]}</span>`;
+        }
+      } else {
+        fb.classList.add('hidden');
+      }
+
+      document.getElementById('btn-prev').disabled = state.currentIndex === 0;
+      const btnNext = document.getElementById('btn-next');
+      if (state.currentIndex === total - 1) {
+        btnNext.innerHTML = 'إنهاء الامتحان';
+        btnNext.onclick = finishExam;
+      } else {
+        btnNext.innerHTML = `التالي <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>`;
+        btnNext.onclick = nextQuestion;
+      }
+    }
+
+    function selectOption(origIdx) {
+      state.answers[state.currentIndex] = origIdx;
+      renderQuestion();
+      renderGrids();
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderQuestion();
+        renderGrids();
+      }
+    }
+
+    function nextQuestion() {
+      if (state.currentIndex < state.examQuestions.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+        renderGrids();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      state.currentIndex = idx;
+      renderQuestion();
+      renderGrids();
+      document.getElementById('mobile-grid-modal').classList.add('hidden');
+    }
+
+    function renderGrids() {
+      const html = state.examQuestions.map((q, idx) => {
+        const userAns = state.answers[idx];
+        const isCurrent = idx === state.currentIndex;
+        let style = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-transparent';
+
+        if (userAns !== undefined) {
+          if (state.instantMode) {
+            style = userAns === q.ans
+              ? 'bg-emerald-500 text-white border-emerald-500'
+              : 'bg-rose-500 text-white border-rose-500';
+          } else {
+            style = 'bg-brand-600 text-white border-brand-600';
+          }
+        }
+        if (isCurrent) {
+          style += ' ring-2 ring-offset-2 ring-brand-500 dark:ring-offset-slate-900';
+        }
+        return `<button onclick="jumpToQuestion(${idx})" class="h-9 rounded-lg text-xs font-bold border transition-all ${style}">${idx + 1}</button>`;
+      }).join('');
+
+      document.getElementById('question-grid').innerHTML = html;
+      document.getElementById('mobile-question-grid').innerHTML = html;
+    }
+
+    function toggleGridDrawer() {
+      document.getElementById('mobile-grid-modal').classList.toggle('hidden');
+    }
+
+    function openConfirmModal(title, msg, onOk) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-msg').textContent = msg;
+      document.getElementById('confirm-ok-btn').onclick = () => {
+        closeConfirmModal();
+        onOk();
+      };
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+    }
+
+    function confirmExit() {
+      openConfirmModal('العودة للرئيسية', 'هل تريد مغادرة الامتحان الحالي؟ سيتم فقدان التقدم غير المحفوظ.', goHome);
+    }
+
+    function goHome() {
+      stopTimer();
+      updateBestScoreUI();
+      switchView('view-dashboard');
+    }
+
+    function finishExam() {
+      stopTimer();
+      const total = state.examQuestions.length;
+      let correct = 0, wrong = 0, unanswered = 0;
+      state.lastWrongQuestions = [];
+      const topicStats = {};
+
+      state.examQuestions.forEach((q, idx) => {
+        if (!topicStats[q.topic]) topicStats[q.topic] = { total: 0, correct: 0 };
+        topicStats[q.topic].total++;
+
+        const ua = state.answers[idx];
+        if (ua === undefined) {
+          unanswered++;
+          state.lastWrongQuestions.push(QUESTIONS.find(item => item.id === q.id));
+        } else if (ua === q.ans) {
+          correct++;
+          topicStats[q.topic].correct++;
+        } else {
+          wrong++;
+          state.lastWrongQuestions.push(QUESTIONS.find(item => item.id === q.id));
+        }
+      });
+
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const prevBest = Number(localStorage.getItem(STORAGE_BEST) || 0);
+      if (pct > prevBest) {
+        localStorage.setItem(STORAGE_BEST, pct);
+      }
+
+      document.getElementById('result-percent').textContent = `${pct}%`;
+      document.getElementById('res-correct').textContent = correct;
+      document.getElementById('res-wrong').textContent = wrong;
+      document.getElementById('res-unanswered').textContent = unanswered;
+
+      const gradeEl = document.getElementById('result-grade-label');
+      const circle = document.getElementById('result-circle');
+      circle.setAttribute('stroke-dasharray', `${pct}, 100`);
+
+      if (pct >= 85) {
+        gradeEl.textContent = 'ممتاز 🌟';
+        circle.setAttribute('class', 'circle stroke-emerald-500');
+      } else if (pct >= 70) {
+        gradeEl.textContent = 'جيد جدًا 👍';
+        circle.setAttribute('class', 'circle stroke-brand-600');
+      } else if (pct >= 50) {
+        gradeEl.textContent = 'مقبول 💪';
+        circle.setAttribute('class', 'circle stroke-amber-500');
+      } else {
+        gradeEl.textContent = 'تحتاج مراجعة 📚';
+        circle.setAttribute('class', 'circle stroke-rose-500');
+      }
+
+      const m = String(Math.floor(state.timerSeconds / 60)).padStart(2, '0');
+      const s = String(state.timerSeconds % 60).padStart(2, '0');
+      document.getElementById('result-subtitle').textContent = `${state.examTitle} — الوقت المستغرق: ${m}:${s}`;
+
+      // Topic Breakdown UI
+      const bd = document.getElementById('topic-breakdown');
+      bd.innerHTML = Object.entries(topicStats).map(([tid, st]) => {
+        const t = TOPICS.find(item => item.id === tid);
+        const tp = Math.round((st.correct / st.total) * 100);
+        const barColor = tp >= 80 ? 'bg-emerald-500' : tp >= 50 ? 'bg-brand-600' : 'bg-rose-500';
+        return `
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70 space-y-2">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-slate-800 dark:text-slate-100">${t.icon} ${t.title}</span>
+              <span class="text-slate-600 dark:text-slate-300">${st.correct}/${st.total}</span>
             </div>
-
-            <div id="randomQuizActive" class="space-y-5">
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-3">
-                    <div class="flex flex-wrap items-center justify-between gap-3">
-                        <span class="text-sm font-bold">
-                            السؤال <span id="randCurrentIdx" class="text-indigo-600 dark:text-indigo-400">1</span> من 50
-                        </span>
-                        <div class="flex items-center gap-2.5">
-                            <span class="px-3 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 text-xs font-bold">صح: <span id="randCorrectCount">0</span></span>
-                            <span class="px-3 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 text-xs font-bold">خطأ: <span id="randWrongCount">0</span></span>
-                        </div>
-                    </div>
-                    <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
-                        <div id="randProgressBar" class="h-full bg-gradient-to-l from-indigo-500 to-violet-500 rounded-full transition-all duration-300" style="width: 2%"></div>
-                    </div>
-                </div>
-
-                <div id="randQuestionCard" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
-                    <div class="flex items-center justify-between">
-                        <span id="randQuestionBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">الفصل الأول</span>
-                        <span id="randQuestionType" class="text-xs font-semibold text-slate-400"></span>
-                    </div>
-                    <h3 id="randQuestionText" class="font-heading text-lg sm:text-xl font-bold leading-relaxed"></h3>
-                    <div id="randOptionsContainer" class="space-y-3"></div>
-                    <div id="randFeedbackBox" class="hidden rounded-2xl p-4 text-sm font-semibold"></div>
-                    <div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800 gap-3 flex-wrap">
-                        <button id="randPrevBtn" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-semibold disabled:opacity-40" disabled>السؤال السابق</button>
-                        <div class="flex items-center gap-2.5">
-                            <button id="randFinishBtn" class="px-4 py-2 rounded-xl bg-slate-800 dark:bg-slate-700 hover:bg-slate-900 text-white text-sm font-bold">إنهاء وعرض النتيجة</button>
-                            <button id="randNextBtn" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm">السؤال التالي</button>
-                        </div>
-                    </div>
-                </div>
+            <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+              <div class="h-full ${barColor} rounded-full" style="width:${tp}%"></div>
             </div>
+          </div>
+        `;
+      }).join('');
 
-            <div id="randomQuizResult" class="hidden space-y-6 fade-in">
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 text-center shadow-sm space-y-5">
-                    <div class="w-20 h-20 mx-auto rounded-full bg-indigo-50 dark:bg-indigo-950/60 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
-                        <i data-lucide="award" class="w-10 h-10"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-heading text-2xl sm:text-3xl font-extrabold">اكتمل الاختبار!</h3>
-                        <p id="resultGradeText" class="text-indigo-600 dark:text-indigo-400 font-bold text-lg mt-1"></p>
-                    </div>
-                    <div class="flex justify-center gap-6 py-4 flex-wrap">
-                        <div>
-                            <p class="text-xs text-slate-500 font-semibold">النسبة</p>
-                            <p id="resultPercentage" class="font-heading text-3xl font-extrabold">0%</p>
-                        </div>
-                        <div class="w-px bg-slate-200 dark:bg-slate-800"></div>
-                        <div>
-                            <p class="text-xs text-slate-500 font-semibold">صحيح</p>
-                            <p id="resultCorrect" class="font-heading text-3xl font-extrabold text-emerald-600">0</p>
-                        </div>
-                        <div class="w-px bg-slate-200 dark:bg-slate-800"></div>
-                        <div>
-                            <p class="text-xs text-slate-500 font-semibold">خطأ</p>
-                            <p id="resultWrong" class="font-heading text-3xl font-extrabold text-rose-600">0</p>
-                        </div>
-                    </div>
-                    <button onclick="startRandomQuiz()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md">
-                        <i data-lucide="shuffle" class="w-4 h-4"></i>
-                        إعادة الاختبار بأسئلة عشوائية جديدة
-                    </button>
-                </div>
+      const retryBtn = document.getElementById('btn-retry-wrong');
+      if (state.lastWrongQuestions.length > 0) {
+        retryBtn.classList.remove('hidden');
+        retryBtn.textContent = `إعادة الأسئلة الخاطئة فقط (${state.lastWrongQuestions.length})`;
+      } else {
+        retryBtn.classList.add('hidden');
+      }
 
-                <div id="wrongAnswersReview" class="space-y-4 hidden">
-                    <h4 class="font-heading text-xl font-bold flex items-center gap-2 text-rose-600 dark:text-rose-400">
-                        <i data-lucide="alert-circle" class="w-5 h-5"></i>
-                        مراجعة الإجابات الخاطئة وغير المجابة
-                    </h4>
-                    <div id="wrongAnswersList" class="space-y-3"></div>
-                </div>
+      switchView('view-results');
+      filterReview('all');
+    }
+
+    function retryWrongAnswers() {
+      if (state.lastWrongQuestions.length > 0) {
+        startExam('custom', null, state.lastWrongQuestions);
+      }
+    }
+
+    function filterReview(mode) {
+      ['all', 'wrong', 'correct'].forEach(m => {
+        const btn = document.getElementById(`filter-${m}`);
+        btn.className = m === mode
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-600 text-white transition-colors'
+          : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors';
+      });
+
+      const list = document.getElementById('review-list');
+      const items = state.examQuestions.map((q, idx) => {
+        const ua = state.answers[idx];
+        const isCorrect = ua === q.ans;
+        return { q, idx, ua, isCorrect };
+      }).filter(item => {
+        if (mode === 'correct') return item.isCorrect;
+        if (mode === 'wrong') return !item.isCorrect;
+        return true;
+      });
+
+      if (items.length === 0) {
+        list.innerHTML = `<div class="p-8 text-center rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-sm font-semibold">لا توجد أسئلة في هذا التصنيف.</div>`;
+        return;
+      }
+
+      list.innerHTML = items.map(({ q, ua, isCorrect }) => {
+        const borderClass = isCorrect ? 'border-emerald-200 dark:border-emerald-800/60' : 'border-rose-200 dark:border-rose-800/60';
+        const badge = isCorrect
+          ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">صحيحة</span>`
+          : `<span class="px-2.5 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 text-[11px] font-bold">${ua === undefined ? 'لم تُجب' : 'خاطئة'}</span>`;
+
+        return `
+          <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border ${borderClass} shadow-sm space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-slate-400">${q.ref}</span>
+                ${badge}
+                ${q.important ? `<span class="px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 text-[10px] font-extrabold">🔥 هام جدًا</span>` : ''}
+              </div>
+              ${q.insc ? `<span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">${q.insc}</span>` : ''}
             </div>
-        </section>
+            <div class="font-bold text-sm sm:text-base text-slate-900 dark:text-white leading-relaxed">${q.q}</div>
+            <div class="text-xs sm:text-sm space-y-1 pt-1">
+              <div class="text-emerald-700 dark:text-emerald-400 font-semibold">✅ الإجابة الصحيحة: ${q.opts[q.ans]}</div>
+              ${(!isCorrect && ua !== undefined) ? `<div class="text-rose-600 dark:text-rose-400 font-semibold">❌ إجابتك: ${q.opts[ua]}</div>` : ''}
+            </div>
+            ${q.note ? `<div class="text-xs p-2.5 rounded-lg bg-amber-50 dark:bg-amber-900/20 text-amber-800 dark:text-amber-200 border border-amber-200 dark:border-amber-800/50">⚠️ ${q.note}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
 
-    </main>
-
-    <script>
-        // ============================================================
-        // 1. CHAPTER 1 RULES (65)
-        // ============================================================
-        const chapter1Rules = [
-            { id: 1, title: "آسف على / لـ", desc: "«على» للحدث أو الخسارة، و«اللام» للشخص المعتذر له." },
-            { id: 2, title: "بعضهم البعض", desc: "قل: بعضهم مع بعض / بعضهم إلى بعض. وصيغة «تفاعل» تغني عن «البعض»." },
-            { id: 3, title: "أَكِفَّاء / أَكْفاء", desc: "أَكِفَّاء: جمع كفيف. أَكْفاء: جمع كفء (المؤهل)." },
-            { id: 4, title: "تقاعس", desc: "«تقاعس عن» لا «في»." },
-            { id: 5, title: "تم + المصدر", desc: "الأفضل الفعل المباشر: أُجريت الدراسة، لا: تم إجراء الدراسة." },
-            { id: 6, title: "اقتبس من / عن", desc: "«من»: أخذ مباشر من المصدر. «عن»: بواسطة أو رواية غير مباشرة." },
-            { id: 7, title: "المصاحبات اللفظية", desc: "اختيار الفعل الذي ألفه العرب مع الاسم." },
-            { id: 8, title: "اتخذ / أخذ قرارًا", desc: "الأفصح: اتخذ قرارًا. و«أخذ»: تناول، حيازة، تلقٍّ، بدء." },
-            { id: 9, title: "أولى اهتمامًا", desc: "الأفصح: أولى الأمر اهتمامًا، لا: أعطى اهتمامًا." },
-            { id: 10, title: "صنع نجاحًا", desc: "قل: حقق أو أحرز نجاحًا. «صنع» للإيجاد: صنع آلة، صنع المعروف." },
-            { id: 11, title: "اختلف", desc: "«في»: تباين الآراء. «مع»: مخالفة شخص. «على»: التنازع على شيء." },
-            { id: 12, title: "استهل / افتتح", desc: "استهل: بدء الكلام. افتتح: البدء الرسمي أو الفعلي." },
-            { id: 13, title: "رغب", desc: "«في»: طلب. «عن»: زهد وإعراض. «إلى»: تضرع." },
-            { id: 14, title: "موثق / موثوق", desc: "موثق: أُثبت بأدلة. موثوق: جدير بالثقة." },
-            { id: 15, title: "بضع / بضعة", desc: "من 3 إلى 9، وتخالف المعدود: بضعة أيام، بضع ليالٍ." },
-            { id: 16, title: "شك في / به", desc: "«في»: الأمر أو الخبر. «بـ»: الشخص." },
-            { id: 17, title: "حيث", desc: "للمكان، ولا تُستعمل للتعليل (قل: إذ أو لأن)." },
-            { id: 18, title: "أمس / بالأمس", desc: "أمس: اليوم السابق. الأمس: الماضي عمومًا." },
-            { id: 19, title: "زعم / تزعم", desc: "زعم: ادعى. تزعم: تولى الرئاسة." },
-            { id: 20, title: "استأثر / استأسر", desc: "استأثر: انفرد. استأسر: استسلم للأسر." },
-            { id: 21, title: "أثق", desc: "«أثق بك» لا «فيك»." },
-            { id: 22, title: "أثر في / على", desc: "«في»: تغيير داخلي. «على»: نتيجة خارجية." },
-            { id: 23, title: "تأمل / أَمَلَ", desc: "تأمل: أمعن النظر. أمل: رجا." },
-            { id: 24, title: "لعب تأثيرًا", desc: "قل: أثر تأثيرًا، أو كان له تأثير." },
-            { id: 25, title: "فاعلية / فعالية", desc: "فاعلية: تحقيق الأثر. فعالية: نشاط أو حدث." },
-            { id: 26, title: "مهم / هام", desc: "الأفصح: مهم." },
-            { id: 27, title: "قدم / ألقى كلمة", desc: "ألقى كلمةً أو محاضرة. وقدم طلبًا أو تقريرًا." },
-            { id: 28, title: "طرح / أثار قضية", desc: "طرح: عرضها للنقاش. أثار: حرّك الجدل حولها." },
-            { id: 29, title: "وصل / توصل", desc: "وصل: مجرد البلوغ. توصل: بعد بحث وجهد." },
-            { id: 30, title: "يواجه / يقابل", desc: "يواجه التحديات. ويقابل صديقه." },
-            { id: 31, title: "استطرد / تابع", desc: "تابع: واصل. استطرد: خرج عن الموضوع ثم عاد." },
-            { id: 32, title: "ترجح / تأرجح", desc: "ترجح: غلب أحد الطرفين. تأرجح: تذبذب." },
-            { id: 33, title: "يتناول / يغطي", desc: "قل: يتناول أو يعالج الموضوع." },
-            { id: 34, title: "عبرة / خبرة", desc: "تؤخذ العبرة، وتُكتسب الخبرة." },
-            { id: 35, title: "إشكال / إشكالية", desc: "إشكال: لبس جزئي. إشكالية: قضية كبرى مركبة." },
-            { id: 36, title: "إنتاج / إنتاجية", desc: "إنتاج: الكمية. إنتاجية: كفاءة استثمار الموارد." },
-            { id: 37, title: "حضر / حضر إلى", desc: "حضر الاجتماع: شهده. حضر إلى المكان: أتى." },
-            { id: 38, title: "أصر على", desc: "إن كان الإلحاح على غيرك: أصر على ضيفه أن يتناول الغداء." },
-            { id: 39, title: "الآتي / التالي", desc: "الآتي: ما سيأتي. التالي: ما يعقب مباشرة." },
-            { id: 40, title: "نفس الشيء", desc: "قل: الشيء نفسه أو ذاته." },
-            { id: 41, title: "آنفًا / أعلاه", desc: "آنفًا: ما سبق ذكره. أعلاه: مكان في الصفحة." },
-            { id: 42, title: "ما هو اسمك؟", desc: "قل: ما اسمك؟" },
-            { id: 43, title: "استنادًا", desc: "«استنادًا إلى» لا «على»." },
-            { id: 44, title: "ملاحظة / ملحوظة", desc: "ملاحظة: الرصد والمراقبة. ملحوظة: التعليق." },
-            { id: 45, title: "ياء المنقوص", desc: "تحذف في النكرة رفعًا وجرًا: قاضٍ، وتثبت في النصب والمعرفة والمضاف." },
-            { id: 46, title: "غير", desc: "لا تدخلها «ال»: الاقتراح غير المدروس." },
-            { id: 47, title: "اسم الفاعل والمفعول", desc: "بالكسر من قام بالفعل، وبالفتح من وقع عليه: مُلزِم / مُلزَم." },
-            { id: 48, title: "بحث عن / في", desc: "«عن»: طلب شيء. «في»: دراسة موضوع." },
-            { id: 49, title: "دون / بدون", desc: "الأفضل «دون»." },
-            { id: 50, title: "وَفَيَات / وَفِيَّات", desc: "وَفَيَات: جمع وفاة. وَفِيَّات: المخلصات." },
-            { id: 51, title: "الآتي أسماؤهم", desc: "بالرفع." },
-            { id: 52, title: "المدرجة أسماؤهم", desc: "بالرفع نائب فاعل." },
-            { id: 53, title: "التقى", desc: "التقى الوزير بالسفير، لا «مع»." },
-            { id: 54, title: "عاهد / تعهد", desc: "عاهد: أعطى عهدًا. تعهد: رعى أو التزم." },
-            { id: 55, title: "عادي / اعتيادي", desc: "عادي: غير متميز. اعتيادي: متكرر مألوف." },
-            { id: 56, title: "شيق / شائق", desc: "شيق: للتشويق. شائق: للشوق والحنين (حسب الملزمة)." },
-            { id: 57, title: "من قبل", desc: "تحذف إن أمكنت الصياغة المباشرة، وتجوز لإبراز الفاعل." },
-            { id: 58, title: "بلى / نعم / لا / كلا", desc: "بلى: تنقض النفي. نعم: تقرر السؤال. لا: نفي. كلا: ردع وزجر." },
-            { id: 59, title: "ما الاستفهامية", desc: "تحذف ألفها بعد الجر: عمّ، بمَ، لمَ، إلامَ." },
-            { id: 60, title: "كمدير للقسم", desc: "قل: أعمل مديرًا للقسم." },
-            { id: 61, title: "العشرينات", desc: "للعقد الزمني: العشرينيات." },
-            { id: 62, title: "قابله وجها لوجه", desc: "تكفي «قابله»، إلا لتمييزه عن التواصل عن بعد." },
-            { id: 63, title: "سنون / سنين", desc: "سنون: رفع. سنين: نصب وجر." },
-            { id: 64, title: "أخطأ", desc: "«أخطأ في» لا «بـ»." },
-            { id: 65, title: "حاز", desc: "«حاز الجائزة» لا «حاز على»." }
-        ];
-
-        // ============================================================
-        // 2. CHAPTER 2 RULES (21)
-        // ============================================================
-        const chapter2Rules = [
-            { id: 1, title: "عظمى / كبرى", desc: "عظمى للشأن والأهمية، كبرى للحجم والمرتبة. المثنى: عظمیان وكبريان (أما عظمتان فمثنى عظمة)." },
-            { id: 2, title: "تتوفر / تتوافر", desc: "تتوفر: توجد. تتوافر: تجتمع وتكتمل." },
-            { id: 3, title: "أتم / أكمل", desc: "أتم: استوفى الغاية (أتم عامه الخمسين). أكمل: سد النقص." },
-            { id: 4, title: "سمع / استمع / أنصت", desc: "سمع: بقصد أو بغير قصد. استمع: بقصد. أنصت: سكوت وكامل انتباه." },
-            { id: 5, title: "مستديم / مستدام", desc: "مستديم: دائم بذاته. مستدام: يُحافظ عليه بوسائل (تنمية مستدامة)." },
-            { id: 6, title: "مدين / مدان", desc: "مدين: عليه دين. مدان: ثبتت إدانته." },
-            { id: 7, title: "المهارة / القدرة / الكفاءة", desc: "المهارة: إتقان بالممارسة. القدرة: استطاعة مكتسبة أو فطرية. الكفاءة: حسن الأداء وتحقيق النتائج." },
-            { id: 8, title: "المشكلة / المعضلة / الأزمة", desc: "المشكلة: تحتاج حلاً. المعضلة: معقدة صعبة الحل. الأزمة: حرجة مفاجئة عاجلة." },
-            { id: 9, title: "الرغبة / الأمنية / الطموح", desc: "الرغبة: ميل. الأمنية: تمنٍّ. الطموح: هدف عالٍ مع سعي." },
-            { id: 10, title: "التعليم / التعلم / التربية", desc: "التعليم: نقل المعرفة. التعلم: اكتسابها. التربية: بناء الشخصية، وهي أشمل." },
-            { id: 11, title: "الاكتشاف / الاختراع / الابتكار", desc: "الاكتشاف: الموجود. الاختراع: الجديد. الابتكار: فكرة أو أسلوب يطوّر." },
-            { id: 12, title: "التغيير / التطوير / الإصلاح", desc: "التغيير: للأحسن أو الأسوأ. التطوير: للأحسن. الإصلاح: إزالة الخلل." },
-            { id: 13, title: "النجاح / الإنجاز / التفوق", desc: "النجاح: بلوغ الهدف. الإنجاز: إتمام عمل. التفوق: التميز على الآخرين." },
-            { id: 14, title: "العلم / المعرفة / الثقافة", desc: "العلم: منهجي. المعرفة: أعم. الثقافة: معارف وقيم وسلوك." },
-            { id: 15, title: "الرأي / الفكرة / الموقف", desc: "الرأي: وجهة نظر. الفكرة: تصور ذهني. الموقف: اتجاه عملي." },
-            { id: 16, title: "الخبر / النبأ / الحديث", desc: "الخبر: أي معلومة. النبأ: خبر ذو شأن. الحديث: كلام متبادل أو مروي." },
-            { id: 17, title: "القول / الكلام / الحديث", desc: "القول: كل لفظ. الكلام: ألفاظ مفيدة. الحديث: كلام بين أطراف." },
-            { id: 18, title: "الهدف / الغاية / المقصد", desc: "الهدف: نتيجة محددة. الغاية: أسمى وأوسع. المقصد: النية والمراد." },
-            { id: 19, title: "الشك / الظن / الاعتقاد / اليقين", desc: "الشك: تردد متساوٍ. الظن: ترجيح. الاعتقاد: اقتناع قد يخطئ. اليقين: علم لا يحتمل الشك." },
-            { id: 20, title: "الخوف / الخشية / الرهبة", desc: "الخوف: عام. الخشية: مع علم وتعظيم. الرهبة: أشده مع هيبة." },
-            { id: 21, title: "البيان / التوضيح / التفسير", desc: "البيان: إظهار المعنى. التوضيح: زيادة شرح. التفسير: كشف الأسباب والمقاصد." }
-        ];
-
-        // ============================================================
-        // 3. QUESTION BANK (145 Ch1 + 45 Ch2 = 190 Questions)
-        // ============================================================
-        const questionBank = [
-            // الفصل الأول: 1 - 70 جمل
-            { ch: 1, type: "grammar", q: "1- اختر الجملة الصحيحة لغوياً:", options: ["نحن آسفون للتأخير.", "هو آسف على صديقه لما نزل به.", "إني آسف عليك لما أصابك.", "نحن آسفون على التأخير."], ans: 3, note: "«آسف على» للحدث أو الخسارة." },
-            { ch: 1, type: "grammar", q: "2- اختر الجملة الصحيحة لغوياً:", options: ["تعاونوا مع بعضهم البعض.", "تحدثوا إلى بعضهم البعض.", "تحدثوا بعضهم إلى بعض.", "تناقشوا مع بعضهم البعض."], ans: 2, note: "تُقال: بعضهم إلى بعض، دون تكرار «البعض»." },
-            { ch: 1, type: "grammar", q: "3- اختر الجملة الصحيحة لغوياً:", options: ["لا ينهض بالوطن إلا رجال أكفاء، أي: مؤهلون.", "الأكفاء جمع كفيف.", "اختارت الجامعة باحثين أكفاء للإشراف على المشروعات.", "الأكفاء جمع كفء."], ans: 2, note: "الأكفاء (بفتح الكاف) جمع كفء أي المؤهل." },
-            { ch: 1, type: "grammar", q: "4- اختر الجملة الخطأ لغوياً:", options: ["نوقشت النتائج.", "تقاعس في تنفيذ التعليمات.", "تقاعس عن أداء واجبه.", "أُجريت الدراسة."], ans: 1, note: "الصحيح: تقاعس عن تنفيذ التعليمات." },
-            { ch: 1, type: "grammar", q: "5- اختر الجملة الخطأ لغوياً:", options: ["حللت البيانات.", "نفذت الخطة.", "تم تحليل البيانات.", "أُجريت التعديلات."], ans: 2, note: "الأفضل الفعل المباشر: حُلّلت البيانات." },
-            { ch: 1, type: "grammar", q: "6- اختر الجملة الصحيحة لغوياً:", options: ["اتخذت اللجنة قرارًا بتعديل اللائحة.", "أعطت اللجنة قرارًا بتعديل اللائحة.", "أخذت اللجنة قرارًا بتعديل اللائحة.", "صنعت اللجنة قرارًا بتعديل اللائحة."], ans: 0, note: "الأفصح: اتخذ قرارًا." },
-            { ch: 1, type: "grammar", q: "7- اختر الجملة الصحيحة لغوياً:", options: ["يجب إعطاء اهتمام أكبر للغة العربية.", "أولى الباحث تحليل النتائج اهتمامًا.", "أعطى الباحث اهتمامًا بتحليل النتائج.", "أعطت المؤسسة اهتمامًا بتطوير الموظفين."], ans: 1, note: "الأفصح: أولى الأمر اهتمامًا." },
-            { ch: 1, type: "grammar", q: "8- اختر الجملة الخطأ لغوياً:", options: ["صنع العامل آلة.", "أحرز الفريق نجاحًا غير مسبوق.", "حقق الباحث نجاحًا كبيرًا.", "صنع الباحث نجاحًا كبيرًا."], ans: 3, note: "يُقال: حقق أو أحرز نجاحًا." },
-            { ch: 1, type: "grammar", q: "9- اختر الجملة الخطأ لغوياً:", options: ["صنع فلان المعروف.", "أحدث القرار تغييرًا.", "صنع الطالب فرقًا.", "كون الرجل ثروة."], ans: 2, note: "«صنع فرقًا» ترجمة حرفية غير فصيحة." },
-            { ch: 1, type: "grammar", q: "10- اختر الجملة الصحيحة لغوياً:", options: ["اختلفت على زميلي في الرأي.", "اختلف العلماء في تفسير هذه الظاهرة.", "اختلف الورثة مع تقسيم التركة.", "اختلف العلماء على تفسير هذه الظاهرة."], ans: 1, note: "«اختلف في» لتباين الآراء." },
-            { ch: 1, type: "grammar", q: "11- اختر الجملة الخطأ لغوياً:", options: ["اختلف النقاد في تقويم الرواية.", "اختلف الشريكان على إدارة الشركة.", "اختلف الخصمان في ملكية العقار، والمقصود تنازعهما عليه.", "اختلف الكاتب مع الناقد حول تفسير النص."], ans: 2, note: "التنازع على شيء يكون بـ «على»." },
-            { ch: 1, type: "grammar", q: "12- اختر الجملة الصحيحة لغوياً:", options: ["استهل الوزير المشروع الجديد رسميًا.", "استهل الشاعر قصيدته بالغزل.", "افتتح الشاعر بيته برغبة عنه.", "استهلت الجامعة المصنع بقص الشريط."], ans: 1, note: "استهل: بدأ الكلام أو القصيدة." },
-            { ch: 1, type: "grammar", q: "13- اختر الجملة الصحيحة لغوياً:", options: ["رغبت اللجنة عن تطوير الخطة، أي: تطلبه.", "رغب الباحث في المناقشات غير العلمية، أي: زهد فيها.", "رغب المريض عن الله أن يمن عليه بالشفاء.", "رغب الباحث عن المناقشات غير العلمية."], ans: 3, note: "«رغب عن» تعني زهد وأعرض." },
-            { ch: 1, type: "grammar", q: "14- اختر الجملة الصحيحة لغوياً:", options: ["وقع الطرفان عقدًا موثوقًا لدى الشهر العقاري.", "حصل على نسخة موثوقة من الشهادة.", "اعتمد الباحث على مصادر موثقة، أي: جديرة بالثقة.", "اعتمد الباحث على مصادر موثوقة."], ans: 3, note: "موثوقة: جديرة بالثقة." },
-            { ch: 1, type: "grammar", q: "15- اختر الجملة الخطأ لغوياً:", options: ["انتظرت بضعة أيام.", "مكثت بضع سنوات.", "ألقى المحاضر بضعة ندوات.", "غبتُ بضع ليالٍ."], ans: 2, note: "«بضعة» تخالف المعدود؛ ندوات مؤنث فتأخذ بضع." },
-            { ch: 1, type: "grammar", q: "16- اختر الجملة الخطأ لغوياً:", options: ["مكثت بضعة سنوات.", "ألقى المحاضر بضعة أسئلة.", "نشرت المجلة بضعة أبحاث.", "استغرقت الرحلة بضع ساعات."], ans: 0, note: "سنوات مؤنث فالصحيح: بضع سنوات." },
-            { ch: 1, type: "grammar", q: "17- اختر الجملة الصحيحة لغوياً:", options: ["شك في صحة التقرير.", "شك بنتائج البحث.", "شك بصحة التقرير.", "شك برواية الحادث."], ans: 0, note: "«شك في» الأمر أو الخبر." },
-            { ch: 1, type: "grammar", q: "18- اختر الجملة الصحيحة لغوياً:", options: ["شك بصدق الشهادة.", "شك به بعض زملائه.", "لا أشك فيه؛ فهو أمين.", "شك فيه بعض زملائه، والمقصود الارتياب في شخصه."], ans: 1, note: "«شك به» أي ارتاب في شخصه." },
-            { ch: 1, type: "grammar", q: "19- اختر الجملة الخطأ لغوياً:", options: ["عدت إلى حيث بدأت الرحلة.", "تكتسب الدراسة أهميتها إذ تعالج قضية معاصرة.", "أرسلت البحث حيث أحتاج إلى مراجع.", "جلستُ حيث يجلس الأستاذ."], ans: 2, note: "«حيث» للمكان لا للتعليل." },
-            { ch: 1, type: "grammar", q: "20- اختر الجملة الصحيحة لغوياً:", options: ["سافرت أمس إلى الإسكندرية.", "زرتك بالأمس، تريد اليوم السابق مباشرة.", "ذهبت إلى العمل بالأمس، تريد البارحة.", "لن يعود أمس مهما تمنينا، تريد الماضي عمومًا."], ans: 0, note: "أمس: اليوم السابق مباشرة." },
-            { ch: 1, type: "grammar", q: "21- اختر الجملة الخطأ لغوياً:", options: ["زعم المتهم براءته.", "تزعم المتهم براءته.", "زعم الرجل أنه صادق.", "تزعم الوفد رئيس الجامعة."], ans: 1, note: "تزعم: تولى الرئاسة، وزعم: ادعى." },
-            { ch: 1, type: "grammar", q: "22- اختر الجملة الصحيحة لغوياً:", options: ["استأسر المدير بالقرار.", "استأثر المدير بالقرار.", "استأسر الكاتب باهتمام القراء.", "لا تستأسر بالرأي واستمع للآخرين."], ans: 1, note: "استأثر: انفرد بالشيء." },
-            { ch: 1, type: "grammar", q: "23- اختر الجملة الخطأ لغوياً:", options: ["أثق بصدق حديثه.", "اقتنع بالرأي.", "أثق بك.", "أثق في قدراتك العلمية."], ans: 3, note: "الصحيح: أثق بك / بقدراتك." },
-            { ch: 1, type: "grammar", q: "24- اختر الجملة الصحيحة لغوياً:", options: ["أثر انتشار وسائل التواصل على وعي الشباب داخليًا.", "أثر القرار بسير العملية التعليمية.", "أثر القرار على سير العملية التعليمية.", "أثر نقص الموارد في جودة المباني ظاهريًا."], ans: 2, note: "«أثر على» لنتيجة خارجية." },
-            { ch: 1, type: "grammar", q: "25- اختر الجملة الخطأ لغوياً:", options: ["تأمل الفريق تحقيق الفوز، أي: رجا حصوله.", "أَمَلَ الطالب النجاح.", "أملتُ منه المساعدة.", "تأمل الباحث النتائج مليًا."], ans: 0, note: "تأمل: أمعن النظر، وأمل: رجا." },
-            { ch: 1, type: "grammar", q: "26- اختر الجملة الخطأ لغوياً:", options: ["أثر القرار تأثيرًا كبيرًا في الاقتصاد.", "لعب القرار تأثيرًا كبيرًا في الاقتصاد.", "أحدث القرار أثرًا كبيرًا في الاقتصاد.", "كان للقرار تأثير كبير في الاقتصاد."], ans: 1, note: "تُتجنب «لعب تأثيرًا»." },
-            { ch: 1, type: "grammar", q: "27- اختر الجملة الصحيحة لغوياً:", options: ["شاركت في فاعلية ثقافية.", "أثبتت الدراسة فاعلية الدواء.", "أثبتت الدراسة فعالية الدواء في علاج المرض.", "حضرت فاعلية علمية بمشاركة باحثين."], ans: 1, note: "الفاعلية: القدرة على إحداث الأثر." },
-            { ch: 1, type: "grammar", q: "28- اختر الجملة الصحيحة لغوياً:", options: ["هذا قرار هام.", "هذا قرار مهم.", "ألقى الباحث محاضرة هامة.", "يُرجى الاطلاع على التعليمات الهامة."], ans: 1, note: "الأفصح: مهم." },
-            { ch: 1, type: "grammar", q: "29- اختر الجملة الخطأ لغوياً:", options: ["قدم الطالب طلبًا.", "قدم الباحث بحثًا للنشر.", "ألقى الأستاذ محاضرة عن اللسانيات.", "قدَّم الوزير كلمة في افتتاح المؤتمر."], ans: 3, note: "تُلقى الكلمة والمحاضرة." },
-            { ch: 1, type: "grammar", q: "30- اختر الجملة الصحيحة لغوياً:", options: ["أثار الباحث قضية للنقاش، والمقصود عرضها فقط.", "قدم المقال كلمةً أثارت جدلا.", "طرح المقال قضيةً أثارت نفسها جدلًا، والمقصود تحريكه.", "طرح الباحث قضية للنقاش."], ans: 3, note: "طرح: عرض للنقاش." },
-            { ch: 1, type: "grammar", q: "31- اختر الجملة الخطأ لغوياً:", options: ["وصل إلى نهاية الطريق.", "توصلت اللجنة إلى توصيات نهائية.", "وصلت الدراسة إلى أن التقنية تحسن الأداء.", "توصل الباحث إلى نتائج جديدة."], ans: 2, note: "توصل: بعد بحث وجهد." },
-            { ch: 1, type: "grammar", q: "32- اختر الجملة الصحيحة لغوياً:", options: ["يقابل الاقتصاد تحديات كبيرة.", "تقابل المؤسسات تحديات متزايدة.", "يواجه الاقتصاد تحديات كبيرة.", "يقابل الطلاب صعوبات في تعلم النحو."], ans: 2, note: "يواجه التحديات." },
-            { ch: 1, type: "grammar", q: "33- اختر الجملة الخطأ لغوياً:", options: ["استطرد المتحدث كلامه دون خروج عنه حتى نهاية الندوة.", "تابع الباحث تحليل النتائج.", "استطرد الكاتب في ذكر قصة ثم عاد إلى فكرته.", "تابع المتحدث كلامه حتى نهاية الندوة."], ans: 0, note: "الاستطراد خروج مؤقت عن الموضوع." },
-            { ch: 1, type: "grammar", q: "34- اختر الجملة الصحيحة لغوياً:", options: ["ترجحت الأسعار بين الارتفاع والانخفاض.", "تأرجح الرأي الأول بعد المناقشة، أي: غلب غيره.", "ترجح الرأي الأول بعد المناقشة.", "ترجح موقفه بين القبول والرفض."], ans: 2, note: "ترجح: غلب أحد الطرفين." },
-            { ch: 1, type: "grammar", q: "35- اختر الجملة الخطأ لغوياً:", options: ["يتناول الكتاب قضايا البلاغة.", "يغطي البحث ظاهرة الازدواجية اللغوية.", "يعالج الفصل الإطار النظري.", "يناقش المقال أسباب الظاهرة."], ans: 1, note: "الأفصح: يتناول أو يعالج." },
-            { ch: 1, type: "grammar", q: "36- اختر الجملة الصحيحة لغوياً:", options: ["أخذ الباحث خبرةً في التحقيق.", "أخذ المدرس خبرةً في التدريس.", "اكتسب الطالب عبرةً من أخطائه.", "اكتسب الباحث خبرةً في التحقيق."], ans: 3, note: "تُكتسب الخبرة وتؤخذ العبرة." },
-            { ch: 1, type: "grammar", q: "37- اختر الجملة الصحيحة لغوياً:", options: ["يثير النص إشكالا نحويًا.", "يثير النص إشكالية نحوية جزئية.", "الإشكال الواحد يسمى إشكالية.", "تعالج الدراسة إشكال تعليم العربية، وهو قضيتها الكبرى المركبة."], ans: 0, note: "الإشكال: لبس جزئي." },
-            { ch: 1, type: "grammar", q: "38- اختر الجملة الخطأ لغوياً:", options: ["تسعى الشركة إلى زيادة الإنتاج لتلبية الطلب.", "أسهم التدريب في رفع إنتاج العاملين، والمقصود تحسين كفاءتهم.", "الإنتاج مقدار ما ينتج من سلع.", "أسهم التدريب في رفع إنتاجية العاملين."], ans: 1, note: "الإنتاجية: كفاءة استثمار الموارد." },
-            { ch: 1, type: "grammar", q: "39- اختر الجملة الخطأ لغوياً:", options: ["حضر الأستاذ إلى المحاضرة، أي: شهدها.", "حضر إلى المحكمة للإدلاء بشهادته.", "حضر الأستاذ الاجتماع.", "حضر إلى الجامعة صباحًا."], ans: 0, note: "حضر المحاضرة مباشرة دون «إلى»." },
-            { ch: 1, type: "grammar", q: "40- اختر الجملة الصحيحة لغوياً:", options: ["أصر المدير على التزام الموظفين، والإلحاح موجه إليهم.", "أصرّ الرجل على ضيفه أن يتناول الغداء.", "أصر الأب على مواصلة ابنه دراسته والإلحاح موجه للابن.", "أصر الرجل على تناول ضيفه الغداء."], ans: 1, note: "أصرّ على غيره أن يفعل." },
-            { ch: 1, type: "grammar", q: "41- اختر الجملة الصحيحة لغوياً:", options: ["فيما يأتي أهم النتائج.", "المرحلة الآتية هي التي تلي مباشرة حتمًا.", "انتقل إلى البند الآتي تريد الذي يعقبه في الترتيب مباشرة بدقة.", "التالي هو كل ما سيأتي ولو بعد مدة."], ans: 0, note: "الآتي: ما سيأتي." },
-            { ch: 1, type: "grammar", q: "42- اختر الجملة الخطأ لغوياً:", options: ["رأيت المشهد نفسه.", "فعلت ذات الشيء.", "اجتمعنا في الوقت نفسه.", "فعلتُ الشيء ذاته."], ans: 1, note: "الصحيح: فعلتُ الشيء ذاته." },
-            { ch: 1, type: "grammar", q: "43- اختر الجملة الصحيحة لغوياً:", options: ["أعلاه تستعمل لكل ما سبق ولو مشافهة.", "كما ذكر أعلاه ستُستكمل الإجراءات، في حديث شفهي.", "كما ذكر آنفًا ستُستكمل الإجراءات غدًا، في حديث شفهي.", "آنفًا تعني الموجود في أعلى الصفحة."], ans: 2, note: "آنفًا: ما سبق ذكره." },
-            { ch: 1, type: "grammar", q: "44- اختر الجملة الصحيحة لغوياً:", options: ["ما رأيك في الاقتراح؟", "ما هو سبب التأخير؟", "ما هو اسمك؟", "ما هو رأيك في الاقتراح؟"], ans: 0, note: "تُتجنب «ما هو»." },
-            { ch: 1, type: "grammar", q: "45- اختر الجملة الخطأ لغوياً:", options: ["استنادًا على نتائج الدراسة قدم توصياته.", "استنادًا إلى اللوائح اتخذ القرار.", "استنادًا إلى أحكام القانون.", "استند إلى الدليل."], ans: 0, note: "الصحيح: استنادًا إلى." },
-            { ch: 1, type: "grammar", q: "46- اختر الجملة الصحيحة لغوياً:", options: ["تعد الملحوظة من أدوات جمع البيانات.", "تتطلب التجربة الملحوظة الدقيقة.", "تعتمد الدراسة على الملحوظة المباشرة.", "سجَّل المحكّم عدة ملحوظات على الرسالة."], ans: 3, note: "ملحوظة: التعليق." },
-            { ch: 1, type: "grammar", q: "47- اختر الجملة الصحيحة لغوياً:", options: ["حضر قاضٍ إلى المحكمة.", "أشادت اللجنة براعي للمبادرة.", "حضر قاضي إلى المحكمة.", "استند التقرير إلى رأي محامي مختص."], ans: 0, note: "تحذف ياء المنقوص نكرة رفعًا وجرًا." },
-            { ch: 1, type: "grammar", q: "48- اختر الجملة الخطأ لغوياً:", options: ["كرمت المؤسسة محاميًا بارزا.", "استضاف المؤتمر داعيًا إلى حماية البيئة.", "التقى الوزير بمحام الشركة.", "شارك القاضي في المؤتمر."], ans: 2, note: "الصحيح: محامي الشركة (مضاف)." },
-            { ch: 1, type: "grammar", q: "49- اختر الجملة الصحيحة لغوياً:", options: ["رفضت اللجنة الاقتراح غير المدروس.", "رفضت اللجنة الاقتراح الغير مدروس.", "السلوك الغير مرغوب فيه يجب تجنبه.", "هذا الحل الغير مناسب."], ans: 0, note: "«غير» لا تدخلها «ال»." },
-            { ch: 1, type: "grammar", q: "50- اختر الجملة الصحيحة لغوياً:", options: ["الموظف مُخوّل بالتوقيع، أي: منح الصلاحية.", "البحث مراجع، أي: راجعه غيره.", "الطلاب مستثنين من الرسوم، أي: وقع عليهم الاستثناء.", "الموظف مخوّل بالتوقيع."], ans: 3, note: "مُخوّل: اسم مفعول." },
-            { ch: 1, type: "grammar", q: "51- اختر الجملة الخطأ لغوياً:", options: ["الموظف مكلف بالمهمة.", "هذا الشرط ملزم للطرفين.", "الخطاب مُوجَّه إلى رئيس الجامعة.", "القرار مُكلَّف للخزانة، أي: يسبب تكلفة."], ans: 3, note: "اسم الفاعل مُكلِف بالكسر." },
-            { ch: 1, type: "grammar", q: "52- اختر الجملة الخطأ لغوياً:", options: ["الوثيقة مصدقة من الوزارة.", "المدير مُعين بقرار وزاري.", "الجهة مصدقة على الوثائق.", "الأستاذ مصحح أوراق الامتحان."], ans: 0, note: "الوثيقة مُصدَّقة (بفتح الدال)." },
-            { ch: 1, type: "grammar", q: "53- اختر الجملة الصحيحة لغوياً:", options: ["بحث الأستاذ عن اللسانيات، أي: درسها.", "يبحث العلماء في علاج مفقود ليعثروا عليه.", "تناولت الرسالة البحث عن ظاهرة الازدواجية لدراستها.", "يبحث العلماء عن علاج جديد للمرض."], ans: 3, note: "«بحث عن» لطلب شيء." },
-            { ch: 1, type: "grammar", q: "54- اختر الجملة الخطأ لغوياً:", options: ["حضر الاجتماع دون تأخير.", "مكانته دون مكانته العلمية.", "لا تتخذ قرارًا بدون دراسة متأنية.", "خرج دون أن يستأذن."], ans: 2, note: "الأفضل «دون»." },
-            { ch: 1, type: "grammar", q: "55- اختر الجملة الصحيحة لغوياً:", options: ["ارتفع عدد الوَفَيَات بسبب المرض.", "ارتفع عدد الوَفِيَّات بسبب المرض.", "اشتهرت بمواقفها الوفاة لصديقاتها.", "هؤلاء نساء وفيات لأسرهن."], ans: 0, note: "وَفَيَات جمع وفاة." },
-            { ch: 1, type: "grammar", q: "56- اختر الجملة الصحيحة لغوياً:", options: ["المدرجة أسمائهم في القائمة.", "يرجى حضور الآتي أسماءهم.", "المدرجة أسماؤهم في القائمة.", "يرجى حضور الآتي أسمائهم."], ans: 2, note: "أسماؤهم نائب فاعل مرفوع." },
-            { ch: 1, type: "grammar", q: "57- اختر الجملة الخطأ لغوياً:", options: ["التقى الباحث بأعضاء اللجنة.", "التقى الصديقان بعد غياب.", "التقى الوزير مع السفير.", "التقى الفريقان."], ans: 2, note: "الصحيح: التقى الوزير بالسفير." },
-            { ch: 1, type: "grammar", q: "58- اختر الجملة الخطأ لغوياً:", options: ["تعهدت الحديقة بالرعاية.", "تعهد المقاول بإنجاز العمل.", "عاهدت الحديقة بالرعاية.", "عاهدت صديقي على الوفاء."], ans: 2, note: "عاهد: أعطى عهدًا." },
-            { ch: 1, type: "grammar", q: "59- اختر الجملة الصحيحة لغوياً:", options: ["أصبح شرب القهوة سلوكًا عاديا، أي: تكرر حتى ألف.", "هذا خطأ اعتيادي، أي غير متميز ولم يتكرر.", "كان أداء الفريق اعتياديا ولم يتكرر قط.", "أصبح شرب القهوة صباحًا سلوكًا اعتياديا لديه."], ans: 3, note: "اعتيادي: متكرر مألوف." },
-            { ch: 1, type: "grammar", q: "60- اختر الجملة الصحيحة لغوياً:", options: ["الفيلم شائق حتى اللحظات الأخيرة، أي: يشد المشاهد.", "بحث شائق يتناول قضية معاصرة، أي: يثير الاهتمام.", "الذكريات شائقة؛ لأنها تثير الشوق.", "حديثه شيّق إلى الماضي، أي: يحن إليه."], ans: 2, note: "شائق: للشوق والحنين." },
-            { ch: 1, type: "grammar", q: "61- اختر الجملة الخطأ لغوياً:", options: ["اعتمدت الإدارة الخطة.", "أصدر المسؤولون القرار.", "تم إصدار القرار من قبل المسؤولين.", "نفذت الوزارة المشروع."], ans: 2, note: "الأفصح الصياغة المباشرة." },
-            { ch: 1, type: "grammar", q: "62- اختر الجملة الصحيحة لغوياً:", options: ["«ألم تنتهِ من العمل؟» نعم، انتهيت منه.", "«أليس الخبر صحيحًا؟» نعم، هو صحيح.", "«هل حضر المدير؟» بلى، حضر.", "«ألم تنتهِ من العمل؟» بلى، انتهيت منه."], ans: 3, note: "«بلى» تنقض النفي وتثبت الفعل." },
-            { ch: 1, type: "grammar", q: "63- اختر الجملة الصحيحة لغوياً:", options: ["إلى ما ترمي؟", "لما تأخرت؟", "فيما تفكر؟", "إلامَ ترمي؟"], ans: 3, note: "تحذف ألف «ما» الاستفهامية بعد الجر." },
-            { ch: 1, type: "grammar", q: "64- اختر الجملة الخطأ لغوياً:", options: ["اطلعت على م كتبت.", "استفدت مما قرأت.", "اطلعت على ما كتبت.", "عمّ تبحث؟"], ans: 0, note: "خطأ طباعي في الخيار الأول." },
-            { ch: 1, type: "grammar", q: "65- اختر الجملة الصحيحة لغوياً:", options: ["عُيّن رئيسًا للجنة.", "أعمل كمدير للقسم.", "عُيّن كرئيس للجنة.", "يعمل كمهندس في الشركة."], ans: 0, note: "الأفصح دون «كـ»." },
-            { ch: 1, type: "grammar", q: "66- اختر الجملة الخطأ لغوياً:", options: ["عاشت الأسرة في العشرينيات من القرن الماضي.", "شهدت الخمسينيات نهضة صناعية.", "ولد في أواخر العشرينات، والمقصود العقد الزمني.", "ازدهرت الصحافة في الثلاثينيات."], ans: 2, note: "الصحيح للعقد الزمني: العشرينيات." },
-            { ch: 1, type: "grammar", q: "67- اختر الجملة الخطأ لغوياً:", options: ["قابلت المدير وجهًا لوجه لمناقشة الخطة، دون حاجة إلى تمييز.", "قابلت العميل لمناقشة العقد.", "بعد أشهر من المراسلات التقيت به وجهًا لوجه.", "التقيت بزميلي بعد المؤتمر."], ans: 0, note: "تكفي «قابلت» دون حشو." },
-            { ch: 1, type: "grammar", q: "68- اختر الجملة الصحيحة لغوياً:", options: ["انقضت سنون من العمل الجاد.", "قضيت سنون في طلب العلم.", "انقضت سنين من العمل الجاد.", "بعد سنون من الغياب عاد."], ans: 0, note: "سنون: رفع." },
-            { ch: 1, type: "grammar", q: "69- اختر الجملة الخطأ لغوياً:", options: ["أخطأ في اختيار الألفاظ.", "أخطأ بتقدير الموقف.", "أخطأ في معالجة المشكلة.", "أخطأ في الإجابة عن السؤال."], ans: 1, note: "الصحيح: أخطأ في تقدير الموقف." },
-            { ch: 1, type: "grammar", q: "70- اختر الجملة الصحيحة لغوياً:", options: ["حاز الفريق على البطولة.", "حاز الطالب الجائزة.", "حاز الرجل على الأموال.", "حاز الطالب على الجائزة."], ans: 1, note: "«حاز» تتعدى بنفسها." },
-
-            // الفصل الأول: 71 - 100 معاني
-            { ch: 1, type: "meaning", q: "71- ما معنى «الأَكِفَّاء»؟", options: ["المؤهلون", "الأقوياء", "فاقدو البصر", "النظراء"], ans: 2, note: "جمع كفيف." },
-            { ch: 1, type: "meaning", q: "72- ما معنى «الأَكْفاء»؟", options: ["المتنافسون", "المؤهلون الجديرون", "فاقدو البصر", "المتقاعسون"], ans: 1, note: "جمع كفء." },
-            { ch: 1, type: "meaning", q: "73- «اقتبس عن» تدل على:", options: ["الأخذ من الكتاب نفسه", "الحفظ دون نقل", "الأخذ المباشر من المصدر الأصلي", "النقل بواسطة أو رواية غير مباشرة"], ans: 3, note: "الواسطة أو النقل غير المباشر." },
-            { ch: 1, type: "meaning", q: "74- المعنى الأصلي للفعل «أخذ» هو:", options: ["إصدار القرارات", "التفكير والتدبر", "الرعاية والمتابعة", "التناول والقبض والحيازة"], ans: 3, note: "التناول والقبض والحيازة." },
-            { ch: 1, type: "meaning", q: "75- ما معنى «أخذ» في: «أخذ يشرح الدرس»؟", options: ["البدء في الفعل", "التلقي", "الاستيلاء", "القبض"], ans: 0, note: "فعل شروع." },
-            { ch: 1, type: "meaning", q: "76- ما معنى «أولى الأمر اهتمامًا»؟", options: ["أسنده إلى غيره", "أجله", "أعرض عنه", "خصه ومنحه عناية ورعاية"], ans: 3, note: "منحه عناية ورعاية." },
-            { ch: 1, type: "meaning", q: "77- «رغب إلى الله» تعني:", options: ["شك وارتاب", "تضرع وابتهل وسأل", "زهد وأعرض", "اعترض ورفض"], ans: 1, note: "تضرع وابتهل." },
-            { ch: 1, type: "meaning", q: "78- ما معنى «موثق»؟", options: ["منقول بلا مصدر", "جدير بالثقة لأمانته", "جرى توثيقه وإثباته بالأدلة", "مشكوك فيه"], ans: 2, note: "أُثبت بالأدلة." },
-            { ch: 1, type: "meaning", q: "79- «بضع» تدل غالبًا على عدد:", options: ["من عشرة إلى عشرين", "من ثلاثة إلى تسعة", "أكثر من مئة", "من واحد إلى ثلاثة"], ans: 1, note: "من 3 إلى 9." },
-            { ch: 1, type: "meaning", q: "80- ما معنى «زَعَم»؟", options: ["كذب قطعًا", "ادعى قولًا قد يكون صادقًا أو غير صادق", "أيقن بالأمر", "تولى رئاسة قوم"], ans: 1, note: "ادعى قولًا." },
-            { ch: 1, type: "meaning", q: "81- «استأسر» تعني:", options: ["تولى الزعامة", "استسلم حتى وقع في الأسر", "انفرد بالشيء دون غيره", "اختص نفسه بالمجد"], ans: 1, note: "استسلم للأسر." },
-            { ch: 1, type: "meaning", q: "82- ما معنى «تأمل»؟", options: ["أمعن النظر والتفكير", "طلب المساعدة", "رجا حصول الخير", "أعرض عن الشيء"], ans: 0, note: "إمعان النظر." },
-            { ch: 1, type: "meaning", q: "83- «الفاعلية» تعني:", options: ["الاحتفال الختامي", "القدرة على إحداث الأثر وتحقيق الأهداف", "الحدث المنظم في مناسبة", "عدد المشاركين"], ans: 1, note: "تحقيق الأثر." },
-            { ch: 1, type: "meaning", q: "84- «هام» في أصل اللغة يعني:", options: ["سار على وجهه أو تاه", "استحق العناية", "أصر على رأيه", "أصبح مشهورًا"], ans: 0, note: "تاه أو هام على وجهه." },
-            { ch: 1, type: "meaning", q: "85- «توصل» إلى الشيء يفيد:", options: ["مجرد الانتهاء إليه", "التراجع عنه", "المرور به عرضًا", "بلوغه بعد بحث واستدلال وجهد"], ans: 3, note: "بعد بحث وجهد." },
-            { ch: 1, type: "meaning", q: "86- ما معنى «استطرد»؟", options: ["اختصر الكلام", "واصل الكلام دون انقطاع", "خرج عن أصل الكلام مؤقتًا ثم عاد إليه", "ختم الحديث"], ans: 2, note: "خروج مؤقت ثم عودة." },
-            { ch: 1, type: "meaning", q: "87- «تأرجح» يدل على:", options: ["التذبذب وعدم الاستقرار", "الثبات على رأي", "غلبة أحد الأمرين", "الميل بعد موازنة"], ans: 0, note: "التذبذب." },
-            { ch: 1, type: "meaning", q: "88- ما معنى «الإشكال»؟", options: ["نتيجة نهائية للدراسة", "مجموعة فرضيات مترابطة", "غموض أو لبس في مسألة جزئية يحتاج إلى حل", "قضية كبرى مركبة هي محور البحث"], ans: 2, note: "لبس جزئي." },
-            { ch: 1, type: "meaning", q: "89- «الإنتاجية» هي:", options: ["ثمن المنتج", "مؤشر يقيس كفاءة استثمار الموارد", "عدد العاملين", "مقدار السلع المنتجة فقط"], ans: 1, note: "كفاءة استثمار الموارد." },
-            { ch: 1, type: "meaning", q: "90- «التالي» اسم فاعل يعني:", options: ["ما سيأتي ولو بعد مدة", "ما في أعلى الصفحة", "ما سبق ذكره", "ما يأتي بعد الشيء مباشرة"], ans: 3, note: "يعقب مباشرة." },
-            { ch: 1, type: "meaning", q: "91- ما معنى «آنفًا»؟", options: ["في آخر المستند", "في أعلى الصفحة تحديدًا", "فيما سيأتي", "قبل قليل أو فيما سبق من الكلام"], ans: 3, note: "ما سبق ذكره." },
-            { ch: 1, type: "meaning", q: "92- «الملاحظة» في الكتابة الأكاديمية الدقيقة هي:", options: ["التعليق المسجل على نص", "خاتمة البحث", "عنوان الفصل", "عملية الرصد والمراقبة"], ans: 3, note: "الرصد والمراقبة." },
-            { ch: 1, type: "meaning", q: "93- «المُلزَم» هو:", options: ["من يمنح الصلاحية", "من يسبب التكلفة", "من يفرض الإلزام", "من وقع عليه الإلزام"], ans: 3, note: "اسم مفعول." },
-            { ch: 1, type: "meaning", q: "94- «بحث في» تفيد:", options: ["الاستغناء عن الشيء", "طلب فرصة عمل", "السعي للعثور على مفقود", "الدراسة والتحليل والتعمق في موضوع"], ans: 3, note: "دراسة موضوع." },
-            { ch: 1, type: "meaning", q: "95- ما معنى «دون» في: هذا المنصب دون طموحه؟", options: ["أمام", "أدنى من", "من غير", "قبل"], ans: 1, note: "أدنى من." },
-            { ch: 1, type: "meaning", q: "96- «الوَفَيَات» جمع:", options: ["وَفِيَّة، أي: مخلصة", "وفاة", "وافية، أي: كاملة", "وافدة"], ans: 1, note: "جمع وفاة." },
-            { ch: 1, type: "meaning", q: "97- «تعهد الشيء» بمعنى:", options: ["شك فيه", "رعاه وداوم على متابعته", "أعطى عليه ميثاقًا متبادلًا", "تركه وأهمله"], ans: 1, note: "رعاه وداوم على متابعته." },
-            { ch: 1, type: "meaning", q: "98- «الشيق» يتعلق بـ:", options: ["الشوق والحنين", "الشك والريبة", "التشويق وإثارة الاهتمام", "المشقة والتعب"], ans: 2, note: "التشويق." },
-            { ch: 1, type: "meaning", q: "99- «كلا» حرف يفيد:", options: ["الردع والزجر", "إثبات المنفي", "تأكيد السؤال المثبت", "الاستفهام"], ans: 0, note: "الردع والزجر." },
-            { ch: 1, type: "meaning", q: "100- «بلى» تستعمل:", options: ["للزجر فقط", "بعد السؤال المثبت لتأكيده", "لنفي السؤال المثبت", "بعد النفي فتنقضه وتثبت الفعل"], ans: 3, note: "تنقض النفي." },
-
-            // الفصل الأول: 101 - 130 إضافية جمل
-            { ch: 1, type: "grammar", q: "101- اختر الجملة الصحيحة لغوياً:", options: ["نحن آسفون للتأخير.", "قل هو آسف لصديقه لما نزل به.", "هو آسف على صديقه لما نزل به.", "إني آسف عليك لما أصابك."], ans: 1, note: "تُستخدم اللام للشخص المعتذر له." },
-            { ch: 1, type: "grammar", q: "102- اختر الجملة الخطأ لغوياً:", options: ["تناقش بعضهم مع بعض.", "تعاونوا مع بعضهم.", "أمسكوا ببعضهم.", "تناقش بعضهم مع بعضهم البعض."], ans: 3, note: "حشو غير صحيح." },
-            { ch: 1, type: "grammar", q: "103- اختر الجملة الصحيحة لغوياً:", options: ["تسعى الشركة إلى استقطاب موظفين أَكِفَّاء ذوي خبرة، أي: مؤهلين.", "الأكفاء هم فاقدو البصر.", "وفرت الدولة خدمات متطورة للأكفاء، أي: فاقدي البصر.", "وفرت الدولة خدمات للأكفاء، أي: فاقدي البصر."], ans: 2, note: "الأكفاء: فاقدو البصر." },
-            { ch: 1, type: "grammar", q: "104- اختر الجملة الصحيحة لغوياً:", options: ["اقتبس الباحث على الكتاب مباشرة.", "اقتبس الباحث عن الكتاب الأصلي الذي بين يديه مباشرة.", "اقتبس الباحث في الكتاب مباشرة.", "اقتبس الباحث من الكتاب مباشرة."], ans: 3, note: "«من» للأخذ المباشر." },
-            { ch: 1, type: "grammar", q: "105- اختر الجملة الخطأ لغوياً:", options: ["حقق الفريق إنجازًا.", "صنعت الشركة نجاحًا في الأسواق.", "حققت الشركة نجاحًا في الأسواق.", "صنعت الشركة طعامًا."], ans: 1, note: "الصحيح: حققت الشركة نجاحًا." },
-            { ch: 1, type: "grammar", q: "106- اختر الجملة الخطأ لغوياً:", options: ["اختلف الطلاب في حل المسألة.", "اختلف المدير مع الموظفين بشأن الخطة.", "اختلف التجار على سعر السلعة.", "اختلف المدير على الموظفين في الرأي بشأن الخطة."], ans: 3, note: "الصحيح: اختلف مع الموظفين." },
-            { ch: 1, type: "grammar", q: "107- اختر الجملة الصحيحة لغوياً:", options: ["افتتح الوزير المؤتمر.", "رغب الوزير المؤتمر.", "استهل الوزير مبنى المؤتمرات رسميًا.", "استهلت الجامعة المستشفى الجديد."], ans: 0, note: "افتتح: البدء الرسمي." },
-            { ch: 1, type: "grammar", q: "108- اختر الجملة الصحيحة لغوياً:", options: ["رغب التائب عن الله في قبول توبته.", "رغب التائب على الله في التوبة.", "رغب التائب إلى الله في قبول توبته.", "رغب التائب من الله عن التوبة."], ans: 2, note: "«رغب إلى الله» للتضرع." },
-            { ch: 1, type: "grammar", q: "109- اختر الجملة الخطأ لغوياً:", options: ["قدم الطرفان وثيقة موثقة.", "ينبغي الاستناد إلى معلومات موثوقة.", "أورد معلومات موثقة بالمراجع.", "اعتمد الباحث على مصادر موثقة، يقصد أنها جديرة بالثقة."], ans: 3, note: "الجدير بالثقة: موثوق." },
-            { ch: 1, type: "grammar", q: "110- اختر الجملة الصحيحة لغوياً:", options: ["غبتُ بضعة ليالٍ.", "استغرقت الرحلة بضعة ساعات.", "ألقى المحاضر بضعة أسئلة على الطلاب.", "ألقى المحاضر بضع أسئلة على الطلاب."], ans: 2, note: "أسئلة مذكر مفرده سؤال." },
-            { ch: 1, type: "grammar", q: "111- اختر الجملة الخطأ لغوياً:", options: ["شك في صدق الشهادة.", "شك بالقاضي.", "شك في رواية الحادث.", "شك بصدق الشهادة."], ans: 3, note: "الصحيح: شك في صدق الشهادة." },
-            { ch: 1, type: "grammar", q: "112- اختر الجملة الخطأ لغوياً:", options: ["تم تعديل الخطة لأن المحكم أوصى بذلك.", "أقيم المؤتمر حيث تتوفر الإمكانات.", "تم تعديل الخطة حيث أوصى المحكم بذلك.", "جلستُ حيث يجلس الضيوف."], ans: 2, note: "حيث للمكان لا للتعليل." },
-            { ch: 1, type: "grammar", q: "113- اختر الجملة الصحيحة لغوياً:", options: ["انتهى المؤتمر بالأمس، تريد اليوم السابق.", "سلمت البحث بالأمس، تريد البارحة تحديدًا.", "لا تعود أمس أبدًا.", "علينا أن نتعلم من الأمس لنبني المستقبل."], ans: 3, note: "الأمس: الماضي عمومًا." },
-            { ch: 1, type: "grammar", q: "114- اختر الجملة الصحيحة لغوياً:", options: ["تزعم الوفد رئيس الجامعة.", "زعم الوفد رئيس الجامعة، أي: قاده.", "تزعم المتهم أنه بريء.", "زعم الرئيس الوفد على البراءة."], ans: 0, note: "تزعم: تولى الرئاسة." },
-            { ch: 1, type: "grammar", q: "115- اختر الجملة الخطأ لغوياً:", options: ["استأسر الكاتب باهتمام القراء.", "استأثر الكاتب باهتمام القراء.", "استأسر الجندي للعدو بعد نفاد ذخيرته.", "استأسر لليأس."], ans: 0, note: "الصحيح: استأثر باهتمام القراء." },
-            { ch: 1, type: "grammar", q: "116- اختر الجملة الصحيحة لغوياً:", options: ["أثق فيك.", "أثق بك.", "وثق في الشخص.", "أثق فيك وفي قدراتك."], ans: 1, note: "«أثق بك»." },
-            { ch: 1, type: "grammar", q: "117- اختر الجملة الصحيحة لغوياً:", options: ["أملتُ منه المساعدة.", "أمل الناقد في النص متدبرًا دلالاته.", "تأملتُ منه المساعدة.", "أملتُ في اللوحة طويلًا، أي: أمعنت النظر."], ans: 0, note: "أمل: رجا." },
-            { ch: 1, type: "grammar", q: "118- اختر الجملة الصحيحة لغوياً:", options: ["أحدث القرار أثرًا كبيرًا في الاقتصاد.", "لعب القرار تأثيرًا كبيرًا في الاقتصاد.", "صنع القرار تأثيرًا في الاقتصاد.", "لعب القرار أثرًا في الاقتصاد."], ans: 0, note: "أحدث أثرًا." },
-            { ch: 1, type: "grammar", q: "119- اختر الجملة الخطأ لغوياً:", options: ["ازدادت فاعلية الدواء بعد تطوير تركيبته.", "اختتمت فعالية الملتقى بالتكريم.", "ازدادت فعالية الدواء بعد تطوير تركيبته.", "شهدت فعاليات المؤتمر إقبالًا واسعًا."], ans: 2, note: "الصحيح: فاعلية الدواء." },
-            { ch: 1, type: "grammar", q: "120- اختر الجملة الصحيحة لغوياً:", options: ["ألقى رئيس الجامعة كلمة ترحيبية.", "قدم الوزير كلمة الافتتاح.", "قدم الأستاذ محاضرة عن اللسانيات.", "قدم رئيس الجامعة كلمة ترحيبية."], ans: 0, note: "ألقى كلمة." },
-            { ch: 1, type: "grammar", q: "121- اختر الجملة الصحيحة لغوياً:", options: ["توصل الباحث إلى نتائج جديدة.", "توصل المسافر إلى نهاية الطريق دون جهد.", "وصلت اللجنة إلى توصيات بعد طول دراسة.", "وصل الباحث إلى نتائج جديدة بعد تحليل واستقصاء."], ans: 0, note: "توصل إلى نتائج بعد بحث." },
-            { ch: 1, type: "grammar", q: "122- اختر الجملة الخطأ لغوياً:", options: ["يواجه الباحث تحديات منهجية.", "قابل الرجل صديقه.", "البيت يقابل المسجد.", "يقابل الباحث تحديات منهجية."], ans: 3, note: "الصحيح: يواجه تحديات." },
-            { ch: 1, type: "grammar", q: "123- اختر الجملة الصحيحة لغوياً:", options: ["ترجحت السفينة بين الأمواج.", "تأرجحت كفة الفريق الفائز في الدقائق الأخيرة، أي: لم تستقر.", "تأرجحت كفة الحق، أي: غلبت واستقرت.", "ترجح الباحث صحة الفرضية دون ميل إليها."], ans: 1, note: "تأرجح: تذبذب." },
-            { ch: 1, type: "grammar", q: "124- اختر الجملة الخطأ لغوياً:", options: ["ظهر إشكال في تفسير المصطلح.", "يثير النص إشكالًا دلاليًا.", "تعالج الدراسة إشكالية الهوية اللغوية.", "تعترض الباحث إشكالية منهجية صغيرة، هي مجرد لبس في كلمة."], ans: 3, note: "اللبس الجزئي إشكال لا إشكالية." },
-            { ch: 1, type: "grammar", q: "125- اختر الجملة الصحيحة لغوياً:", options: ["حضر الأعضاء إلى الاجتماع، أي: شهدوه.", "حضر الطلاب المحاضرة كاملة.", "حضر الطلاب إلى المحاضرة، أي: شهدوها.", "حضر الوزير إلى الحفل، أي: شهده."], ans: 1, note: "حضر المحاضرة مباشرة." },
-            { ch: 1, type: "grammar", q: "126- اختر الجملة الخطأ لغوياً:", options: ["اجتمعنا في الوقت نفسه.", "فعلتُ الشيء نفسه.", "اجتمعنا في نفس الوقت.", "رأيتُ المشهد ذاته."], ans: 2, note: "الأفصح: في الوقت نفسه." },
-            { ch: 1, type: "grammar", q: "127- اختر الجملة الخطأ لغوياً:", options: ["الملاحظة من أدوات جمع البيانات.", "لدي ملاحظة على صياغة هذه الفقرة، تريد التعليق.", "تعتمد الدراسة على الملاحظة المباشرة.", "لدي ملحوظة على هذه الفقرة."], ans: 1, note: "التعليق ملحوظة." },
-            { ch: 1, type: "grammar", q: "128- اختر الجملة الصحيحة لغوياً:", options: ["الحزب مُرشّح أحد أعضائه، أي: هو الذي رشحه.", "رئيس المجلس مُفوَّض بعض صلاحياته لغيره، أي: مانحها.", "المدرب موجه للفريق.", "المدرب موجّه للفريق، يقصد أنه هو الذي يوجههم."], ans: 2, note: "اسم الفاعل بالكسر." },
-            { ch: 1, type: "grammar", q: "129- اختر الجملة الخطأ لغوياً:", options: ["تعهد المزارع أشجاره بالسقي.", "تعهد الأب أبناءه بالرعاية.", "عاهدت الحديقة بالرعاية.", "عاهد الجندي وطنه على الدفاع عنه."], ans: 2, note: "تعهدت الحديقة بالرعاية." },
-            { ch: 1, type: "grammar", q: "130- اختر الجملة الصحيحة لغوياً:", options: ["«ألم تنتهِ من العمل؟» بلى، لم أنته منه.", "«هل حضر المدير؟» بلى، لم يحضر.", "«أليس هذا هو الحل؟» بلى، هذا هو الحل.", "«أليس هذا هو الحل؟» نعم، هذا هو الحل."], ans: 2, note: "بلى لإثبات المنفي." },
-
-            // الفصل الأول: 131 - 145 إضافية معاني
-            { ch: 1, type: "meaning", q: "131- «تقاعس عن العمل» معناه:", options: ["أسرع إلى أدائه", "طلب المساعدة فيه", "أحجم عنه وتخلّف", "أتقنه وأحسنه"], ans: 2, note: "أحجم وتخلّف." },
-            { ch: 1, type: "meaning", q: "132- المصاحبات اللفظية هي:", options: ["تراكيب جرى الاستعمال العربي على اقتران ألفاظها", "قواعد إعراب الأسماء", "الألفاظ المتضادة", "الكلمات المعربة"], ans: 0, note: "اقتران ألفاظ في الاستعمال." },
-            { ch: 1, type: "meaning", q: "133- «اتخذ القرار» يدل على:", options: ["الأخذ من مصدر", "القبض باليد", "الاختيار والتبني والعزم بعد تفكير", "البدء في الكلام"], ans: 2, note: "التبني والعزم." },
-            { ch: 1, type: "meaning", q: "134- «استهل» يستعمل غالبًا بمعنى:", options: ["دشن المشروع رسميًا", "بدأ الكلام أو صدره بشيء معين", "امتنع عن العمل", "أنهى الحديث"], ans: 1, note: "بدأ الكلام." },
-            { ch: 1, type: "meaning", q: "135- «رغب عن الشيء» معناه:", options: ["مال إليه وطلبه", "زهد فيه وأعرض عنه", "أتقنه", "تضرع من أجله"], ans: 1, note: "زهد وأعرض." },
-            { ch: 1, type: "meaning", q: "136- «موثوق» صفة تدل على أن الشيء:", options: ["جدير بالثقة ويُعتمد عليه", "سُجل في الشهر العقاري", "كثير المراجع حتمًا", "طويل العهد"], ans: 0, note: "جدير بالثقة." },
-            { ch: 1, type: "meaning", q: "137- «أمس» بلا «ال» تدل غالبًا على:", options: ["اليوم السابق ليومك مباشرة", "الماضي بوجه عام", "اليوم التالي", "زمن غير محدد"], ans: 0, note: "اليوم السابق مباشرة." },
-            { ch: 1, type: "meaning", q: "138- «تزعم» معناه:", options: ["كذب عمدًا", "تولى الزعامة أو الرئاسة", "ادعى قولًا", "شك في الخبر"], ans: 1, note: "تولى الرئاسة." },
-            { ch: 1, type: "meaning", q: "139- «أَمَلَ» يدل على:", options: ["الرجاء وتوقع حصول المطلوب", "إمعان النظر", "التردد", "استخلاص الدلالة"], ans: 0, note: "الرجاء." },
-            { ch: 1, type: "meaning", q: "140- «طرح القضية» معناه:", options: ["حسمها", "إبعادها وإلغاؤها", "إيقاظ الجدل حولها خاصة", "عرضها وقدمها للمناقشة"], ans: 3, note: "عرضها للنقاش." },
-            { ch: 1, type: "meaning", q: "141- «يغطي» في أصل دلالته من:", options: ["الستر والإحاطة", "المواجهة", "التتبع", "المعالجة والشرح"], ans: 0, note: "الستر والإحاطة." },
-            { ch: 1, type: "meaning", q: "142- «الإشكالية» هي:", options: ["لبس جزئي في كلمة", "قضية علمية مركبة تضم إشكالات مترابطة", "سؤال يجاب عنه بنعم أو لا", "خطأ إملائي"], ans: 1, note: "قضية مركبة." },
-            { ch: 1, type: "meaning", q: "143- «أعلاه» تعني:", options: ["ما سيأتي", "ما ذكر قبل قليل في الحديث الشفهي", "ما هو أهم", "الموجود في موضع أعلى من الصفحة أو المستند"], ans: 3, note: "موضع أعلى الصفحة." },
-            { ch: 1, type: "meaning", q: "144- «العادي» هو:", options: ["الفريد", "ما تكرر حتى صار مألوفًا", "المفاجئ", "غير الاستثنائي أو غير المتميز"], ans: 3, note: "غير متميز." },
-            { ch: 1, type: "meaning", q: "145- «الشائق» يتعلق بـ:", options: ["الطول", "الشوق والحنين", "الأهمية العلمية", "التشويق وشد الانتباه"], ans: 1, note: "الشوق والحنين." },
-
-            // الفصل الثاني: 1 - 30 جمل
-            { ch: 2, type: "grammar", q: "1- اختر الجملة الصحيحة لغوياً:", options: ["اندلعت حربان عظمتان في القرن العشرين.", "ترتبت على القرار نتيجتان عظمتان.", "هذه مسؤولية عظمى.", "تعرضت الشركة لخسارتين عظمتين."], ans: 2, note: "عظمى للشأن والأهمية." },
-            { ch: 2, type: "grammar", q: "2- اختر الجملة الخطأ لغوياً:", options: ["تعرضت الشركة لخسارتين عظميين.", "واجهت الدولة أزمتين كبريتين.", "ترتبت على القرار نتيجتان عظميان.", "شهدت البلاد كارثتين كبريين."], ans: 1, note: "المثنى: كبريان / كبريين." },
-            { ch: 2, type: "grammar", q: "3- اختر الجملة الصحيحة لغوياً:", options: ["شهد التاريخ حربين عظمتين.", "هاتان مصيبتان عظمتان.", "في الساعد عظميان الكعبرة والزند.", "في الساعد عظمتان: الكعبرة والزند."], ans: 3, note: "عظمتان مثنى عظمة." },
-            { ch: 2, type: "grammar", q: "4- اختر الجملة الصحيحة لغوياً:", options: ["تتوافر شروط التعيين في المتقدم.", "تتوفر شروط التعيين في المتقدم.", "تتوفر صفات القائد الناجح فيه، أي: اجتمعت واكتملت.", "تتوافر المياه الصالحة للشرب، أي: توجد فقط."], ans: 0, note: "تتوافر: تجتمع وتكتمل." },
-            { ch: 2, type: "grammar", q: "5- اختر الجملة الخطأ لغوياً:", options: ["تتوافر الأجهزة الحديثة في المختبر، أي: توجد فيه.", "تتوافر مقومات التنمية المستدامة.", "تتوفر الكتب في المكتبة.", "تتوفر فرص عمل للشباب."], ans: 0, note: "تتوفر: توجد." },
-            { ch: 2, type: "grammar", q: "6- اختر الجملة الصحيحة لغوياً:", options: ["أكمل الرجل عامه الخمسين.", "أتم المدين المبلغ الناقص بإضافة ما نقص منه.", "أكملت الطفلة السنة العاشرة من عمرها.", "أتم الرجل عامه الخمسين."], ans: 3, note: "أتم: استوفى الغاية." },
-            { ch: 2, type: "grammar", q: "7- اختر الجملة الخطأ لغوياً:", options: ["أكمل بناء المسجد.", "أتم الصيام.", "أتم المبلغ المطلوب.", "أكمل كتابة البحث."], ans: 2, note: "أكمل سد النقص." },
-            { ch: 2, type: "grammar", q: "8- اختر الجملة الصحيحة لغوياً:", options: ["استمعت صوت الجرس من مكتبي دون قصد.", "سمع الطالب إلى المحاضرة بقصد وانتباه.", "استمع الباحث إلى ملاحظات المناقشين بعناية.", "سمع الباحث إلى ملاحظات المناقشين بعناية."], ans: 2, note: "استمع: بقصد." },
-            { ch: 2, type: "grammar", q: "9- اختر الجملة الخطأ لغوياً:", options: ["استمع أعضاء اللجنة إلى المداخلات مع استمرارهم في تبادل الآراء.", "سمعت صوت الجرس من مكتبي.", "أنصت الحضور إلى كلمة رئيس الجلسة في صمت تام.", "أنصت الباحث إلى التسجيل وهو يناقش زميله."], ans: 3, note: "الإنصات سكوت مع كامل الانتباه." },
-            { ch: 2, type: "grammar", q: "10- اختر الجملة الصحيحة لغوياً:", options: ["يضمن التخطيط استغلالًا مستديمًا للموارد.", "تسعى المؤسسات إلى تحقيق نمو مستدام.", "تسعى المؤسسات إلى تحقيق تنمية مستديمة بسياسات تحفظ الموارد.", "أصبح الاقتصاد المستديم، الذي تحفظه السياسات، هدفًا للخطط."], ans: 1, note: "مستدام: يُحافظ عليه بوسائل." },
-            { ch: 2, type: "grammar", q: "11- اختر الجملة الصحيحة لغوياً:", options: ["أصبح المتهم مدينًا بعد ثبوت ارتكابه الجريمة.", "أحمد مدين للبنك بمبلغ من المال.", "أحمد مدان للبنك بمبلغ من المال.", "تعهّد المُدان للبنك بسداد القرض."], ans: 1, note: "مدين: عليه دين." },
-            { ch: 2, type: "grammar", q: "12- اختر الجملة الخطأ لغوياً:", options: ["طلب البنك من المدين تسوية المبلغ المتأخر.", "أوقف الموظف المُدان بعد ثبوت المخالفة.", "تعهد المُدان بسداد ثمن المحصول للتاجر.", "ظل المزارع مدينًا للتاجر بثمن المحصول."], ans: 2, note: "الصحيح: المدين." },
-            { ch: 2, type: "grammar", q: "13- اختر الجملة الصحيحة لغوياً:", options: ["يمتلك مهارة فطرية لم يتدرب عليها ولم يمارسها قط.", "القدرة لا تكون إلا بالتدريب، ولا تكون فطرية.", "يوصف بالكفاءة وإن أساء الأداء ولم يحقق النتائج.", "يمتلك مهارةً في التحرير اللغوي اكتسبها بالتدريب."], ans: 3, note: "المهارة تُكتسب بالتدريب." },
-            { ch: 2, type: "grammar", q: "14- اختر الجملة الخطأ لغوياً:", options: ["كل معضلة مشكلة.", "كل مشكلة معضلة.", "ليست كل مشكلة معضلة.", "الأزمة موقف حرج يتطلب تدخلًا سريعًا."], ans: 1, note: "ليست كل مشكلة معضلة." },
-            { ch: 2, type: "grammar", q: "15- اختر الجملة الصحيحة لغوياً:", options: ["كانت أمنيته أن يرى العالم يعمه السلام.", "الطموح ميل لا يقترن بسعي ولا عمل.", "الأمنية لا تكون إلا فيما يمكن تحقيقه.", "الرغبة أمر مستحيل لا يمكن السعي إليه."], ans: 0, note: "الأمنية تمنٍّ." },
-            { ch: 2, type: "grammar", q: "16- اختر الجملة الخطأ لغوياً:", options: ["تؤدي الأسرة دورًا أساسيًا في تربية الأبناء على احترام الآخرين.", "التربية أشمل من التعليم.", "التعلّم هو نقل المعلم المعارف إلى الطلاب.", "يحتاج تعلم اللغة إلى ممارسة مستمرة."], ans: 2, note: "التعليم نقل المعرفة، والتعلم اكتسابها." },
-            { ch: 2, type: "grammar", q: "17- اختر الجملة الصحيحة لغوياً:", options: ["أدى البحث إلى اكتشاف نوع جديد من الكائنات البحرية.", "نجح المهندس في اكتشاف جهاز لم يكن له وجود من قبل.", "ابتكر الباحثون جزيرةً كانت موجودة منذ القدم.", "أدّى البحث إلى اختراع نوع من الكائنات البحرية الموجودة منذ القدم."], ans: 0, note: "الاكتشاف للموجود." },
-            { ch: 2, type: "grammar", q: "18- اختر الجملة الخطأ لغوياً:", options: ["كل تغيير تطوير.", "تهدف الخطة إلى إصلاح أوجه القصور الإداري.", "تعمل الجامعة على تطوير برامجها باستمرار.", "قد يكون التغيير سلبيًا."], ans: 0, note: "التطوير للأحسن فقط." },
-            { ch: 2, type: "grammar", q: "19- اختر الجملة الصحيحة لغوياً:", options: ["التفوق هو مجرد بلوغ الحد الأدنى للنجاح.", "حقق الطالب نجاحًا في اجتياز الاختبار.", "الإنجاز لا يطلق إلا على العمل الكبير.", "كل من نجح في الامتحان متفوق على غيره."], ans: 1, note: "النجاح بلوغ الهدف." },
-            { ch: 2, type: "grammar", q: "20- اختر الجملة الخطأ لغوياً:", options: ["يقوم العلم على الملاحظة والتجربة.", "تعكس القراءة المستمرة ثقافة الإنسان.", "كل علم معرفة.", "كل معرفة علم."], ans: 3, note: "المعرفة أعم من العلم." },
-            { ch: 2, type: "grammar", q: "21- اختر الجملة الصحيحة لغوياً:", options: ["اتخذ المدير فكرةً حازمة بمعاقبة المخالفين فعليًا.", "الفكرة هي السلوك العملي الذي يتخذه الإنسان.", "الرأي هو التطبيق العملي للموقف.", "اتخذ المدير موقفًا حازمًا تجاه المخالفات."], ans: 3, note: "الموقف اتجاه عملي." },
-            { ch: 2, type: "grammar", q: "22- اختر الجملة الخطأ لغوياً:", options: ["تلقى الفريق نبأ الفوز بالجائزة بفرح كبير.", "كل نبأ خبر.", "كل خبر نبأ.", "دار حديث طويل بين الباحثين حول نتائج الدراسة."], ans: 2, note: "النبأ خبر ذو شأن." },
-            { ch: 2, type: "grammar", q: "23- اختر الجملة الصحيحة لغوياً:", options: ["القول لا يطلق إلا على الكلام الكثير.", "الحديث لفظ منفرد لا تبادل فيه بين أطراف.", "دار حديث بين الأستاذ وطلابه عن قضايا اللغة.", "الكلام ألفاظ لا يلزم أن تفيد معنى."], ans: 2, note: "الحديث كلام متبادل." },
-            { ch: 2, type: "grammar", q: "24- اختر الجملة الخطأ لغوياً:", options: ["غاية الباحث خدمة اللغة العربية.", "لم يكن مقصده من النقد التجريح.", "كان الهدف من المشروع تحسين جودة التعليم.", "الغاية نتيجة أضيق من الهدف دائمًا."], ans: 3, note: "الغاية أسمى وأوسع." },
-            { ch: 2, type: "grammar", q: "25- اختر الجملة الصحيحة لغوياً:", options: ["أنا أظن أنني نجحت فالنتيجة ثابتة لا تحتمل الخطأ.", "أعتقد أنني نجحت. (قبل ظهور النتيجة)", "أنا أشك أنني نجحت بعد رؤية اسمي ضمن الناجحين.", "أنا على يقين أنني نجحت. (قبل ظهور النتيجة)"], ans: 1, note: "الاعتقاد اقتناع قد يخطئ." },
-            { ch: 2, type: "grammar", q: "26- اختر الجملة الخطأ لغوياً:", options: ["أوقن أن هذا أقصر طريق، وقد أكون مخطئًا.", "أعتقد أن هذا الدواء نافع، وقد أغيّر رأيي إذا ظهرت أدلة.", "أظن أن الاجتماع سيبدأ في موعده.", "ساوره الشك في صحة الخبر فقرر التحقق منه."], ans: 0, note: "اليقين لا يحتمل الخطأ." },
-            { ch: 2, type: "grammar", q: "27- اختر الجملة الصحيحة لغوياً:", options: ["أنا على يقين، لكني أرجح ولا أجزم.", "أنا في ظنّ؛ لأن الاحتمالين متساويان تمامًا عندي.", "لا أدري أمغلقة الجامعة غدًا أم مفتوحة؛ فأنا في شك.", "أنا أشك في الأمر؛ لأني أجزم بصحته."], ans: 2, note: "الشك تردد متساوٍ." },
-            { ch: 2, type: "grammar", q: "28- اختر الجملة الصحيحة لغوياً:", options: ["الخشية خوف لا علم فيه ولا تعظيم.", "تدفع خشية الله الإنسان إلى الاستقامة.", "الرهبة أضعف درجات الخوف.", "الخوف أخص من الخشية."], ans: 1, note: "الخشية خوف مع علم وتعظيم." },
-            { ch: 2, type: "grammar", q: "29- اختر الجملة الخطأ لغوياً:", options: ["البيان إظهار المعنى بأسلوب يزيل اللبس.", "التفسير هو ذكر المعنى دون كشف عن أسبابه أو علله.", "التفسير كشف عن أسباب الشيء أو مقصده.", "التوضيح زيادة شرح لما قد يكون غامضًا."], ans: 1, note: "التفسير كشف الأسباب والمقاصد." },
-            { ch: 2, type: "grammar", q: "30- اختر الجملة الخطأ لغوياً:", options: ["القاعة الكبرى.", "نال شرفًا عظيمًا.", "المدن العظمى، والمقصود: الأكبر حجمًا.", "الشركات الكبرى."], ans: 2, note: "الأكبر حجمًا: الكبرى." },
-
-            // الفصل الثاني: 31 - 45 معاني
-            { ch: 2, type: "meaning", q: "31- ما معنى «المعضلة»؟", options: ["مشكلة شديدة التعقيد يصعب إيجاد حل لها.", "أي أمر يحتاج إلى حل وقد يكون بسيطًا.", "موقف حرج مفاجئ يتطلب تدخلًا سريعًا.", "أمر يتمناه الإنسان ولو كان بعيد المنال."], ans: 0, note: "مشكلة معقدة صعبة الحل." },
-            { ch: 2, type: "meaning", q: "32- «إتقان أداء عمل معين نتيجة التدريب والممارسة» هو معنى:", options: ["الكفاءة", "الإنجاز", "القدرة", "المهارة"], ans: 3, note: "المهارة." },
-            { ch: 2, type: "meaning", q: "33- ما معنى «المدان»؟", options: ["من عليه دين يجب سداده.", "من ثبتت إدانته بارتكاب جريمة أو مخالفة.", "من له دين على غيره.", "من وُجّه إليه اتهام ولم يُفصل فيه بعد."], ans: 1, note: "ثبتت إدانته." },
-            { ch: 2, type: "meaning", q: "34- أي لفظ يدل على إدراك الصوت بقصد أو بغير قصد؟", options: ["الإنصات", "الاستماع", "السماع", "الإصغاء"], ans: 2, note: "السماع." },
-            { ch: 2, type: "meaning", q: "35- ما الذي يميز «الإنصات» عن «الاستماع»؟", options: ["مجرد إدراك الصوت بحاسة السمع.", "إمكان الانشغال بعمل آخر أثناءه.", "وقوع الصوت في الأذن من غير قصد.", "السكوت مع كمال الانتباه وترك ما يشغل."], ans: 3, note: "السكوت مع كمال الانتباه." },
-            { ch: 2, type: "meaning", q: "36- ما معنى «تتوافر»؟", options: ["توجد أو تكون متاحة فقط.", "تقل أو تندر.", "تجتمع أو تكتمل.", "تتكرر مرة بعد مرة."], ans: 2, note: "تجتمع وتكتمل." },
-            { ch: 2, type: "meaning", q: "37- «إيجاد شيء جديد لم يكن له وجود من قبل» هو:", options: ["الاختراع", "الاكتشاف", "التطوير", "الابتكار"], ans: 0, note: "الاختراع." },
-            { ch: 2, type: "meaning", q: "38- ما معنى «الإصلاح»؟", options: ["استبدال حال بحال سواء إلى الأحسن أو الأسوأ.", "الارتقاء بالشيء وتحسينه.", "تقديم فكرة جديدة لم تكن موجودة من قبل أصلًا.", "إزالة الخلل وإعادة الشيء إلى حالته السليمة."], ans: 3, note: "إزالة الخلل." },
-            { ch: 2, type: "meaning", q: "39- ما معنى «النبأ»؟", options: ["خبر ذو شأن يلفت الانتباه ويترتب عليه أثر.", "رأي يتبناه الإنسان تجاه قضية.", "الكلام المتبادل بين شخصين.", "كل معلومة تُنقل ولو كانت عادية."], ans: 0, note: "خبر ذو شأن." },
-            { ch: 2, type: "meaning", q: "40- أي لفظ معناه «النتيجة المحددة التي يسعى الإنسان إلى تحقيقها»؟", options: ["الرغبة", "الهدف", "الغاية", "المقصد"], ans: 1, note: "الهدف." },
-            { ch: 2, type: "meaning", q: "41- ما معنى «الظن»؟", options: ["ترجيح أحد الاحتمالين مع بقاء احتمال الخطأ.", "علم ثابت لا يحتمل الشك.", "التردد بين أمرين دون ترجيح.", "حكم يستقر في النفس ويؤمن صاحبه بصحته."], ans: 0, note: "ترجيح مع احتمال الخطأ." },
-            { ch: 2, type: "meaning", q: "42- ما معنى «الخشية»؟", options: ["خوف يصاحبه علم وتعظيم لمن يُخشى منه.", "خوف شديد يمتزج بالإجلال والهيبة.", "مجرد القلق من وقوع مكروه.", "خوف شديد يملأ النفس بلا علم."], ans: 0, note: "خوف مع علم وتعظيم." },
-            { ch: 2, type: "meaning", q: "43- «الكشف عن أسباب الشيء أو معناه أو مقصده وبيان علله» هو:", options: ["التأويل", "التفسير", "التوضيح", "البيان"], ans: 1, note: "التفسير." },
-            { ch: 2, type: "meaning", q: "44- «الحصيلة الواسعة من المعارف والقيم والاتجاهات» هي معنى:", options: ["المعرفة", "الخبرة", "العلم", "الثقافة"], ans: 3, note: "الثقافة." },
-            { ch: 2, type: "meaning", q: "45- ما معنى «التربية»؟", options: ["بناء شخصية الفرد وتنمية قيمه وسلوكه مع معارفه.", "نقل المعارف من المعلم إلى المتعلم فقط.", "تطوير المناهج الدراسية فقط.", "اكتساب الفرد مهارة بالتدريب فقط."], ans: 0, note: "بناء الشخصية." }
-        ];
-
-        // ============================================================
-        // 4. THEME & NAVIGATION
-        // ============================================================
-        function applyTheme(isDark) {
-            document.documentElement.classList.toggle('dark', isDark);
-            localStorage.setItem('arabicAppTheme', isDark ? 'dark' : 'light');
-        }
-        const savedTheme = localStorage.getItem('arabicAppTheme');
-        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            applyTheme(true);
-        }
-        document.getElementById('themeToggleDesktop').addEventListener('click', () => applyTheme(!document.documentElement.classList.contains('dark')));
-        document.getElementById('themeToggleMobile').addEventListener('click', () => applyTheme(!document.documentElement.classList.contains('dark')));
-
-        const sidebar = document.getElementById('sidebar');
-        const sidebarOverlay = document.getElementById('sidebarOverlay');
-        function toggleSidebar(open) {
-            sidebar.classList.toggle('translate-x-full', !open);
-            sidebarOverlay.classList.toggle('hidden', !open);
-        }
-        document.getElementById('openSidebarBtn').addEventListener('click', () => toggleSidebar(true));
-        document.getElementById('closeSidebarBtn').addEventListener('click', () => toggleSidebar(false));
-        sidebarOverlay.addEventListener('click', () => toggleSidebar(false));
-
-        let randQuizInitialized = false;
-        function switchView(viewName) {
-            document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
-            const target = document.getElementById(`view-${viewName}`);
-            if (target) target.classList.remove('hidden');
-
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                btn.className = btn.dataset.view === viewName
-                    ? "nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition-all bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 shadow-sm"
-                    : "nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70";
-            });
-            toggleSidebar(false);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            if (viewName === 'quiz-50' && !randQuizInitialized) startRandomQuiz();
-        }
-        document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.view)));
-
-        function updateBestScoreUI() {
-            const best = localStorage.getItem('arabicBestScore50');
-            document.getElementById('statBestScore').textContent = best ? `${best}%` : '--';
-        }
-        updateBestScoreUI();
-
-        // ============================================================
-        // 5. RENDER RULES & SUMMARY
-        // ============================================================
-        function renderChapterCards(rules, gridId, emptyId, badgeClass) {
-            const grid = document.getElementById(gridId);
-            const empty = document.getElementById(emptyId);
-            grid.innerHTML = '';
-            if (!rules.length) { empty.classList.remove('hidden'); return; }
-            empty.classList.add('hidden');
-            rules.forEach(rule => {
-                const card = document.createElement('div');
-                card.className = "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm flex flex-col gap-2";
-                card.innerHTML = `
-                    <div class="flex items-start justify-between gap-2">
-                        <h3 class="font-heading font-bold text-base">${rule.title}</h3>
-                        <span class="shrink-0 text-xs font-bold px-2.5 py-0.5 rounded-full ${badgeClass}">#${rule.id}</span>
-                    </div>
-                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${rule.desc}</p>
-                `;
-                grid.appendChild(card);
-            });
-        }
-        renderChapterCards(chapter1Rules, 'ch1Grid', 'ch1Empty', 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300');
-        renderChapterCards(chapter2Rules, 'ch2Grid', 'ch2Empty', 'bg-violet-50 text-violet-700 dark:bg-violet-950/60 dark:text-violet-300');
-
-        document.getElementById('searchCh1').addEventListener('input', (e) => {
-            const q = e.target.value.trim().toLowerCase();
-            renderChapterCards(chapter1Rules.filter(r => r.title.toLowerCase().includes(q) || r.desc.toLowerCase().includes(q)), 'ch1Grid', 'ch1Empty', 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300');
-        });
-        document.getElementById('searchCh2').addEventListener('input', (e) => {
-            const q = e.target.value.trim().toLowerCase();
-            renderChapterCards(chapter2Rules.filter(r => r.title.toLowerCase().includes(q) || r.desc.toLowerCase().includes(q)), 'ch2Grid', 'ch2Empty', 'bg-violet-50 text-violet-700 dark:bg-violet-950/60 dark:text-violet-300');
-        });
-
-        let currentSummaryFilter = 'all';
-        const allSummaryData = [
-            ...chapter1Rules.map(r => ({ ...r, ch: 'ch1', chLabel: 'الفصل الأول' })),
-            ...chapter2Rules.map(r => ({ ...r, ch: 'ch2', chLabel: 'الفصل الثاني' }))
-        ];
-        function renderSummaryTable() {
-            const tbody = document.getElementById('summaryTableBody');
-            const query = document.getElementById('searchSummary').value.trim().toLowerCase();
-            tbody.innerHTML = '';
-            const filtered = allSummaryData.filter(item =>
-                (currentSummaryFilter === 'all' || item.ch === currentSummaryFilter) &&
-                (!query || item.title.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query))
-            );
-            if (!filtered.length) {
-                tbody.innerHTML = `<tr><td colspan="4" class="text-center py-8 text-slate-500">لا توجد نتائج مطابقة.</td></tr>`;
-                return;
-            }
-            filtered.forEach(item => {
-                const badge = item.ch === 'ch1'
-                    ? "bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300"
-                    : "bg-violet-50 text-violet-700 dark:bg-violet-950/60 dark:text-violet-300";
-                tbody.innerHTML += `
-                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                        <td class="py-3 px-4 font-bold text-slate-400">${item.id}</td>
-                        <td class="py-3 px-4"><span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold ${badge}">${item.chLabel}</span></td>
-                        <td class="py-3 px-4 font-heading font-bold">${item.title}</td>
-                        <td class="py-3 px-4 text-slate-600 dark:text-slate-300">${item.desc}</td>
-                    </tr>
-                `;
-            });
-        }
-        document.querySelectorAll('.summary-filter-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                currentSummaryFilter = btn.dataset.filter;
-                document.querySelectorAll('.summary-filter-btn').forEach(b => b.className = "summary-filter-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300");
-                btn.className = "summary-filter-btn px-3 py-1.5 rounded-lg bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm";
-                renderSummaryTable();
-            });
-        });
-        document.getElementById('searchSummary').addEventListener('input', renderSummaryTable);
-        renderSummaryTable();
-
-        // ============================================================
-        // 6. CHAPTER QUIZZES WITH LOCALSTORAGE & FILTERING
-        // ============================================================
-        const letters = ['أ', 'ب', 'ج', 'د'];
-        const STORAGE_KEY_CH1 = 'arabicQuizStateCh1_v1';
-        const STORAGE_KEY_CH2 = 'arabicQuizStateCh2_v1';
-
-        function loadQuizState(key) {
-            try {
-                const raw = localStorage.getItem(key);
-                if (raw) return JSON.parse(raw);
-            } catch (e) {}
-            return { answers: {} };
-        }
-        function saveQuizState(key, state) {
-            try { localStorage.setItem(key, JSON.stringify(state)); } catch (e) {}
-        }
-
-        let ch1State = loadQuizState(STORAGE_KEY_CH1);
-        let ch2State = loadQuizState(STORAGE_KEY_CH2);
-        let ch1Filter = 'all';
-        let ch2Filter = 'all';
-
-        function renderChapterQuiz(chNum) {
-            const isCh1 = chNum === 1;
-            const allChQuestions = questionBank.filter(q => q.ch === chNum);
-            const state = isCh1 ? ch1State : ch2State;
-            const filter = isCh1 ? ch1Filter : ch2Filter;
-            const container = document.getElementById(isCh1 ? 'ch1QuestionsContainer' : 'ch2QuestionsContainer');
-            container.innerHTML = '';
-
-            let correct = 0, wrong = 0;
-            allChQuestions.forEach((q, idx) => {
-                const uAns = state.answers[idx];
-                if (uAns !== undefined) {
-                    if (uAns === q.ans) correct++;
-                    else wrong++;
-                }
-            });
-
-            const answeredCount = Object.keys(state.answers).length;
-            document.getElementById(isCh1 ? 'ch1CorrectCount' : 'ch2CorrectCount').textContent = correct;
-            document.getElementById(isCh1 ? 'ch1WrongCount' : 'ch2WrongCount').textContent = wrong;
-            document.getElementById(isCh1 ? 'ch1ProgressText' : 'ch2ProgressText').textContent = `${answeredCount} / ${allChQuestions.length} مجاب`;
-            document.getElementById(isCh1 ? 'ch1ProgressBar' : 'ch2ProgressBar').style.width = `${(answeredCount / allChQuestions.length) * 100}%`;
-
-            const filtered = allChQuestions
-                .map((q, idx) => ({ q, idx }))
-                .filter(({ q }) => filter === 'all' || q.type === filter);
-
-            filtered.forEach(({ q, idx }) => {
-                const uAns = state.answers[idx];
-                const isAnswered = uAns !== undefined;
-
-                const card = document.createElement('div');
-                card.className = "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4";
-
-                const optsHtml = q.options.map((opt, oIdx) => {
-                    let cls = "w-full text-right p-3.5 rounded-xl border text-sm font-medium transition-all flex items-center gap-3 ";
-                    if (!isAnswered) cls += "border-slate-200 dark:border-slate-700 hover:border-indigo-400 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/30";
-                    else if (oIdx === q.ans) cls += "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 font-bold";
-                    else if (oIdx === uAns) cls += "border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200";
-                    else cls += "border-slate-100 dark:border-slate-800 opacity-60";
-
-                    const badgeCls = isAnswered && oIdx === q.ans ? "bg-emerald-500 text-white" :
-                                     isAnswered && oIdx === uAns ? "bg-rose-500 text-white" :
-                                     "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300";
-
-                    return `<button type="button" ${isAnswered ? 'disabled' : ''} onclick="answerChapterQ(${chNum}, ${idx}, ${oIdx})" class="${cls}">
-                        <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${badgeCls}">${letters[oIdx]}</span>
-                        <span>${opt}</span>
-                    </button>`;
-                }).join('');
-
-                const noteHtml = isAnswered
-                    ? `<div class="rounded-xl px-4 py-2.5 text-xs font-semibold ${uAns === q.ans ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300' : 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300'}">
-                        ${uAns === q.ans ? 'إجابة صحيحة!' : `إجابة خاطئة — الصحيح: (${letters[q.ans]}) ${q.options[q.ans]}`} ${q.note ? `• ${q.note}` : ''}
-                       </div>`
-                    : '';
-
-                card.innerHTML = `
-                    <div class="flex items-start justify-between gap-3">
-                        <div class="flex items-start gap-3">
-                            <span class="w-8 h-8 rounded-xl ${isCh1 ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300' : 'bg-violet-50 text-violet-700 dark:bg-violet-950/60 dark:text-violet-300'} font-bold text-sm flex items-center justify-center shrink-0">${idx + 1}</span>
-                            <h3 class="font-heading font-bold text-base pt-0.5">${q.q}</h3>
-                        </div>
-                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 shrink-0">${q.type === 'grammar' ? 'جمل' : 'معاني'}</span>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optsHtml}</div>
-                    ${noteHtml}
-                `;
-                container.appendChild(card);
-            });
-        }
-
-        window.answerChapterQ = function(chNum, idx, oIdx) {
-            const isCh1 = chNum === 1;
-            const state = isCh1 ? ch1State : ch2State;
-            if (state.answers[idx] !== undefined) return;
-            state.answers[idx] = oIdx;
-            saveQuizState(isCh1 ? STORAGE_KEY_CH1 : STORAGE_KEY_CH2, state);
-            renderChapterQuiz(chNum);
-        };
-
-        document.querySelectorAll('.ch1-filter-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                ch1Filter = btn.dataset.ch1Filter;
-                document.querySelectorAll('.ch1-filter-btn').forEach(b => b.className = "ch1-filter-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300");
-                btn.className = "ch1-filter-btn px-3 py-1.5 rounded-lg bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm";
-                renderChapterQuiz(1);
-            });
-        });
-
-        document.querySelectorAll('.ch2-filter-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                ch2Filter = btn.dataset.ch2Filter;
-                document.querySelectorAll('.ch2-filter-btn').forEach(b => b.className = "ch2-filter-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300");
-                btn.className = "ch2-filter-btn px-3 py-1.5 rounded-lg bg-white dark:bg-slate-700 text-violet-600 dark:text-violet-300 shadow-sm";
-                renderChapterQuiz(2);
-            });
-        });
-
-        document.getElementById('resetCh1QuizBtn').addEventListener('click', () => {
-            ch1State = { answers: {} };
-            saveQuizState(STORAGE_KEY_CH1, ch1State);
-            renderChapterQuiz(1);
-        });
-        document.getElementById('resetCh2QuizBtn').addEventListener('click', () => {
-            ch2State = { answers: {} };
-            saveQuizState(STORAGE_KEY_CH2, ch2State);
-            renderChapterQuiz(2);
-        });
-
-        renderChapterQuiz(1);
-        renderChapterQuiz(2);
-
-        // ============================================================
-        // 7. RANDOM 50 QUESTION QUIZ (WITH OPTION SHUFFLING)
-        // ============================================================
-        let randQuestions = [];
-        let randAnswers = {};
-        let randCurrentIdx = 0;
-
-        function shuffleArray(arr) {
-            const copy = [...arr];
-            for (let i = copy.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [copy[i], copy[j]] = [copy[j], copy[i]];
-            }
-            return copy;
-        }
-
-        function startRandomQuiz() {
-            randQuizInitialized = true;
-            const picked = shuffleArray(questionBank).slice(0, 50);
-            randQuestions = picked.map(item => {
-                const indexedOpts = item.options.map((text, origIdx) => ({ text, origIdx }));
-                const shuffledOpts = shuffleArray(indexedOpts);
-                const newAns = shuffledOpts.findIndex(o => o.origIdx === item.ans);
-                return {
-                    ch: item.ch,
-                    type: item.type,
-                    q: item.q,
-                    note: item.note || '',
-                    options: shuffledOpts.map(o => o.text),
-                    ans: newAns
-                };
-            });
-            randAnswers = {};
-            randCurrentIdx = 0;
-
-            document.getElementById('randomQuizResult').classList.add('hidden');
-            document.getElementById('randomQuizActive').classList.remove('hidden');
-            renderRandomQuestion();
-        }
-
-        function renderRandomQuestion() {
-            const item = randQuestions[randCurrentIdx];
-            const userAns = randAnswers[randCurrentIdx];
-            const isAnswered = userAns !== undefined;
-
-            let correct = 0, wrong = 0;
-            Object.entries(randAnswers).forEach(([idx, ans]) => {
-                if (randQuestions[idx].ans === ans) correct++;
-                else wrong++;
-            });
-
-            document.getElementById('randCurrentIdx').textContent = randCurrentIdx + 1;
-            document.getElementById('randCorrectCount').textContent = correct;
-            document.getElementById('randWrongCount').textContent = wrong;
-            document.getElementById('randProgressBar').style.width = `${((randCurrentIdx + 1) / 50) * 100}%`;
-
-            document.getElementById('randQuestionBadge').textContent = item.ch === 1 ? 'الفصل الأول' : 'الفصل الثاني';
-            document.getElementById('randQuestionType').textContent = item.type === 'grammar' ? 'سؤال جمل' : 'سؤال معاني';
-            document.getElementById('randQuestionText').textContent = item.q;
-
-            const optContainer = document.getElementById('randOptionsContainer');
-            optContainer.innerHTML = '';
-            item.options.forEach((opt, oIdx) => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.disabled = isAnswered;
-                let cls = "w-full text-right p-4 rounded-2xl border text-sm sm:text-base font-medium transition-all flex items-center gap-3 ";
-                if (!isAnswered) cls += "border-slate-200 dark:border-slate-700 hover:border-indigo-500 hover:bg-indigo-50/50 dark:hover:bg-indigo-950/30";
-                else if (oIdx === item.ans) cls += "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 font-bold";
-                else if (oIdx === userAns) cls += "border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200";
-                else cls += "border-slate-100 dark:border-slate-800 opacity-60";
-
-                btn.className = cls;
-                btn.innerHTML = `<span class="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold shrink-0 bg-slate-100 dark:bg-slate-800">${letters[oIdx]}</span><span>${opt}</span>`;
-                btn.addEventListener('click', () => {
-                    if (randAnswers[randCurrentIdx] !== undefined) return;
-                    randAnswers[randCurrentIdx] = oIdx;
-                    renderRandomQuestion();
-                });
-                optContainer.appendChild(btn);
-            });
-
-            const fb = document.getElementById('randFeedbackBox');
-            if (isAnswered) {
-                fb.classList.remove('hidden');
-                const ok = userAns === item.ans;
-                fb.className = `rounded-2xl p-4 text-sm font-semibold ${ok ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200' : 'bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-200'}`;
-                fb.textContent = ok
-                    ? `أحسنت! إجابة صحيحة. ${item.note}`
-                    : `إجابة غير صحيحة. الإجابة الصحيحة هي: (${letters[item.ans]}) ${item.options[item.ans]}. ${item.note}`;
-            } else {
-                fb.classList.add('hidden');
-            }
-
-            document.getElementById('randPrevBtn').disabled = randCurrentIdx === 0;
-            const nextBtn = document.getElementById('randNextBtn');
-            nextBtn.textContent = randCurrentIdx === 49 ? 'عرض النتيجة النهائية' : 'السؤال التالي';
-        }
-
-        document.getElementById('randPrevBtn').addEventListener('click', () => {
-            if (randCurrentIdx > 0) { randCurrentIdx--; renderRandomQuestion(); }
-        });
-        document.getElementById('randNextBtn').addEventListener('click', () => {
-            if (randCurrentIdx < 49) { randCurrentIdx++; renderRandomQuestion(); }
-            else showRandomResult();
-        });
-        document.getElementById('randFinishBtn').addEventListener('click', showRandomResult);
-        document.getElementById('startRandomQuizBtn').addEventListener('click', startRandomQuiz);
-
-        function showRandomResult() {
-            let correct = 0, wrong = 0;
-            const reviewItems = [];
-
-            randQuestions.forEach((q, idx) => {
-                const uAns = randAnswers[idx];
-                if (uAns === q.ans) {
-                    correct++;
-                } else {
-                    wrong++;
-                    reviewItems.push({ idx, q, uAns });
-                }
-            });
-
-            const pct = Math.round((correct / 50) * 100);
-            const prevBest = Number(localStorage.getItem('arabicBestScore50') || 0);
-            if (pct > prevBest) {
-                localStorage.setItem('arabicBestScore50', String(pct));
-                updateBestScoreUI();
-            }
-
-            let grade = "يحتاج إلى مراجعة إضافية";
-            if (pct >= 90) grade = "ممتاز جداً";
-            else if (pct >= 80) grade = "جيد جداً";
-            else if (pct >= 65) grade = "جيد";
-            else if (pct >= 50) grade = "مقبول";
-
-            document.getElementById('resultGradeText').textContent = grade;
-            document.getElementById('resultPercentage').textContent = `${pct}%`;
-            document.getElementById('resultCorrect').textContent = correct;
-            document.getElementById('resultWrong').textContent = wrong;
-
-            const reviewBox = document.getElementById('wrongAnswersReview');
-            const reviewList = document.getElementById('wrongAnswersList');
-            reviewList.innerHTML = '';
-
-            if (reviewItems.length) {
-                reviewBox.classList.remove('hidden');
-                reviewItems.forEach(({ idx, q, uAns }) => {
-                    const card = document.createElement('div');
-                    card.className = "bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-900/60 rounded-2xl p-4 space-y-2 text-sm";
-                    card.innerHTML = `
-                        <p class="font-heading font-bold">سؤال ${idx + 1}: ${q.q}</p>
-                        <p class="text-rose-600 dark:text-rose-400">إجابتك: ${uAns !== undefined ? `(${letters[uAns]}) ${q.options[uAns]}` : 'لم تتم الإجابة'}</p>
-                        <p class="text-emerald-600 dark:text-emerald-400 font-bold">الصحيح: (${letters[q.ans]}) ${q.options[q.ans]}</p>
-                        ${q.note ? `<p class="text-xs text-slate-500">${q.note}</p>` : ''}
-                    `;
-                    reviewList.appendChild(card);
-                });
-            } else {
-                reviewBox.classList.add('hidden');
-            }
-
-            document.getElementById('randomQuizActive').classList.add('hidden');
-            document.getElementById('randomQuizResult').classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        // Initialize Dashboard & Icons
-        switchView('dashboard');
-        lucide.createIcons();
-    </script>
+    init();
+  </script>
 </body>
 </html>
