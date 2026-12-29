@@ -1,1199 +1,990 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="light">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مراجعة علم النقوش - المستوى السابع</title>
-  <!-- Tailwind CSS -->
+  <title>مراجعة علم النقوش - المستوى السابع | منصة تفاعلية</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            cairo: ['Cairo', 'Tajawal', 'sans-serif'],
+            sans: ['Cairo', 'IBM Plex Sans Arabic', 'sans-serif'],
           },
           colors: {
             brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              200: '#c7d2fe',
-              300: '#a5b4fc',
-              400: '#818cf8',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
-              800: '#3730a3',
-              900: '#312e81',
+              50: '#f0f5fa',
+              100: '#dce8f4',
+              500: '#1d4ed8',
+              600: '#1e40af',
+              700: '#1e3a8a',
+              800: '#172554',
+            },
+            gold: {
+              500: '#b45309',
+              600: '#92400e',
             }
           }
         }
       }
-    }
+    };
   </script>
-  <!-- Google Fonts: Cairo & Tajawal -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
-    body {
-      font-family: 'Cairo', 'Tajawal', sans-serif;
-      -webkit-tap-highlight-color: transparent;
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-subtle: #e2e8f0;
     }
-    .ltr-term {
+    html.dark {
+      --bg-page: #0b1120;
+      --bg-card: #111827;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-subtle: #1e293b;
+    }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .epigraphy-text {
+      font-family: "Times New Roman", "Palatino Linotype", Georgia, serif;
       direction: ltr;
       unicode-bidi: isolate;
-      display: inline-block;
-      font-family: "Times New Roman", Georgia, system-ui, serif;
-      font-weight: 600;
+      text-align: left;
     }
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
-    .dark ::-webkit-scrollbar-thumb {
-      background: #475569;
+    .tab-panel {
+      animation: fadeSlide 0.22s ease;
     }
     @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade-slide {
-      animation: fadeSlide 0.25s ease-out forwards;
-    }
-    .circular-chart {
-      display: block;
-      max-width: 180px;
-      max-height: 180px;
-    }
-    .circle-bg {
-      fill: none;
-      stroke-width: 3.2;
-    }
-    .circle {
-      fill: none;
-      stroke-width: 3.2;
-      stroke-linecap: round;
-      transition: stroke-dasharray 0.8s ease-out;
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-300 flex flex-col">
-
-  <!-- Header -->
-  <header class="sticky top-0 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <button onclick="goHome()" class="flex items-center gap-2.5 text-right group focus:outline-none">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-500 text-white flex items-center justify-center shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-          </svg>
+<body class="min-h-screen antialiased selection:bg-blue-200 selection:text-blue-900">
+  <!-- Top Navigation & Controls -->
+  <header class="sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-blue-700 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+          ΝΠ
         </div>
         <div>
-          <h1 class="font-bold text-sm sm:text-lg leading-tight text-slate-900 dark:text-white">مراجعة علم النقوش - المستوى السابع</h1>
-          <p id="header-sub" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">كشكول م7 + أسئلة د. إبراهيم</p>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
+            مراجعة علم النقوش — المستوى السابع
+          </h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            منصة تفاعلية مبنية على ملف: <span class="font-semibold">نقوش_كاملة_مع_الأسئلة.pdf</span> (16 نقشًا · 111 سؤالًا مرجعيًا)
+          </p>
         </div>
-      </button>
+      </div>
 
       <div class="flex items-center gap-2">
-        <!-- Timer -->
-        <div id="header-timer" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 cursor-pointer select-none" onclick="toggleTimerVisibility()" title="إخفاء/إظهار المؤقت">
-          <svg class="w-4 h-4 text-brand-600 dark:text-brand-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-          <span id="timer-text" class="ltr-term tabular-nums">00:00</span>
-        </div>
-
-        <!-- Theme Toggle -->
-        <button id="theme-toggle" onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 transition-colors border border-slate-200 dark:border-slate-700" aria-label="تبديل المظهر">
-          <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-          </svg>
-          <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-          </svg>
+        <button id="themeToggle" type="button" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition flex items-center gap-1.5" aria-label="تبديل الوضع الليلي والنهاري">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">داكن</span>
         </button>
       </div>
     </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex gap-1.5 overflow-x-auto pb-2.5 pt-1" role="tablist">
+      <button data-tab="dashboard" class="tab-btn active px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap bg-blue-700 text-white transition" role="tab">
+        📊 النظرة العامة
+      </button>
+      <button data-tab="inscriptions" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" role="tab">
+        🏛️ بنك النقوش (16)
+      </button>
+      <button data-tab="exam" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" role="tab">
+        ✍️ الاختبار التفاعلي
+      </button>
+      <button data-tab="cheatsheet" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" role="tab">
+        📘 المرجع السريع
+      </button>
+    </nav>
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <!-- Toast / Message Box -->
+    <div id="toastBox" class="hidden fixed bottom-5 left-5 z-50 max-w-sm px-4 py-3 rounded-2xl bg-slate-900 text-white text-sm font-semibold shadow-xl border border-slate-700"></div>
 
-    <!-- ==================== 1. DASHBOARD VIEW ==================== -->
-    <section id="view-dashboard" class="space-y-6 animate-fade-slide">
-      <!-- Hero Banner -->
-      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-l from-brand-700 via-brand-600 to-indigo-600 text-white p-6 sm:p-8 shadow-xl shadow-brand-600/15">
-        <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-          <div class="space-y-2.5 max-w-2xl">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold">
-              🏛️ كشكول م7 نقوش إبراهيم + أسئلة المحاضرات
-            </span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold leading-snug">
-              مراجعة علم النقوش - المستوى السابع
-            </h2>
-            <p class="text-brand-100 text-sm sm:text-base leading-relaxed">
-              منصة مراجعة واختبار شاملة تضم الـ 16 نقشًا وأسئلة الجزء الثاني كاملة، مع تمييز النقوش <strong>الهامة جدًا (4، 10، 11)</strong> والتنبيه على الاختلافات بين الكشكول وملف الأسئلة.
-            </p>
+    <!-- ==================== TAB 1: DASHBOARD ==================== -->
+    <section id="tab-dashboard" class="tab-panel space-y-6">
+      <!-- KPI / Confidence Banner -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div class="rounded-2xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">المصادر المعتمدة</div>
+          <div class="text-lg font-extrabold mt-1">كشكول م7 (25 ص) + أسئلة فاينل</div>
+          <div class="text-xs text-amber-700 dark:text-amber-400 mt-1">درجة الثقة: منخفضة (أسئلة محاضرات)</div>
+        </div>
+        <div class="rounded-2xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">النقوش المشروحة</div>
+          <div class="text-2xl font-extrabold mt-1 text-blue-700 dark:text-blue-400">16 نقشًا</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">منها 3 «هام جدًا»: 4، 10، 11</div>
+        </div>
+        <div class="rounded-2xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">إجمالي الأسئلة في الجدول</div>
+          <div class="text-2xl font-extrabold mt-1 text-emerald-700 dark:text-emerald-400">111 سؤالًا</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">النسب تمثل الحجم لا الاحتمال</div>
+        </div>
+        <div class="rounded-2xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">نطاق المراجعة</div>
+          <div class="text-lg font-extrabold mt-1">8 موضوعات رئيسية</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">شواهد قبور · إهدائية · شرفية · جنائزية</div>
+        </div>
+      </div>
+
+      <!-- Start with these 5 -->
+      <div class="rounded-2xl p-5 sm:p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="text-lg font-extrabold flex items-center gap-2">
+            <span>🚀</span> ابدأ بهذه الخمسة
+          </h2>
+          <span class="text-xs px-3 py-1 rounded-full bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-300 font-bold">
+            الأولوية في ملف الأسئلة: النقوش 4، 10، 11
+          </span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div class="p-4 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900">
+            <div class="text-xs font-extrabold text-blue-700 dark:text-blue-300">1 • 29 سؤالًا (26%)</div>
+            <div class="font-bold mt-1">شواهد القبور</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">أكبر عدد أسئلة: التاريخ، المكان، العمر، سبب الوفاة.</p>
           </div>
-          <div class="grid grid-cols-3 gap-3 shrink-0">
-            <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-3 sm:p-4 text-center border border-white/10">
-              <div id="stat-total-q" class="text-xl sm:text-2xl font-extrabold">--</div>
-              <div class="text-[11px] sm:text-xs text-brand-100">سؤال</div>
+          <div class="p-4 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900">
+            <div class="text-xs font-extrabold text-blue-700 dark:text-blue-300">2 • 21 سؤالًا (19%)</div>
+            <div class="font-bold mt-1">النقوش الإهدائية</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">ومعها نقش إيزيس (4) المكتوب عليه «هام جدًا».</p>
+          </div>
+          <div class="p-4 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900">
+            <div class="text-xs font-extrabold text-blue-700 dark:text-blue-300">3 • 17 سؤالًا (15%)</div>
+            <div class="font-bold mt-1">الأسماء المقدسة</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">احفظ 313م و381م وطرق الاختصار والتشفير.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900">
+            <div class="text-xs font-extrabold text-blue-700 dark:text-blue-300">4 • 13 سؤالًا (12%)</div>
+            <div class="font-bold mt-1">النقوش الجنائزية</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">العمر والطبقة الاجتماعية ومعاني الكلمات.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900">
+            <div class="text-xs font-extrabold text-blue-700 dark:text-blue-300">5 • 13 سؤالًا (12%)</div>
+            <div class="font-bold mt-1">النقوش الشرفية</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">الأسماء ومعاني الألقاب والمناصب.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Topics Table & Repeated Patterns -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-x-auto">
+          <h2 class="text-lg font-extrabold mb-3">📋 جدول الموضوعات</h2>
+          <table class="w-full text-sm text-right border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400">
+                <th class="py-2.5 px-2">الموضوع</th>
+                <th class="py-2.5 px-2">الأسئلة (من 111)</th>
+                <th class="py-2.5 px-2">صفحات الكشكول</th>
+                <th class="py-2.5 px-2">نوع السؤال المعتاد</th>
+              </tr>
+            </thead>
+            <tbody id="topicsTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+
+        <div class="rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+          <h2 class="text-lg font-extrabold">🔁 أنماط متكررة</h2>
+          <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300 list-disc pr-5">
+            <li>كل نقش تقريبًا يُسأل عن <strong>نوعه وتاريخه ومكانه</strong>.</li>
+            <li>معنى كلمة <strong>يونانية أو لاتينية</strong> من النقش.</li>
+            <li>في القبور والجنائزية: <strong>العمر أو سبب الوفاة</strong>.</li>
+          </ul>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            <strong>تنويه منهجي:</strong> النسب هي حصة الموضوع من الأسئلة وليست احتمال مجيئه. السنوات والدرجات والاتجاه (78) غير موجودة في الملفات.
+          </div>
+        </div>
+      </div>
+
+      <!-- Pre-Exam Warnings & Notes -->
+      <div class="rounded-2xl p-5 sm:p-6 bg-amber-50/80 dark:bg-amber-950/25 border border-amber-300 dark:border-amber-800">
+        <h2 class="text-lg font-extrabold text-amber-950 dark:text-amber-200 mb-3 flex items-center gap-2">
+          <span>⚠️</span> راجع هذه النقاط قبل الامتحان (تناقضات وتنبيهات الملف)
+        </h2>
+        <div id="warningsList" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: INSCRIPTIONS BANK ==================== -->
+    <section id="tab-inscriptions" class="tab-panel hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+        <div class="flex flex-wrap gap-2" id="inscriptionFilters">
+          <button data-filter="all" class="ins-filter active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-blue-700 text-white">الكل (16)</button>
+          <button data-filter="important" class="ins-filter px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-300">هام جدًا (3)</button>
+          <button data-filter="إهدائي" class="ins-filter px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800">إهدائية</button>
+          <button data-filter="جنائزي" class="ins-filter px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800">جنائزية</button>
+          <button data-filter="شاهد قبر" class="ins-filter px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800">شواهد قبور</button>
+          <button data-filter="شرفي" class="ins-filter px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800">شرفية</button>
+        </div>
+        <input id="insSearch" type="search" placeholder="ابحث باسم النقش أو المكان أو كلمة..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl text-sm border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+      </div>
+      <div id="inscriptionsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 3: INTERACTIVE EXAM ==================== -->
+    <section id="tab-exam" class="tab-panel hidden space-y-5">
+      <!-- Score & Controls -->
+      <div class="rounded-2xl p-4 sm:p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-extrabold">الاختبار التفاعلي واستدعاء المعلومات</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">يشمل جميع أسئلة الجزء الأول (النقوش 1–16) والجزء الثاني (البردي، أدوات النشر، التأريخ، الأسماء المقدسة).</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="examSectionFilter" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+              <option value="all">كل الأقسام</option>
+              <option value="part1">الجزء الأول: النقوش (1–16)</option>
+              <option value="part2_papyrus">النقوش والبردي</option>
+              <option value="part2_tools">أدوات النشر</option>
+              <option value="part2_dating">التأريخ</option>
+              <option value="part2_nomina">الأسماء المقدسة والمسيحية</option>
+            </select>
+            <button id="shuffleBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition">
+              🔀 خلط الأسئلة
+            </button>
+            <button id="reviewWrongBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 text-white hover:bg-rose-700 transition">
+              ❌ مراجعة الأخطاء
+            </button>
+            <button id="resetExamBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              ↺ إعادة ضبط
+            </button>
+          </div>
+        </div>
+
+        <!-- Score Dashboard -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+            <div class="text-xs text-slate-500">المُجاب عليها</div>
+            <div id="statAnswered" class="text-xl font-extrabold">0 / 0</div>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30">
+            <div class="text-xs text-emerald-700 dark:text-emerald-300">الإجابات الصحيحة</div>
+            <div id="statCorrect" class="text-xl font-extrabold text-emerald-700 dark:text-emerald-400">0</div>
+          </div>
+          <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/30">
+            <div class="text-xs text-rose-700 dark:text-rose-300">الأخطاء</div>
+            <div id="statWrong" class="text-xl font-extrabold text-rose-700 dark:text-rose-400">0</div>
+          </div>
+          <div class="p-3 rounded-xl bg-blue-50 dark:bg-blue-950/30">
+            <div class="text-xs text-blue-700 dark:text-blue-300">النسبة المئوية</div>
+            <div id="statPercent" class="text-xl font-extrabold text-blue-700 dark:text-blue-400">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="questionsContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== TAB 4: CHEATSHEET ==================== -->
+    <section id="tab-cheatsheet" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Publishing Brackets -->
+        <div class="rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <h2 class="text-lg font-extrabold mb-3">📐 أدوات النشر والأقواس</h2>
+          <div class="space-y-2.5 text-sm">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 flex justify-between items-center">
+              <span class="font-mono font-bold text-base">[ ]</span>
+              <span>ثقب أو نقص في النص (مُرمم)</span>
             </div>
-            <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-3 sm:p-4 text-center border border-white/10">
-              <div class="text-xl sm:text-2xl font-extrabold">16</div>
-              <div class="text-[11px] sm:text-xs text-brand-100">نقشًا</div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 flex justify-between items-center">
+              <span class="font-mono font-bold text-base">( )</span>
+              <span>اختصار أو رمز</span>
             </div>
-            <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-3 sm:p-4 text-center border border-white/10">
-              <div id="best-score-badge" class="text-xl sm:text-2xl font-extrabold">--%</div>
-              <div class="text-[11px] sm:text-xs text-brand-100">أعلى درجة</div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 flex justify-between items-center">
+              <span class="font-mono font-bold text-base">&lt; &gt;</span>
+              <span>خطأ في الأصل وتم تصحيحه</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 flex justify-between items-center">
+              <span class="font-mono font-bold text-base">{ }</span>
+              <span>حروف زائدة (يُستغنى عنها)</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 flex justify-between items-center">
+              <span class="font-mono font-bold text-base">نقط أسفل الحروف</span>
+              <span>حروف غير متأكد منها</span>
             </div>
           </div>
         </div>
-        <div class="absolute -left-12 -bottom-12 w-48 h-48 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
-        <div class="absolute right-1/3 -top-16 w-40 h-40 rounded-full bg-indigo-400/20 blur-2xl pointer-events-none"></div>
+
+        <!-- Nomina Sacra -->
+        <div class="rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <h2 class="text-lg font-extrabold mb-3">✝️ الأسماء المقدسة والمسيحية</h2>
+          <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            <li><strong>السبب:</strong> الاضطهادات والخوف من الانكشاف؛ استمر التشفير حتى عهد <strong>قسطنطين</strong>.</li>
+            <li><strong>العدد:</strong> 15 اسمًا مقدسًا.</li>
+            <li><strong>طرق الاختصار:</strong> الأول والأخير، أو الأول والثاني، أو الأول والأوسط والأخير.</li>
+            <li><strong>حالة الجر:</strong> تُختصر <span class="epigraphy-text">ΘΥ</span> و <span class="epigraphy-text">ΚΥ</span> إلى <strong>ΟΥ (أو ΟΕ)</strong> و <strong>ΚΥ</strong>.</li>
+            <li><strong>الكتابة الكاملة:</strong> <span class="epigraphy-text">Κυριος</span> كاملة تشير غالبًا إلى أواخر القرن 4 أو أوائل 5 م.</li>
+            <li><strong>تواريخ مفصلية:</strong> دخول المسيحية مصر (القرن 1 م، مار مرقس) · حلم قسطنطين (أكتوبر 312 م) · مرسوم ميلانو (313 م: ديانة ضمن الأديان) · ثيودوسيوس (381 م: ديانة رسمية).</li>
+            <li><strong>دقلديانوس (284–305 م):</strong> عصر الشهداء، المراسيم الثلاثة (حرق الكتاب المقدس، هدم الكنائس، السجود/القرابين).</li>
+          </ul>
+        </div>
       </div>
 
-      <!-- Top 5 Priority + Topic Table -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- 5 Key Points -->
-        <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <h3 class="font-bold text-base mb-3.5 flex items-center gap-2 text-slate-900 dark:text-white">
-            <span class="w-7 h-7 rounded-lg bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 flex items-center justify-center text-sm">⭐</span>
-            ابدأ بهذه الخمسة أولًا
-          </h3>
-          <ol class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
-            <li class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
-              <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
-              <span><strong>شواهد القبور:</strong> أكبر عدد أسئلة (29 سؤالًا – 26%).</span>
-            </li>
-            <li class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
-              <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
-              <span><strong>النقوش الإهدائية:</strong> ومعها نقش إيزيس (4) المكتوب عليه <span class="px-1.5 py-0.5 rounded bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 text-xs font-bold">هام جدًا</span>.</span>
-            </li>
-            <li class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
-              <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
-              <span><strong>الأسماء المقدسة:</strong> احفظ <span class="ltr-term">313م</span> و<span class="ltr-term">381م</span> وطرق الاختصار.</span>
-            </li>
-            <li class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
-              <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
-              <span><strong>النقوش الجنائزية:</strong> العمر والطبقة ومعاني الكلمات.</span>
-            </li>
-            <li class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
-              <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">5</span>
-              <span><strong>النقوش الشرفية:</strong> الأسماء ومعاني الألقاب.</span>
-            </li>
+      <!-- Ptolemaic vs Roman Dating & Final Ranking -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <h2 class="text-lg font-extrabold mb-3">🗓️ التأريخ البطلمي والروماني</h2>
+          <div class="space-y-3 text-sm">
+            <div class="p-3.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900">
+              <div class="font-bold text-blue-800 dark:text-blue-300">التأريخ البطلمي</div>
+              <p class="mt-1">يعتمد على <strong>لقب واسم الملك</strong> وسنة حكمه (مثل بطليموس الثالث).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900">
+              <div class="font-bold text-emerald-800 dark:text-emerald-300">التأريخ الروماني</div>
+              <p class="mt-1">يعتمد على <strong>لقب الإمبراطور وسنة قنصلية الوالي</strong>.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+              <div class="font-bold">طرق تأريخ البردي والنقوش</div>
+              <p class="mt-1">الشخصية المعروفة، والدورة الزراعية (الإنديكتيون)، وطريقة الكتابة.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <h2 class="text-lg font-extrabold mb-3">🏆 الترتيب النهائي لكل الموضوعات (حسب الحجم)</h2>
+          <ol class="space-y-2 text-sm font-semibold">
+            <li class="flex justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70"><span>1. شواهد القبور</span><span class="text-blue-700 dark:text-blue-400">29</span></li>
+            <li class="flex justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70"><span>2. النقوش الإهدائية</span><span class="text-blue-700 dark:text-blue-400">21</span></li>
+            <li class="flex justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70"><span>3. الأسماء المقدسة</span><span class="text-blue-700 dark:text-blue-400">17</span></li>
+            <li class="flex justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70"><span>4. النقوش الجنائزية</span><span class="text-blue-700 dark:text-blue-400">13</span></li>
+            <li class="flex justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70"><span>5. النقوش الشرفية</span><span class="text-blue-700 dark:text-blue-400">13</span></li>
+            <li class="flex justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70"><span>6. أدوات النشر</span><span class="text-blue-700 dark:text-blue-400">8</span></li>
+            <li class="flex justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70"><span>7. النقوش والبردي</span><span class="text-blue-700 dark:text-blue-400">7</span></li>
+            <li class="flex justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70"><span>8. التأريخ</span><span class="text-blue-700 dark:text-blue-400">3</span></li>
           </ol>
-          <div class="mt-3 p-3 rounded-xl bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-800/50 text-xs text-rose-800 dark:text-rose-200 font-semibold">
-            🔥 النقوش المكتوب عليها «هام جدًا» في ملف الأسئلة: النقوش <strong>4</strong> و <strong>10</strong> و <strong>11</strong>.
-          </div>
         </div>
-
-        <!-- Topics Summary Table -->
-        <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-          <h3 class="font-bold text-base mb-3.5 flex items-center gap-2 text-slate-900 dark:text-white">
-            <span class="w-7 h-7 rounded-lg bg-brand-100 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center text-sm">📊</span>
-            ملخص جدول الموضوعات (من إجمالي أسئلة الملف)
-          </h3>
-          <div class="overflow-x-auto">
-            <table class="w-full text-right text-xs sm:text-sm">
-              <thead>
-                <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
-                  <th class="pb-2.5 font-bold">الموضوع</th>
-                  <th class="pb-2.5 font-bold text-center">الحجم</th>
-                  <th class="pb-2.5 font-bold">نوع السؤال المعتاد</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100 dark:divide-slate-800/70">
-                <tr><td class="py-2 font-semibold">شواهد القبور</td><td class="py-2 text-center font-bold text-brand-600 dark:text-brand-400">29 (26%)</td><td class="py-2 text-slate-500 dark:text-slate-400">النوع، التاريخ، المكان، العمر، سبب الوفاة</td></tr>
-                <tr><td class="py-2 font-semibold">النقوش الإهدائية</td><td class="py-2 text-center font-bold text-brand-600 dark:text-brand-400">21 (19%)</td><td class="py-2 text-slate-500 dark:text-slate-400">النوع، التاريخ، المكان، معنى كلمة</td></tr>
-                <tr><td class="py-2 font-semibold">الأسماء المقدسة والمسيحية</td><td class="py-2 text-center font-bold text-brand-600 dark:text-brand-400">17 (15%)</td><td class="py-2 text-slate-500 dark:text-slate-400">تواريخ، أباطرة، طرق الاختصار</td></tr>
-                <tr><td class="py-2 font-semibold">النقوش الجنائزية</td><td class="py-2 text-center font-bold text-brand-600 dark:text-brand-400">13 (12%)</td><td class="py-2 text-slate-500 dark:text-slate-400">النوع، التاريخ، المكان، معنى كلمة</td></tr>
-                <tr><td class="py-2 font-semibold">النقوش الشرفية</td><td class="py-2 text-center font-bold text-brand-600 dark:text-brand-400">13 (12%)</td><td class="py-2 text-slate-500 dark:text-slate-400">النوع، التاريخ، المكان، معنى كلمة</td></tr>
-                <tr><td class="py-2 font-semibold">أدوات النشر</td><td class="py-2 text-center font-bold text-brand-600 dark:text-brand-400">8 (7%)</td><td class="py-2 text-slate-500 dark:text-slate-400">معنى كل قوس ورمز</td></tr>
-                <tr><td class="py-2 font-semibold">مقارنة النقوش والبردي</td><td class="py-2 text-center font-bold text-brand-600 dark:text-brand-400">7 (6%)</td><td class="py-2 text-slate-500 dark:text-slate-400">أوجه الشبه والاختلاف</td></tr>
-                <tr><td class="py-2 font-semibold">طرق التأريخ</td><td class="py-2 text-center font-bold text-brand-600 dark:text-brand-400">3 (3%)</td><td class="py-2 text-slate-500 dark:text-slate-400">التأريخ البطلمي والروماني</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- Exam Settings -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
-        <h3 class="font-bold text-base mb-4 flex items-center gap-2 text-slate-800 dark:text-slate-100">
-          <svg class="w-5 h-5 text-brand-600 dark:text-brand-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
-          </svg>
-          إعدادات الاختبار
-        </h3>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80">
-            <div>
-              <div class="font-semibold text-sm text-slate-800 dark:text-slate-100">التصحيح الفوري (وضع المذاكرة)</div>
-              <div class="text-xs text-slate-500 dark:text-slate-400">إظهار الإجابة والملاحظة فور الاختيار</div>
-            </div>
-            <label class="relative inline-flex items-center cursor-pointer shrink-0">
-              <input id="opt-instant" type="checkbox" checked class="sr-only peer" />
-              <div class="w-11 h-6 bg-slate-300 rounded-full peer dark:bg-slate-700 peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-600"></div>
-            </label>
-          </div>
-          <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80">
-            <div>
-              <div class="font-semibold text-sm text-slate-800 dark:text-slate-100">خلط ترتيب الأسئلة</div>
-              <div class="text-xs text-slate-500 dark:text-slate-400">عرض الأسئلة بترتيب عشوائي</div>
-            </div>
-            <label class="relative inline-flex items-center cursor-pointer shrink-0">
-              <input id="opt-shuffle-q" type="checkbox" class="sr-only peer" />
-              <div class="w-11 h-6 bg-slate-300 rounded-full peer dark:bg-slate-700 peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-600"></div>
-            </label>
-          </div>
-          <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80">
-            <div>
-              <div class="font-semibold text-sm text-slate-800 dark:text-slate-100">خلط الاختيارات</div>
-              <div class="text-xs text-slate-500 dark:text-slate-400">تغيير ترتيب (أ، ب، ج) عشوائيًا</div>
-            </div>
-            <label class="relative inline-flex items-center cursor-pointer shrink-0">
-              <input id="opt-shuffle-o" type="checkbox" class="sr-only peer" />
-              <div class="w-11 h-6 bg-slate-300 rounded-full peer dark:bg-slate-700 peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-600"></div>
-            </label>
-          </div>
-        </div>
-      </div>
-
-      <!-- Quick Start -->
-      <div>
-        <h3 class="font-bold text-base sm:text-lg mb-3 text-slate-800 dark:text-slate-100">ابدأ الاختبار</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <button onclick="startExam('all')" class="text-right p-5 rounded-2xl bg-gradient-to-br from-brand-600 to-indigo-700 text-white shadow-lg shadow-brand-600/20 hover:shadow-xl hover:-translate-y-0.5 transition-all">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xl">🎯</span>
-              <span id="badge-all-count" class="text-xs font-bold bg-white/20 px-2.5 py-0.5 rounded-full">الكل</span>
-            </div>
-            <div class="font-bold text-base mb-1">الامتحان الشامل</div>
-            <div class="text-xs text-brand-100">الـ 16 نقشًا + الجزء الثاني</div>
-          </button>
-
-          <button onclick="startExam('important')" class="text-right p-5 rounded-2xl bg-gradient-to-br from-rose-600 to-orange-600 text-white shadow-lg shadow-rose-600/15 hover:shadow-xl hover:-translate-y-0.5 transition-all">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xl">🔥</span>
-              <span id="badge-imp-count" class="text-xs font-bold bg-white/20 px-2.5 py-0.5 rounded-full">هام جدًا</span>
-            </div>
-            <div class="font-bold text-base mb-1">النقوش الهامة جدًا</div>
-            <div class="text-xs text-rose-100">النقوش 4 و 10 و 11 فقط</div>
-          </button>
-
-          <button onclick="startExam('part1')" class="text-right p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-brand-400 dark:hover:border-brand-500 hover:-translate-y-0.5 transition-all">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xl">🏛️</span>
-              <span id="badge-p1-count" class="text-xs font-bold bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 px-2.5 py-0.5 rounded-full">الجزء 1</span>
-            </div>
-            <div class="font-bold text-base mb-1 text-slate-900 dark:text-white">الـ 16 نقشًا كاملة</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400">كل أسئلة النقوش + الكشكول</div>
-          </button>
-
-          <button onclick="startExam('part2')" class="text-right p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-brand-400 dark:hover:border-brand-500 hover:-translate-y-0.5 transition-all">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xl">📚</span>
-              <span id="badge-p2-count" class="text-xs font-bold bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 px-2.5 py-0.5 rounded-full">الجزء 2</span>
-            </div>
-            <div class="font-bold text-base mb-1 text-slate-900 dark:text-white">باقي المعلومات</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400">البردي، الأقواس، التأريخ، المقدسة</div>
-          </button>
-        </div>
-      </div>
-
-      <!-- Sections Grid by Topic -->
-      <div>
-        <h3 class="font-bold text-base sm:text-lg mb-3 text-slate-800 dark:text-slate-100">التدريب حسب الموضوع</h3>
-        <div id="sections-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
       </div>
     </section>
-
-    <!-- ==================== 2. EXAM VIEW ==================== -->
-    <section id="view-exam" class="hidden space-y-5 animate-fade-slide">
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-          <div class="flex items-center gap-2.5">
-            <button onclick="confirmExit()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors" title="العودة للرئيسية">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
-            </button>
-            <div>
-              <h2 id="exam-title" class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">الامتحان الشامل</h2>
-              <p id="exam-mode-label" class="text-xs text-brand-600 dark:text-brand-400 font-semibold">وضع التصحيح الفوري</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-2">
-            <button onclick="toggleGridDrawer()" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-200 dark:border-slate-700">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-              </svg>
-              الأسئلة
-            </button>
-            <button onclick="finishExam()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">
-              إنهاء الامتحان
-            </button>
-          </div>
-        </div>
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-            <span id="q-counter">سؤال 1 من 100</span>
-            <span id="answered-counter">تمت الإجابة على 0</span>
-          </div>
-          <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-            <div id="progress-bar" class="h-full bg-gradient-to-l from-brand-500 to-indigo-600 rounded-full transition-all duration-300" style="width: 1%"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <div class="lg:col-span-8 space-y-4">
-          <div id="question-card" class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm animate-fade-slide">
-            <!-- Badges -->
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <div class="flex flex-wrap items-center gap-2">
-                <span id="q-topic-badge" class="inline-flex items-center px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 text-xs font-bold">
-                  الموضوع
-                </span>
-                <span id="q-important-badge" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 text-xs font-extrabold">
-                  🔥 هام جدًا
-                </span>
-              </div>
-              <span id="q-ref-label" class="text-xs font-semibold text-slate-400 dark:text-slate-500">س 26</span>
-            </div>
-
-            <!-- Inscription Header -->
-            <div id="q-insc-header" class="hidden mb-4 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200"></div>
-
-            <!-- Question Text -->
-            <h3 id="q-text" class="text-lg sm:text-xl font-bold leading-relaxed text-slate-900 dark:text-white mb-6"></h3>
-
-            <!-- Options -->
-            <div id="q-options" class="space-y-3"></div>
-
-            <!-- Note Alert (if conflict between notes & questions) -->
-            <div id="q-note-box" class="hidden mt-5 p-3.5 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-300 dark:border-amber-800/60 text-amber-900 dark:text-amber-200 text-xs sm:text-sm flex items-start gap-2.5">
-              <span class="text-base shrink-0">⚠️</span>
-              <div>
-                <span class="font-bold">ملاحظة للمراجعة قبل الامتحان: </span>
-                <span id="q-note-text"></span>
-              </div>
-            </div>
-
-            <!-- Feedback Box -->
-            <div id="q-feedback" class="hidden mt-4 p-4 rounded-xl border text-sm flex flex-wrap items-center justify-between gap-2">
-              <div id="q-feedback-text" class="font-bold flex items-center gap-2"></div>
-            </div>
-          </div>
-
-          <!-- Nav Buttons -->
-          <div class="flex items-center justify-between gap-3">
-            <button id="btn-prev" onclick="prevQuestion()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 font-bold text-sm hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-sm">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
-              السابق
-            </button>
-            <button id="btn-next" onclick="nextQuestion()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md shadow-brand-600/20 disabled:opacity-40 transition-all">
-              التالي
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <!-- Question Grid Navigator -->
-        <aside class="hidden lg:block lg:col-span-4 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm sticky top-24">
-          <div class="flex items-center justify-between mb-3">
-            <h4 class="font-bold text-sm text-slate-800 dark:text-slate-100">لوحة الأسئلة</h4>
-            <div class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
-              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>صحيح</span>
-              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>خطأ</span>
-              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span>مجاب</span>
-            </div>
-          </div>
-          <div id="question-grid" class="grid grid-cols-5 sm:grid-cols-6 gap-2 max-h-[60vh] overflow-y-auto p-1"></div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- Mobile Grid Modal -->
-    <div id="mobile-grid-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div class="bg-white dark:bg-slate-900 w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 border border-slate-200 dark:border-slate-800 max-h-[80vh] flex flex-col">
-        <div class="flex items-center justify-between mb-4">
-          <h4 class="font-bold text-base text-slate-900 dark:text-white">لوحة التنقل بين الأسئلة</h4>
-          <button onclick="toggleGridDrawer()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-        <div id="mobile-question-grid" class="grid grid-cols-6 gap-2 overflow-y-auto p-1 flex-1"></div>
-      </div>
-    </div>
-
-    <!-- Custom Confirm Modal -->
-    <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div class="bg-white dark:bg-slate-900 w-full max-w-sm rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-2xl text-center space-y-4">
-        <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 flex items-center justify-center">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-          </svg>
-        </div>
-        <div>
-          <h3 id="confirm-title" class="font-bold text-lg text-slate-900 dark:text-white mb-1">تأكيد</h3>
-          <p id="confirm-msg" class="text-sm text-slate-500 dark:text-slate-400">هل أنت متأكد من المغادرة؟</p>
-        </div>
-        <div class="flex items-center gap-3 pt-2">
-          <button onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-bold text-sm text-slate-700 dark:text-slate-200 transition-colors">إلغاء</button>
-          <button id="confirm-ok-btn" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 font-bold text-sm text-white transition-colors">نعم، متابعة</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- ==================== 3. RESULTS VIEW ==================== -->
-    <section id="view-results" class="hidden space-y-6 animate-fade-slide">
-      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
-        <div class="flex flex-col md:flex-row items-center gap-8">
-          <div class="relative shrink-0">
-            <svg viewBox="0 0 36 36" class="circular-chart w-36 h-36 sm:w-44 sm:h-44">
-              <path class="circle-bg stroke-slate-200 dark:stroke-slate-800" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-              <path id="result-circle" class="circle stroke-brand-600" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-            </svg>
-            <div class="absolute inset-0 flex flex-col items-center justify-center">
-              <span id="result-percent" class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">0%</span>
-              <span id="result-grade-label" class="text-xs font-bold text-brand-600 dark:text-brand-400">ممتاز</span>
-            </div>
-          </div>
-
-          <div class="flex-1 text-center md:text-right space-y-4 w-full">
-            <div>
-              <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-1">انتهى الاختبار!</h2>
-              <p id="result-subtitle" class="text-sm text-slate-500 dark:text-slate-400"></p>
-            </div>
-            <div class="grid grid-cols-3 gap-3">
-              <div class="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800/50">
-                <div id="res-correct" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">0</div>
-                <div class="text-xs font-bold text-emerald-700 dark:text-emerald-300">صحيحة</div>
-              </div>
-              <div class="p-3 rounded-2xl bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-800/50">
-                <div id="res-wrong" class="text-2xl font-extrabold text-rose-600 dark:text-rose-400">0</div>
-                <div class="text-xs font-bold text-rose-700 dark:text-rose-300">خاطئة</div>
-              </div>
-              <div class="p-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                <div id="res-unanswered" class="text-2xl font-extrabold text-slate-600 dark:text-slate-300">0</div>
-                <div class="text-xs font-bold text-slate-500 dark:text-slate-400">غير مجاب</div>
-              </div>
-            </div>
-            <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-1">
-              <button id="btn-retry-wrong" onclick="retryWrongAnswers()" class="hidden px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold shadow-sm transition-colors">
-                إعادة الأسئلة الخاطئة فقط
-              </button>
-              <button onclick="goHome()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-sm transition-colors">
-                العودة للرئيسية
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Topic Breakdown -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
-        <h3 class="font-bold text-base mb-3 text-slate-900 dark:text-white">الدرجة لكل موضوع</h3>
-        <div id="topic-breakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
-      </div>
-
-      <!-- Review List -->
-      <div class="space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <h3 class="font-bold text-lg text-slate-900 dark:text-white">مراجعة الإجابات</h3>
-          <div class="flex items-center gap-2 bg-white dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-slate-800">
-            <button onclick="filterReview('all')" id="filter-all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-600 text-white transition-colors">الكل</button>
-            <button onclick="filterReview('wrong')" id="filter-wrong" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">الخاطئة فقط</button>
-            <button onclick="filterReview('correct')" id="filter-correct" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">الصحيحة فقط</button>
-          </div>
-        </div>
-        <div id="review-list" class="space-y-3"></div>
-      </div>
-    </section>
-
   </main>
 
-  <footer class="py-5 text-center text-xs text-slate-400 dark:text-slate-500 border-t border-slate-200/70 dark:border-slate-800/70">
-    مراجعة علم النقوش - المستوى السابع (كشكول م7 نقوش إبراهيم + أسئلة د. إبراهيم فاينل)
-  </footer>
-
-  <!-- ==================== SCRIPT ==================== -->
   <script>
-    // ---------- Topics ----------
-    const TOPICS = [
-      { id: 'tombstones', title: 'شواهد القبور', icon: '🪦' },
-      { id: 'dedicatory', title: 'النقوش الإهدائية', icon: '🪔' },
-      { id: 'sacred', title: 'الأسماء المقدسة والمسيحية', icon: '✝️' },
-      { id: 'funerary', title: 'النقوش الجنائزية', icon: '⚱️' },
-      { id: 'honorific', title: 'النقوش الشرفية', icon: '🏆' },
-      { id: 'tools', title: 'أدوات النشر', icon: 'Bracket' },
-      { id: 'papyrus', title: 'مقارنة النقوش والبردي', icon: '📜' },
-      { id: 'dating', title: 'طرق التأريخ', icon: '⏳' },
-    ];
-    TOPICS[5].icon = '🔤';
-
-    // ---------- Questions Data ----------
-    const QUESTIONS = [
-      // === (1) إهداء إلى أسكليبيوس وهيجيا ===
-      { id: '26', ref: 'س 26', part: 1, insc: '(1) إهداء إلى أسكليبيوس وهيجيا', topic: 'dedicatory', q: 'نوع النقش:', opts: ['شرفي', 'إهدائي', 'جنائزي'], ans: 1 },
-      { id: '27', ref: 'س 27', part: 1, insc: '(1) إهداء إلى أسكليبيوس وهيجيا', topic: 'dedicatory', q: 'تاريخه:', opts: ['القرن 4 ق.م', 'القرن 2 م', 'القرن 6 م'], ans: 0 },
-      { id: '28', ref: 'س 28', part: 1, insc: '(1) إهداء إلى أسكليبيوس وهيجيا', topic: 'dedicatory', q: 'مكانه:', opts: ['ساردس', 'الفيوم', 'ميلوس - اليونان'], ans: 2 },
-      { id: '29', ref: 'س 29', part: 1, insc: '(1) إهداء إلى أسكليبيوس وهيجيا', topic: 'dedicatory', q: 'كلمة <span class="ltr-term">εὐχαριστήριον</span> تشير إلى:', opts: ['معبد', 'الشكر والامتنان', 'المنقذ'], ans: 1 },
-
-      // === (2) إهداء إلى إيزيس ===
-      { id: '30', ref: 'س 30', part: 1, insc: '(2) إهداء إلى إيزيس', topic: 'dedicatory', q: 'نوع النقش:', opts: ['إهدائي', 'شاهد قبر', 'شرفي'], ans: 0 },
-      { id: '31', ref: 'س 31', part: 1, insc: '(2) إهداء إلى إيزيس', topic: 'dedicatory', q: 'تاريخه:', opts: ['34 م', 'القرن 4 ق.م', '51 ق.م'], ans: 2, note: 'س 31 مكتوب «القرن 51 ق.م»، والكشكول يقول 51 ق.م (سنة وليست قرنًا).' },
-      { id: '32', ref: 'س 32', part: 1, insc: '(2) إهداء إلى إيزيس', topic: 'dedicatory', q: 'مكانه:', opts: ['المنشأة', 'جزيرة فيلة (أسوان)', 'كانوبوس'], ans: 1 },
-      { id: '33', ref: 'س 33', part: 1, insc: '(2) إهداء إلى إيزيس', topic: 'dedicatory', q: 'كلمة <span class="ltr-term">Ἐρυθρᾶς</span> تشير إلى:', opts: ['البحر الأحمر', 'المحيط الهندي', 'النيل'], ans: 0 },
-      { id: '34', ref: 'س 34', part: 1, insc: '(2) إهداء إلى إيزيس', topic: 'dedicatory', q: 'كلمة <span class="ltr-term">Ἰνδικῆς</span> تشير إلى:', opts: ['البحر الأحمر', 'طيبة', 'المحيط الهندي'], ans: 2 },
-      { id: '35', ref: 'س 35', part: 1, insc: '(2) إهداء إلى إيزيس', topic: 'dedicatory', q: 'من ألقاب كاليماخوس:', opts: ['عضو مجلس الشورى', 'صهر الملك وحاكم إقليم طيبة', 'مراقب السوق'], ans: 1 },
-
-      // === (3) إهداء معبد ===
-      { id: '36', ref: 'س 36', part: 1, insc: '(3) إهداء معبد', topic: 'dedicatory', q: 'نوع النقش:', opts: ['جنائزي', 'شرفي', 'إهدائي'], ans: 2 },
-      { id: '37', ref: 'س 37', part: 1, insc: '(3) إهداء معبد', topic: 'dedicatory', q: 'تاريخه:', opts: ['القرن 3 ق.م (بطليموس الثالث)', 'القرن 1 م', 'القرن 4 م'], ans: 0 },
-      { id: '38', ref: 'س 38', part: 1, insc: '(3) إهداء معبد', topic: 'dedicatory', q: 'مكانه:', opts: ['أسوان', 'الفيوم', 'سوهاج'], ans: 1, note: 'الكشكول يكتب المكان «كانوبوس أبو قير - الفيوم»، وملف الأسئلة يكتب «الفيوم».' },
-      { id: '39', ref: 'س 39', part: 1, insc: '(3) إهداء معبد', topic: 'dedicatory', q: 'كلمة <span class="ltr-term">Ἰουδαῖοι</span> تشير إلى:', opts: ['اليونانيين', 'الرومان', 'اليهود'], ans: 2 },
-      { id: '40', ref: 'س 40', part: 1, insc: '(3) إهداء معبد', topic: 'dedicatory', q: 'كلمة <span class="ltr-term">προσευχήν</span> تشير إلى:', opts: ['معبد', 'مقبرة', 'مجلس'], ans: 0 },
-      { id: '41', ref: 'س 41', part: 1, insc: '(3) إهداء معبد', topic: 'dedicatory', q: 'يشير النقش إلى:', opts: ['ضعف السلطة', 'قوة السلطة الحاكمة', 'الاضطهاد'], ans: 1 },
-      { id: 'k3a', ref: 'كشكول', part: 1, insc: '(3) إهداء معبد', topic: 'dedicatory', q: 'كلمة <span class="ltr-term">γυναικός</span> تعني:', opts: ['أخت', 'ابنة', 'زوجة'], ans: 2 },
-      { id: 'k3b', ref: 'كشكول', part: 1, insc: '(3) إهداء معبد', topic: 'dedicatory', q: 'كلمة <span class="ltr-term">ἀδελφῆς</span> تعني:', opts: ['أخت', 'أم', 'ملكة'], ans: 0 },
-
-      // === (4) إهداء إلى إيزيس [هام جدًا] ===
-      { id: '42', ref: 'س 42', part: 1, insc: '(4) إهداء إلى إيزيس', important: true, topic: 'dedicatory', q: 'نوع النقش:', opts: ['شرفي', 'إهدائي', 'شاهد قبر'], ans: 1 },
-      { id: '43', ref: 'س 43', part: 1, insc: '(4) إهداء إلى إيزيس', important: true, topic: 'dedicatory', q: 'تاريخه:', opts: ['34/35 م', '51 ق.م', '117-137 م (هادريان)'], ans: 2, note: 'س 43 مكتوب في الأسئلة «ق.م»، والصحيح من الكشكول «م» (عصر هادريان 117-137 م).' },
-      { id: '44', ref: 'س 44', part: 1, insc: '(4) إهداء إلى إيزيس', important: true, topic: 'dedicatory', q: 'مكانه:', opts: ['المنشأة - سوهاج', 'الفيوم', 'روما'], ans: 0 },
-      { id: '45', ref: 'س 45', part: 1, insc: '(4) إهداء إلى إيزيس', important: true, topic: 'dedicatory', q: 'كلمة <span class="ltr-term">ἀνέθηκα</span> تشير إلى:', opts: ['أبني', 'أُكرّس / أنذر', 'أدفن'], ans: 1 },
-      { id: '46', ref: 'س 46', part: 1, insc: '(4) إهداء إلى إيزيس', important: true, topic: 'dedicatory', q: 'كلمة <span class="ltr-term">τέμενος</span> تشير إلى:', opts: ['قبر', 'مدينة', 'معبد'], ans: 2 },
-      { id: 'k4a', ref: 'كشكول', part: 1, insc: '(4) إهداء إلى إيزيس', important: true, topic: 'dedicatory', q: 'صاحب الإهداء:', opts: ['كيلسوس', 'سارابيون', 'ميناندروس'], ans: 0 },
-      { id: 'k4b', ref: 'كشكول', part: 1, insc: '(4) إهداء إلى إيزيس', important: true, topic: 'dedicatory', q: 'شيّد المدينة البطلمية:', opts: ['بطليموس الثالث', 'بطليموس الأول', 'هادريان'], ans: 1 },
-
-      // === (5) جنائزي لميناندروس ===
-      { id: '47', ref: 'س 47', part: 1, insc: '(5) جنائزي لميناندروس', topic: 'funerary', q: 'نوع النقش:', opts: ['إهدائي', 'شرفي', 'جنائزي'], ans: 2 },
-      { id: '48', ref: 'س 48', part: 1, insc: '(5) جنائزي لميناندروس', topic: 'funerary', q: 'تاريخه:', opts: ['القرن 2 م', 'القرن 4 ق.م', 'القرن 6 م'], ans: 0 },
-      { id: '49', ref: 'س 49', part: 1, insc: '(5) جنائزي لميناندروس', topic: 'funerary', q: 'مكانه:', opts: ['روما', 'ساردس - تركيا', 'ميلوس'], ans: 1 },
-      { id: '50', ref: 'س 50', part: 1, insc: '(5) جنائزي لميناندروس', topic: 'funerary', q: 'كلمة <span class="ltr-term">μνημεῖον</span> تشير إلى:', opts: ['معبد', 'تمثال', 'مقبرة'], ans: 2 },
-      { id: '51', ref: 'س 51', part: 1, insc: '(5) جنائزي لميناندروس', topic: 'funerary', q: 'كلمة <span class="ltr-term">συμβίῳ</span> تشير إلى:', opts: ['زوجة', 'ابنة', 'أم'], ans: 0 },
-      { id: 'k5a', ref: 'كشكول', part: 1, insc: '(5) جنائزي لميناندروس', topic: 'funerary', q: 'المعتق المذكور في النقش:', opts: ['أبولونيوس', 'أونيسيموس', 'كيلسوس'], ans: 1 },
-
-      // === (6) جنائزي لماركيلا ===
-      { id: '52', ref: 'س 52', part: 1, insc: '(6) جنائزي لماركيلا', topic: 'funerary', q: 'نوع النقش:', opts: ['شرفي', 'إهدائي', 'جنائزي'], ans: 2 },
-      { id: '53', ref: 'س 53', part: 1, insc: '(6) جنائزي لماركيلا', topic: 'funerary', q: 'تاريخه:', opts: ['القرن 3-4 م', 'القرن 1 ق.م', 'القرن 6 م'], ans: 0 },
-      { id: '54', ref: 'س 54', part: 1, insc: '(6) جنائزي لماركيلا', topic: 'funerary', q: 'مكانه:', opts: ['ساردس', 'روما - إيطاليا', 'الأناضول'], ans: 1 },
-      { id: 'k6a', ref: 'كشكول', part: 1, insc: '(6) جنائزي لماركيلا', topic: 'funerary', q: 'عمرها عند الوفاة:', opts: ['16', '28', '20 عامًا'], ans: 2 },
-      { id: 'k6b', ref: 'كشكول', part: 1, insc: '(6) جنائزي لماركيلا', topic: 'funerary', q: 'الذي كرس النقش:', opts: ['أمها', 'زوجها', 'أبوها'], ans: 0 },
-
-      // === (7) شاهد قبر ماركوس أولبيوس ===
-      { id: '55', ref: 'س 55', part: 1, insc: '(7) شاهد قبر ماركوس أولبيوس', topic: 'tombstones', q: 'نوع النقش:', opts: ['شرفي', 'شاهد قبر', 'إهدائي'], ans: 1 },
-      { id: '56', ref: 'س 56', part: 1, insc: '(7) شاهد قبر ماركوس أولبيوس', topic: 'tombstones', q: 'تاريخه:', opts: ['القرن 4 م', 'القرن 1 ق.م', 'القرن 2 م'], ans: 2 },
-      { id: '57', ref: 'س 57', part: 1, insc: '(7) شاهد قبر ماركوس أولبيوس', topic: 'tombstones', q: 'مكانه:', opts: ['روما - إيطاليا', 'مصر', 'اليونان'], ans: 0 },
-      { id: '58', ref: 'س 58', part: 1, insc: '(7) شاهد قبر ماركوس أولبيوس', topic: 'tombstones', q: 'العمر عند الوفاة:', opts: ['6 سنوات و9 أشهر', '9 سنوات و6 أشهر', '20 سنة'], ans: 1 },
-      { id: '59', ref: 'س 59', part: 1, insc: '(7) شاهد قبر ماركوس أولبيوس', topic: 'tombstones', q: 'سبب الوفاة:', opts: ['الولادة', 'المرض', 'الغرق (جرته الحوريات)'], ans: 2 },
-
-      // === (8) شرفي لبوبليكيوس نيكيفوروس ===
-      { id: '60', ref: 'س 60', part: 1, insc: '(8) شرفي لبوبليكيوس نيكيفوروس', topic: 'honorific', q: 'نوع النقش:', opts: ['شرفي', 'جنائزي', 'إهدائي'], ans: 0 },
-      { id: '61', ref: 'س 61', part: 1, insc: '(8) شرفي لبوبليكيوس نيكيفوروس', topic: 'honorific', q: 'تاريخه:', opts: ['القرن 4 م', 'القرن 2 م', 'القرن 3 ق.م'], ans: 1 },
-      { id: '62', ref: 'س 62', part: 1, insc: '(8) شرفي لبوبليكيوس نيكيفوروس', topic: 'honorific', q: 'مكانه:', opts: ['الفيوم', 'روما', 'ساردس - تركيا'], ans: 2 },
-      { id: '63', ref: 'س 63', part: 1, insc: '(8) شرفي لبوبليكيوس نيكيفوروس', topic: 'honorific', q: 'كلمة <span class="ltr-term">βουλήν</span> تشير إلى:', opts: ['مجلس الشورى', 'الجمعية الشعبية', 'السوق'], ans: 0 },
-      { id: '64', ref: 'س 64', part: 1, insc: '(8) شرفي لبوبليكيوس نيكيفوروس', topic: 'honorific', q: 'كلمة <span class="ltr-term">βουλευτήν</span> تشير إلى:', opts: ['مراقب السوق', 'عضو مجلس الشورى', 'ضابط الشرطة'], ans: 1 },
-
-      // === (9) شرفي لبوبليوس بترونيوس ===
-      { id: '65', ref: 'س 65', part: 1, insc: '(9) شرفي لبوبليوس بترونيوس', topic: 'honorific', q: 'نوع النقش:', opts: ['إهدائي', 'شاهد قبر', 'شرفي'], ans: 2 },
-      { id: '66', ref: 'س 66', part: 1, insc: '(9) شرفي لبوبليوس بترونيوس', topic: 'honorific', q: 'تاريخه:', opts: ['34/35 م', '51 ق.م', '313 م'], ans: 0 },
-      { id: '67', ref: 'س 67', part: 1, insc: '(9) شرفي لبوبليوس بترونيوس', topic: 'honorific', q: 'مكانه:', opts: ['ميلوس', 'ساردس - تركيا', 'أسوان'], ans: 1 },
-      { id: 'k9a', ref: 'كشكول', part: 1, insc: '(9) شرفي لبوبليوس بترونيوس', topic: 'honorific', q: 'كان حاكمًا للمرة:', opts: ['الثانية', 'الرابعة', 'السادسة'], ans: 2 },
-      { id: 'k9b', ref: 'كشكول', part: 1, insc: '(9) شرفي لبوبليوس بترونيوس', topic: 'honorific', q: 'كلمة <span class="ltr-term">εὐεργεσίας</span> تعني:', opts: ['الخير', 'النصر', 'الحزن'], ans: 0 },
-
-      // === (10) شاهد قبر [هام جدًا] ===
-      { id: '78', ref: 'س 78', part: 1, insc: '(10) شاهد قبر', important: true, topic: 'tombstones', q: 'نوع النقش:', opts: ['شرفي', 'شاهد قبر', 'إهدائي'], ans: 1 },
-      { id: '79', ref: 'س 79', part: 1, insc: '(10) شاهد قبر', important: true, topic: 'tombstones', q: 'تاريخه:', opts: ['القرن 2 م', 'القرن 4 م', 'القرن 6 م'], ans: 2 },
-      { id: '80', ref: 'س 80', part: 1, insc: '(10) شاهد قبر', important: true, topic: 'tombstones', q: 'مكانه:', opts: ['الفيوم', 'سوهاج', 'روما'], ans: 0 },
-      { id: '81', ref: 'س 81', part: 1, insc: '(10) شاهد قبر', important: true, topic: 'tombstones', q: 'كلمة <span class="ltr-term">κύριε</span> تشير إلى:', opts: ['اسم شهر', 'اسم مقدس', 'دورة زراعية'], ans: 1 },
-      { id: '82', ref: 'س 82', part: 1, insc: '(10) شاهد قبر', important: true, topic: 'tombstones', q: 'يشير إلى:', opts: ['اسم مقدس', 'اسم شخص', 'شهر مصري'], ans: 2 },
-      { id: '83', ref: 'س 83', part: 1, insc: '(10) شاهد قبر', important: true, topic: 'tombstones', q: 'كلمة <span class="ltr-term">ἰνδικτιῶνος</span> تشير إلى:', opts: ['دورة زراعية', 'لقب إمبراطور', 'اسم مدينة'], ans: 0 },
-
-      // === (11) شاهد قبر [هام جدًا] ===
-      { id: '84', ref: 'س 84', part: 1, insc: '(11) شاهد قبر', important: true, topic: 'tombstones', q: 'نوع النقش:', opts: ['إهدائي', 'شرفي', 'شاهد قبر'], ans: 2 },
-      { id: '85', ref: 'س 85', part: 1, insc: '(11) شاهد قبر', important: true, topic: 'tombstones', q: 'تاريخه:', opts: ['القرن 4 م', 'القرن 1 م', 'القرن 2 ق.م'], ans: 0 },
-      { id: '86', ref: 'س 86', part: 1, insc: '(11) شاهد قبر', important: true, topic: 'tombstones', q: 'مكانه:', opts: ['تركيا', 'مصر', 'إيطاليا'], ans: 1 },
-      { id: '87', ref: 'س 87', part: 1, insc: '(11) شاهد قبر', important: true, topic: 'tombstones', q: 'يشير إلى:', opts: ['شهر مصري', 'حروف زائدة', 'اسم مقدس'], ans: 2 },
-
-      // === (12) شرفي لكوادراتوس ===
-      { id: '88', ref: 'س 88', part: 1, insc: '(12) شرفي لكوادراتوس', topic: 'honorific', q: 'نوع النقش:', opts: ['شرفي', 'جنائزي', 'إهدائي'], ans: 0 },
-      { id: '89', ref: 'س 89', part: 1, insc: '(12) شرفي لكوادراتوس', topic: 'honorific', q: 'تاريخه:', opts: ['القرن 4 م', 'القرن 1 م', 'القرن 6 م'], ans: 1 },
-      { id: '90', ref: 'س 90', part: 1, insc: '(12) شرفي لكوادراتوس', topic: 'honorific', q: 'مكانه:', opts: ['روما', 'الفيوم', 'ساردس - تركيا'], ans: 2 },
-      { id: '91', ref: 'س 91', part: 1, insc: '(12) شرفي لكوادراتوس', topic: 'honorific', q: 'كلمة <span class="ltr-term">σωτῆρα</span> تعني:', opts: ['المنقذ', 'المؤسس', 'الحاكم'], ans: 0 },
-      { id: '92', ref: 'س 92', part: 1, insc: '(12) شرفي لكوادراتوس', topic: 'honorific', q: 'كلمة <span class="ltr-term">κτίστην</span> تعني:', opts: ['المنقذ', 'المؤسس', 'العضو'], ans: 1 },
-
-      // === (13) جنائزي لهادريانوس ===
-      { id: '88d', ref: 'س 88 (مكرر)', part: 1, insc: '(13) جنائزي لهادريانوس', topic: 'funerary', q: 'نوع النقش:', opts: ['إهدائي', 'جنائزي', 'شرفي'], ans: 1 },
-      { id: '89d', ref: 'س 89 (مكرر)', part: 1, insc: '(13) جنائزي لهادريانوس', topic: 'funerary', q: 'تاريخه:', opts: ['القرن 6 م', 'القرن 1 ق.م', 'القرن 2 م'], ans: 2 },
-      { id: '90d', ref: 'س 90 (مكرر)', part: 1, insc: '(13) جنائزي لهادريانوس', topic: 'funerary', q: 'مكانه:', opts: ['ساردس - تركيا', 'روما', 'مصر'], ans: 0 },
-      { id: '91d', ref: 'س 91 (مكرر)', part: 1, insc: '(13) جنائزي لهادريانوس', topic: 'funerary', q: 'عبارة <span class="ltr-term">στολάτης ματρώνης</span> تشير إلى:', opts: ['طبقة العبيد', 'طبقة الفرسان', 'مجلس الشورى'], ans: 1 },
-      { id: '92d', ref: 'س 92 (مكرر)', part: 1, insc: '(13) جنائزي لهادريانوس', topic: 'funerary', q: 'العمر عند الوفاة:', opts: ['20', '28', '16 عامًا'], ans: 2 },
-
-      // === (14) شاهد قبر ديوس ===
-      { id: '93', ref: 'س 93', part: 1, insc: '(14) شاهد قبر ديوس', topic: 'tombstones', q: 'نوع النقش:', opts: ['شاهد قبر', 'شرفي', 'إهدائي'], ans: 0 },
-      { id: '94', ref: 'س 94', part: 1, insc: '(14) شاهد قبر ديوس', topic: 'tombstones', q: 'تاريخه:', opts: ['القرن 4 ق.م', 'القرن 2 م', 'القرن 6 م'], ans: 1 },
-      { id: '95', ref: 'س 95', part: 1, insc: '(14) شاهد قبر ديوس', topic: 'tombstones', q: 'مكانه:', opts: ['الفيوم', 'ميلوس', 'الأناضول - تركيا'], ans: 2 },
-      { id: '96', ref: 'س 96', part: 1, insc: '(14) شاهد قبر ديوس', topic: 'tombstones', q: 'العمر عند الوفاة:', opts: ['28 عامًا', '16', '20'], ans: 0 },
-
-      // === (15) شاهد قبر كارفينيا ===
-      { id: '97', ref: 'س 97', part: 1, insc: '(15) شاهد قبر كارفينيا', topic: 'tombstones', q: 'نوع النقش:', opts: ['إهدائي', 'شاهد قبر', 'شرفي'], ans: 1 },
-      { id: '98', ref: 'س 98', part: 1, insc: '(15) شاهد قبر كارفينيا', topic: 'tombstones', q: 'تاريخه:', opts: ['القرن 4 م', 'القرن 3 ق.م', 'القرن 1 م'], ans: 2 },
-      { id: '99', ref: 'س 99', part: 1, insc: '(15) شاهد قبر كارفينيا', topic: 'tombstones', q: 'مكانه:', opts: ['روما - إيطاليا', 'ساردس', 'أسوان'], ans: 0 },
-      { id: '100', ref: 'س 100', part: 1, insc: '(15) شاهد قبر كارفينيا', topic: 'tombstones', q: 'كلمة <span class="ltr-term">liberta</span> تشير إلى:', opts: ['الزوجة', 'العتيقة أو المحررة', 'الابنة'], ans: 1 },
-      { id: '101', ref: 'س 101', part: 1, insc: '(15) شاهد قبر كارفينيا', topic: 'tombstones', q: 'العمر عند الوفاة:', opts: ['9', '16', '20 عامًا'], ans: 2 },
-
-      // === (16) شاهد قبر يوليا دوناتا ===
-      { id: '97d', ref: 'س 97 (مكرر)', part: 1, insc: '(16) شاهد قبر يوليا دوناتا', topic: 'tombstones', q: 'نوع النقش:', opts: ['شاهد قبر', 'جنائزي يوناني', 'شرفي'], ans: 0 },
-      { id: '98d', ref: 'س 98 (مكرر)', part: 1, insc: '(16) شاهد قبر يوليا دوناتا', topic: 'tombstones', q: 'تاريخه:', opts: ['القرن 4 م', 'القرن 1 م', 'القرن 6 م'], ans: 1, note: 'الأسئلة تقول القرن 1 م، والكشكول يقول القرن الأول ق.م — اسأل الدكتور.' },
-      { id: '99d', ref: 'س 99 (مكرر)', part: 1, insc: '(16) شاهد قبر يوليا دوناتا', topic: 'tombstones', q: 'مكانه:', opts: ['الفيوم', 'ساردس', 'روما - إيطاليا'], ans: 2 },
-      { id: '101d', ref: 'س 101 (مكرر)', part: 1, insc: '(16) شاهد قبر يوليا دوناتا', topic: 'tombstones', q: 'سبب الوفاة:', opts: ['أثناء الولادة', 'الغرق', 'المرض'], ans: 0 },
-      { id: 'k16', ref: 'كشكول', part: 1, insc: '(16) شاهد قبر يوليا دوناتا', topic: 'tombstones', q: 'كلمة <span class="ltr-term">ossa</span> تعني:', opts: ['قبر', 'العظام', 'الروح'], ans: 1 },
-
-      // === الجزء الثاني: النقوش والبردي ===
-      { id: '1', ref: 'س 1', part: 2, topic: 'papyrus', q: 'النقوش والعملة والكتابات من مصادر دراسة الحضارات ضمن:', opts: ['العناصر الحديثة', 'العناصر القديمة', 'العناصر الشفوية'], ans: 1 },
-      { id: '2', ref: 'س 2', part: 2, topic: 'papyrus', q: 'تشترك النقوش مع البردي في:', opts: ['المادة', 'سهولة التلف', 'اللغة وأحوال المجتمع'], ans: 2 },
-      { id: '3', ref: 'س 3', part: 2, topic: 'papyrus', q: 'تُصنع النقوش من:', opts: ['الرخام والصخر', 'الورق', 'الخشب'], ans: 0 },
-      { id: '4', ref: 'س 4', part: 2, topic: 'papyrus', q: 'يُصنع البردي من:', opts: ['الصخر', 'الورق', 'الرخام'], ans: 1 },
-      { id: '13', ref: 'س 13', part: 2, topic: 'papyrus', q: 'من المقارنة بين البردي والنقوش:', opts: ['النقوش سهلة التلف', 'كلاهما صعب التلف', 'البردي أصدق لكنه سهل التلف'], ans: 2 },
-      { id: '14', ref: 'س 14', part: 2, topic: 'papyrus', q: 'كثرة ألقاب الحاكم تدل غالبًا على أن السلطة المركزية البطلمية:', opts: ['ضعيفة', 'قوية', 'مستقرة'], ans: 0 },
-      { id: '15', ref: 'س 15', part: 2, topic: 'papyrus', q: 'النقوش:', opts: ['تذكر كل شيء', 'لا تذكر كل شيء', 'تطابق البردي دائمًا'], ans: 1 },
-
-      // === الجزء الثاني: أدوات النشر ===
-      { id: '5', ref: 'س 5', part: 2, topic: 'tools', q: 'القوسان <span class="ltr-term">[ ]</span> يدلان على:', opts: ['حروف زائدة', 'اختصار', 'ثقب أو نقص في النص'], ans: 2 },
-      { id: '6', ref: 'س 6', part: 2, topic: 'tools', q: 'القوسان <span class="ltr-term">( )</span> يدلان على:', opts: ['اختصار أو رمز', 'خطأ مصحح', 'نقص'], ans: 0 },
-      { id: '7', ref: 'س 7', part: 2, topic: 'tools', q: 'القوسان <span class="ltr-term">&lt; &gt;</span> يدلان على:', opts: ['حروف زائدة', 'خطأ وتم تصحيحه', 'حروف غير مؤكدة'], ans: 1 },
-      { id: '8', ref: 'س 8', part: 2, topic: 'tools', q: 'القوسان <span class="ltr-term">{ }</span> يدلان على:', opts: ['ثقب', 'اختصار', 'حروف زائدة'], ans: 2 },
-      { id: '12', ref: 'س 12', part: 2, topic: 'tools', q: 'الحروف غير المتأكد منها يُعبر عنها بـ:', opts: ['نقط أسفل الحروف', 'خط فوقها', 'قوسين مربعين'], ans: 0 },
-
-      // === الجزء الثاني: التأريخ ===
-      { id: '16', ref: 'س 16', part: 2, topic: 'dating', q: 'من طرق تأريخ البردي والنقوش:', opts: ['شخصية معروفة فقط', 'الشخصية المعروفة والدورة الزراعية وطريقة الكتابة', 'طريقة الكتابة فقط'], ans: 1 },
-      { id: '17', ref: 'س 17', part: 2, topic: 'dating', q: 'يعتمد التأريخ البطلمي على:', opts: ['سنة القنصلية', 'الدورة الزراعية', 'لقب واسم الملك'], ans: 2 },
-      { id: '18', ref: 'س 18', part: 2, topic: 'dating', q: 'يعتمد التأريخ الروماني على:', opts: ['لقب الإمبراطور وسنة قنصلية الوالي', 'اسم الملك فقط', 'شكل الحجر'], ans: 0 },
-
-      // === الجزء الثاني: الأسماء المقدسة والمسيحية ===
-      { id: '19', ref: 'س 19', part: 2, topic: 'sacred', q: 'كُتبت الأسماء المقدسة مشفرة بسبب:', opts: ['ضيق الحجر', 'الاضطهادات والخوف من الانكشاف', 'الزخرفة'], ans: 1 },
-      { id: '20', ref: 'س 20', part: 2, topic: 'sacred', q: 'سُمّي عهد دقلديانوس (284-305م) عصر الشهداء بسبب أمره بـ:', opts: ['بناء المعابد', 'الاعتراف بالمسيحية', 'حرق الأناجيل'], ans: 2 },
-      { id: '21', ref: 'س 21', part: 2, topic: 'sacred', q: 'عدد الأسماء المقدسة:', opts: ['15', '10', '20'], ans: 0 },
-      { id: '22', ref: 'س 22', part: 2, topic: 'sacred', q: 'استمر التشفير حتى عهد:', opts: ['نيرون', 'قسطنطين', 'هادريان'], ans: 1 },
-      { id: '23', ref: 'س 23', part: 2, topic: 'sacred', q: 'في 313م اعترف قسطنطين بالمسيحية:', opts: ['ديانة رسمية وحيدة', 'ديانة محظورة', 'ديانة ضمن الأديان'], ans: 2 },
-      { id: '24', ref: 'س 24', part: 2, topic: 'sacred', q: 'في 381م جعل المسيحية ديانة رسمية:', opts: ['ثيودوسيوس', 'قسطنطين', 'دقلديانوس'], ans: 0 },
-      { id: '25', ref: 'س 25', part: 2, topic: 'sacred', q: 'كتابة <span class="ltr-term">Κύριος</span> كاملة تشير غالبًا إلى:', opts: ['القرن 1 م', 'أواخر القرن 4 أو أوائل 5', 'القرن 2 ق.م'], ans: 1 },
-      { id: '68', ref: 'س 68', part: 2, topic: 'sacred', q: 'الأسماء المقدسة نوع من:', opts: ['التأريخ', 'الزخرفة', 'الاختصار والتشفير'], ans: 2 },
-      { id: '69', ref: 'س 69', part: 2, topic: 'sacred', q: 'من طرق اختصارها:', opts: ['الأول والأخير، أو الأول والثاني، أو الأول والأوسط والأخير', 'الأخير فقط', 'حذف الأول'], ans: 0 },
-      { id: '70', ref: 'س 70', part: 2, topic: 'sacred', q: 'دخلت المسيحية مصر في القرن الأول على يد:', opts: ['قسطنطين', 'مار مرقس', 'ثيودوسيوس'], ans: 1 },
-      { id: '71', ref: 'س 71', part: 2, topic: 'sacred', q: 'بدأ الاضطهاد بنيرون، وبلغ أقصاه في عهد:', opts: ['قسطنطين', 'هادريان', 'دقلديانوس'], ans: 2, note: 'ملف الأسئلة كتب «قسطنطين»، لكن س 20 وس 72 يدلان على أن الصحيح هو «دقلديانوس».' },
-      { id: '72', ref: 'س 72', part: 2, topic: 'sacred', q: 'اضطهد دقلديانوس المسيحيين لأن ديانتهم تهدد:', opts: ['عبادة الإمبراطور', 'الزراعة', 'التجارة'], ans: 0 },
-      { id: '73', ref: 'س 73', part: 2, topic: 'sacred', q: 'من بنود المراسيم الثلاثة:', opts: ['بناء الكنائس', 'حرق الكتاب المقدس وهدم الكنائس وإلزام الناس بالسجود للإمبراطور أو تقديم القرابين', 'الاعتراف بالمسيحية'], ans: 1 },
-      { id: '74', ref: 'س 74', part: 2, topic: 'sacred', q: 'من أسباب محاربة الدين:', opts: ['قلة أتباعه', 'اختفاؤه', 'سرعة انتشاره'], ans: 2, note: 'صياغة س 74 الأصلية في الملف غير مفهومة؛ يُنصح بالسؤال عنها.' },
-      { id: '76', ref: 'س 76', part: 2, topic: 'sacred', q: 'في حالة الجر تُختصر <span class="ltr-term">Θεοῦ</span> و<span class="ltr-term">Κυρίου</span> إلى:', opts: ['ΘΥ (أو ΘΕ) و ΚΥ', 'Θ و Κ', 'ΘΝ و ΚΝ'], ans: 0 },
-      { id: '77', ref: 'س 77', part: 2, topic: 'sacred', q: 'ارتبط انتهاء الخوف بحلم قسطنطين ووصوله في:', opts: ['مايو 305 م', 'أكتوبر 312 م', 'يناير 381 م'], ans: 1 },
+    // ==================== DATA FROM PDF ====================
+    const TOPICS_DATA = [
+      { topic: "شواهد القبور", questions: "29 (26%)", pages: "6", type: "التاريخ، المكان، العمر، سبب الوفاة" },
+      { topic: "النقوش الإهدائية", questions: "21 (19%)", pages: "6", type: "النوع، التاريخ، المكان، معنى كلمة" },
+      { topic: "الأسماء المقدسة والمسيحية", questions: "17 (15%)", pages: "—", type: "تواريخ، أباطرة، طرق الاختصار" },
+      { topic: "النقوش الجنائزية", questions: "13 (12%)", pages: "6", type: "النوع، التاريخ، المكان، معنى كلمة" },
+      { topic: "النقوش الشرفية", questions: "13 (12%)", pages: "3", type: "النوع، التاريخ، المكان، معنى كلمة" },
+      { topic: "أدوات النشر", questions: "8 (7%)", pages: "—", type: "معنى كل قوس ورمز" },
+      { topic: "مقارنة النقوش والبردي", questions: "7 (6%)", pages: "—", type: "أوجه الشبه والاختلاف" },
+      { topic: "طرق التأريخ", questions: "3 (3%)", pages: "—", type: "التأريخ البطلمي والروماني" }
     ];
 
-    const ARABIC_LETTERS = ['أ', 'ب', 'ج', 'د'];
-    const STORAGE_THEME = 'epigraphy_l7_theme';
-    const STORAGE_BEST = 'epigraphy_l7_best_score';
+    const WARNINGS_DATA = [
+      { code: "س 31", note: "مكتوب القرن 51 ق.م، والكشكول يقول 51 ق.م (سنة وليست قرنًا)." },
+      { code: "س 43", note: "مكتوب «ق.م»، والصحيح من الكشكول م (عصر هادريان 117–137 م)." },
+      { code: "س 71", note: "مكتوب أن أقصى الاضطهاد في عهد قسطنطين؛ س 20 وس 72 يدلان على أنه دقلديانوس." },
+      { code: "س 74", note: "صياغته غير مفهومة («من أسباب محاربة الدين: سرعة انتشاره»). اسأل الدكتور عنه." },
+      { code: "نقش 3", note: "الكشكول يكتب المكان كانوبوس أبو قير - الفيوم، وملف الأسئلة «الفيوم»." },
+      { code: "نقش 6", note: "الكشكول يترجم «عبئًا صغيرًا»، والنص فيه οὐκ ὀλίγου أي ليس صغيرًا." },
+      { code: "نقش 13", note: "الكشكول يترجم «أنا هادريانة»، والنص فيه υἱός أي: ابن هادريانوس بن هادريانوس." },
+      { code: "نقش 16", note: "الأسئلة تقول القرن 1 م، والكشكول يقول القرن الأول ق.م. اسأل الدكتور." },
+      { code: "تكرار الترقيم", note: "ترقيم الأسئلة مكرر في 88–92 و 97–101." }
+    ];
 
+    const INSCRIPTIONS_DATA = [
+      {
+        id: 1,
+        title: "إهداء إلى أسكليبيوس وهيجيا",
+        type: "إهدائي",
+        important: false,
+        date: "القرن 4 ق.م",
+        location: "ميلوس - اليونان",
+        greek: "Ἀσκληπιῷ καὶ Ὑγείᾳ Τύχη εὐχαριστήριον",
+        vocab: "εὐχαριστήριον: الشكر والامتنان.",
+        notes: "إهداء شكر وامتنان لأسكليبيوس وهيجيا وتيخي."
+      },
+      {
+        id: 2,
+        title: "إهداء إلى إيزيس (سارابيون)",
+        type: "إهدائي",
+        important: false,
+        date: "51 ق.م (تنبيه: س 31 يذكر «القرن 51 ق.م» خطأً)",
+        location: "جزيرة فيلة (أسوان)",
+        greek: "Σαραπίων Δράκοντος ἥκω {1} πρ<ὸ>ς τὴν κυρίαν Ἶσ[ι]ν καὶ πεποηκα τὸ προσκύνημα Καλ<λ>ιμάχου καὶ τῶν τέκνων αὐτοῦ, τοῦ συγγενοῦς καὶ στρατηγοῦ καὶ ἐπιστρατήγου καὶ θηβάρχου τῆς θη[β]αίδος, [καὶ] ἐπὶ τῆς Ἰνδικ[ῆς κ]αὶ Ἐρυθρᾶς [θαλ]άσσης, (ἔτους) λ, [Μεχείρ] κα",
+        vocab: "Ἐρυθρᾶς: البحر الأحمر · Ἰνδικῆς: المحيط الهندي · كاليماخوس: صهر الملك وحاكم إقليم طيبة.",
+        notes: "يتضمن ألقاب كاليماخوس وتاريخًا مصريًا (مخير)."
+      },
+      {
+        id: 3,
+        title: "إهداء معبد (يهود مدينة التماسيح)",
+        type: "إهدائي",
+        important: false,
+        date: "القرن 3 ق.م (بطليموس الثالث)",
+        location: "الفيوم (تنبيه: الكشكول يذكر كانوبوس أبو قير - الفيوم)",
+        greek: "ὑπὲρ βασιλέως Πτολεμαίου τοῦ Πτολεμαίου καὶ βασιλίσσης Βερενίκης τῆς γυναικὸς καὶ ἀδελφῆς καὶ τῶν τέκνων οἱ ἐν Κροκ[ο]δίλων πόλει Ἰου[δαῖ]οι τὴν προ[σευχήν].",
+        vocab: "Ἰουδαῖοι: اليهود · προσευχήν: معبد / بيت صلاة · γυναικός: زوجة · ἀδελφῆς: أخت.",
+        notes: "يشير إلى قوة السلطة الحاكمة البطلمية."
+      },
+      {
+        id: 4,
+        title: "إهداء إلى إيزيس (كيلسوس)",
+        type: "إهدائي",
+        important: true,
+        date: "117–137 م (عصر هادريان — تنبيه س 43 يذكر ق.م خطأً)",
+        location: "المنشأة - سوهاج",
+        greek: "Ἴσιδι καρποτόκῳ Κέλσος τόδε γράμ<μ>α ἀνέθηκα, μνησθεὶς ἧς ἀλόχου καὶ τεκέων φιλίων καὶ πατρῆς γλυκερῆς Πτολεμαΐδος, ἣν ἐπόλισσεν Σωτήρ, Ἑλλήνων Νιλογενὲς τέμενος",
+        vocab: "ἀνέθηκα: أُكرّس / أنذر · τέμενος: معبد · شيد المدينة البطلمية: بطليموس الأول (سوتير).",
+        notes: "صاحب الإهداء كيلسوس؛ من النقوش «هام جدًا»."
+      },
+      {
+        id: 5,
+        title: "جنائزي لميناندروس",
+        type: "جنائزي",
+        important: false,
+        date: "القرن 2 م",
+        location: "ساردس - تركيا",
+        greek: "Μένανδρο[ς] Ἀπολλωνίου ζῶν κατεσκεύα[σε] τὸ μνημεῖ[ο]ν ἑ[α]υτῷ καὶ Καρ[πί]μη τῇ συμβίῳ [κ]αὶ τέκν[ο]ις καὶ ἐκγόνοις καὶ [Ὀ]νησίμῳ ἀπελευθέρῳ καὶ Ζόῃ τῇ θυγατρὶ αὐ[το]ῦ.",
+        vocab: "μνημεῖον: مقبرة · συμβίῳ: زوجة · المعتق: أونيسيموس.",
+        notes: "أقام المقبرة في حياته لنفسه ولأسرته ومعتقه."
+      },
+      {
+        id: 6,
+        title: "جنائزي لماركيلا",
+        type: "جنائزي",
+        important: false,
+        date: "القرن 3–4 م",
+        location: "روما - إيطاليا",
+        greek: "Μαρκέλλης τάφος εἰμί· τίς αὕτη, γράμματα λέξει· ἀρτίγαμος κούρη, εἴκοσιν οὖσα ἐτέων. αὐτὴ ἡ γεννήσασα καὶ κηδεύσασα ἐπέγραψα, ἄχθος ἔχουσα κραδίης πένθεος οὐκ ὀλίγου.",
+        vocab: "عمرها عند الوفاة: 20 عامًا · المكرس: أمها · οὐκ ὀλίγου: ليس صغيرًا (تنبيه ترجمة الكشكول).",
+        notes: "عروس حديثة الزواج توفيت في العشرين."
+      },
+      {
+        id: 7,
+        title: "شاهد قبر ماركوس أولبيوس فيرموس",
+        type: "شاهد قبر",
+        important: false,
+        date: "القرن 2 م",
+        location: "روما - إيطاليا",
+        greek: "Hic situs est M. Ulpius Firmus, anima bona superis reddita, raptus a Nymphis, vix. ann. VIIII m. VI",
+        vocab: "العمر: 9 سنوات و6 أشهر · سبب الوفاة: الغرق (اختطفته الحوريات).",
+        notes: "نقش لاتيني جنائزي."
+      },
+      {
+        id: 8,
+        title: "شرفي لبوبليكيوس نيكيفوروس",
+        type: "شرفي",
+        important: false,
+        date: "القرن 2 م",
+        location: "ساردس - تركيا",
+        greek: "Ἀγαθῇ τύχῃ. Ἡ βουλὴ καὶ ὁ δῆμος ἐτείμησεν Ποπλίκιον Νεικηφόρον ἱππικόν, βουλευτήν, ἔνδοξον εἰρήναρχον καὶ φιλότειμον ἀγορανόμον, θέντα ἔλαιον τῇ γλυκυτάτη πατρίδι",
+        vocab: "βουλή: مجلس الشورى · βουλευτήν: عضو مجلس الشورى · ἀγορανόμον: مراقب السوق.",
+        notes: "كرّمه المجلس والشعب لتقديمه الزيت لوطنه."
+      },
+      {
+        id: 9,
+        title: "شرفي لبوبليوس بترونيوس",
+        type: "شرفي",
+        important: false,
+        date: "34/35 م",
+        location: "ساردس - تركيا",
+        greek: "ὁ δῆμος ἐ[τείμησεν] Πόπλιον Πετρών[ιον τὸν ἀν]θύπατον τὸ ς [διὰ τὰς εἰς τὴν] πόλιν εὐεργ[εσίας].",
+        vocab: "εὐεργεσίας: الخير / الإحسان · حاكم للمرة: السادسة.",
+        notes: "نقش شرفي لحاكم قنصلي."
+      },
+      {
+        id: 10,
+        title: "شاهد قبر (كيرييه أناباوسون)",
+        type: "شاهد قبر",
+        important: true,
+        date: "القرن 6 م",
+        location: "الفيوم",
+        greek: "Κ(ύρι)ε, ἀνάπαυσον τὴν ψυχὴν εἰρήνῃ τῇ ψυχῇ θένου, θὼθ α, ἰνδ(ικτιῶνος) γ.",
+        vocab: "Κύριε: اسم مقدس · θὼθ: شهر مصري · ἰνδικτιῶνος: دورة زراعية.",
+        notes: "من النقوش «هام جدًا»؛ يجمع بين الصيغة المسيحية والتأريخ بالإنديكتيون."
+      },
+      {
+        id: 11,
+        title: "شاهد قبر (مي بلافسيس)",
+        type: "شاهد قبر",
+        important: true,
+        date: "القرن 4 م",
+        location: "مصر",
+        greek: "Μὴ βλάψῃς τὴν ψυχήν σου ἐκ ΘΥ γὰρ τὸ γενάμενον",
+        vocab: "ΘΥ: اسم مقدس (الله في حالة الجر).",
+        notes: "من النقوش «هام جدًا»."
+      },
+      {
+        id: 12,
+        title: "شرفي لكوادراتوس",
+        type: "شرفي",
+        important: false,
+        date: "القرن 1 م",
+        location: "ساردس - تركيا",
+        greek: "Ἡ βουλ[ὴ] καὶ ὁ δῆμος ἐτείμησεν τὸν ἑαυτῶν σωτῆρα καὶ κτίστην Γ. Ἰού(λιον) Κουαδρᾶτον Μαχαιρίωνα",
+        vocab: "σωτῆρα: المنقذ · κτίστην: المؤسس.",
+        notes: "ترقيم الأسئلة المرتبط به مكرر في الملف (88–92)."
+      },
+      {
+        id: 13,
+        title: "جنائزي لهادريانوس",
+        type: "جنائزي",
+        important: false,
+        date: "القرن 2 م",
+        location: "ساردس - تركيا",
+        greek: "Σωφροσύνῃ διαλάμψας ἑκκαίδεκα ἐτῶν Ἁδριανὸς υἱὸς Ἁδριανοῦ καὶ μητρὸς Σαβείνης, ματρώνης στολάτης, ἐνθάδε κεῖμαι. ἀλλὰ σὺ χαῖρε.",
+        vocab: "στολάτης ματρώνης: طبقة الفرسان · العمر: 16 عامًا · تنبيه: υἱός تعني ابن (وليس «أنا هادريانة»).",
+        notes: "ترقيم الأسئلة المرتبط به مكرر في الملف (88–92 مكرر)."
+      },
+      {
+        id: 14,
+        title: "شاهد قبر ديوس",
+        type: "شاهد قبر",
+        important: false,
+        date: "القرن 2 م",
+        location: "الأناضول - تركيا",
+        greek: "Δεῖος Δείου ζήσας ἔτη κη, τελευτήσας ἐν Ποτιώλοις. χαῖρε.",
+        vocab: "العمر: 28 عامًا (ἔτη κη).",
+        notes: "توفي في بوتيولي ودُفن/ذُكر في الأناضول."
+      },
+      {
+        id: 15,
+        title: "شاهد قبر كارفينيا",
+        type: "شاهد قبر",
+        important: false,
+        date: "القرن 1 م",
+        location: "روما - إيطاليا",
+        greek: "Carfinia M(arci) l(iberta) vixit an(nos) XX iucunda suis gratissima amiceis omnibus officiosa fuit",
+        vocab: "liberta: العتيقة أو المحررة · العمر: 20 عامًا.",
+        notes: "ترقيم الأسئلة المرتبط بها مكرر في الملف (97–101)."
+      },
+      {
+        id: 16,
+        title: "شاهد قبر يوليا دوناتا",
+        type: "شاهد قبر",
+        important: false,
+        date: "القرن 1 م (تنبيه: الكشكول يقول القرن 1 ق.م)",
+        location: "روما - إيطاليا",
+        greek: "Ossa Iuliae Gaius l(iberta) Donatae puero nato et impostito est mortua",
+        vocab: "ossa: العظام · سبب الوفاة: أثناء الولادة.",
+        notes: "ترقيم الأسئلة المرتبط بها مكرر في الملف (97–101 مكرر)."
+      }
+    ];
+
+    const QUESTIONS_DATA = [
+      // Part 1: Inscriptions 1-16
+      { id: "q26", num: "س 26", section: "part1", ins: 1, q: "نوع النقش (1 - أسكليبيوس وهيجيا):", opts: ["شرفي", "إهدائي", "جنائزي"], ans: 1, exp: "النقش إهدائي شكر وامتنان." },
+      { id: "q27", num: "س 27", section: "part1", ins: 1, q: "تاريخ النقش (1):", opts: ["القرن 4 ق.م", "القرن 2 م", "القرن 6 م"], ans: 0, exp: "يرجع إلى القرن 4 ق.م." },
+      { id: "q28", num: "س 28", section: "part1", ins: 1, q: "مكان النقش (1):", opts: ["ساردس", "الفيوم", "ميلوس - اليونان"], ans: 2, exp: "عُثر عليه في ميلوس باليونان." },
+      { id: "q29", num: "س 29", section: "part1", ins: 1, q: "تشير كلمة εὐχαριστήριον إلى:", opts: ["معبد", "الشكر والامتنان", "المنقذ"], ans: 1, exp: "تقديس شكر وامتنان." },
+
+      { id: "q30", num: "س 30", section: "part1", ins: 2, q: "نوع النقش (2 - إيزيس / سارابيون):", opts: ["إهدائي", "شاهد قبر", "شرفي"], ans: 0, exp: "نقش إهدائي." },
+      { id: "q31", num: "س 31", section: "part1", ins: 2, q: "تاريخ النقش (2):", opts: ["34 م", "القرن 4 ق.م", "51 ق.م"], ans: 2, exp: "51 ق.م (سنة وليست قرنًا كما ورد في نص السؤال).", warn: "تنبيه س 31: مكتوب «القرن 51 ق.م» في الملف، والصحيح 51 ق.م سنة." },
+      { id: "q32", num: "س 32", section: "part1", ins: 2, q: "مكان النقش (2):", opts: ["المنشأة", "جزيرة فيلة (أسوان)", "كانوبوس"], ans: 1, exp: "جزيرة فيلة بأسوان." },
+      { id: "q33", num: "س 33", section: "part1", ins: 2, q: "Ἐρυθρᾶς تشير إلى:", opts: ["البحر الأحمر", "المحيط الهندي", "النيل"], ans: 0, exp: "البحر الأحمر." },
+      { id: "q34", num: "س 34", section: "part1", ins: 2, q: "Ἰνδικῆς تشير إلى:", opts: ["البحر الأحمر", "طيبة", "المحيط الهندي"], ans: 2, exp: "المحيط الهندي." },
+      { id: "q35", num: "س 35", section: "part1", ins: 2, q: "من ألقاب كاليماخوس:", opts: ["عضو مجلس الشورى", "صهر الملك وحاكم إقليم طيبة", "مراقب السوق"], ans: 1, exp: "صهر الملك وحاكم إقليم طيبة." },
+
+      { id: "q36", num: "س 36", section: "part1", ins: 3, q: "نوع النقش (3 - إهداء معبد):", opts: ["جنائزي", "شرفي", "إهدائي"], ans: 2, exp: "إهداء معبد." },
+      { id: "q37", num: "س 37", section: "part1", ins: 3, q: "تاريخ النقش (3):", opts: ["القرن 3 ق.م (بطليموس الثالث)", "القرن 1 م", "القرن 4 م"], ans: 0, exp: "القرن 3 ق.م في عهد بطليموس الثالث." },
+      { id: "q38", num: "س 38", section: "part1", ins: 3, q: "مكان النقش (3):", opts: ["أسوان", "الفيوم", "سوهاج"], ans: 1, exp: "الفيوم (تنبيه: الكشكول يذكر كانوبوس أبو قير - الفيوم).", warn: "تنبيه نقش 3: الكشكول يذكر كانوبوس أبو قير - الفيوم." },
+      { id: "q39", num: "س 39", section: "part1", ins: 3, q: "Ἰουδαῖοι تشير إلى:", opts: ["اليونانيين", "الرومان", "اليهود"], ans: 2, exp: "اليهود في مدينة التماسيح." },
+      { id: "q40", num: "س 40", section: "part1", ins: 3, q: "προσευχήν تشير إلى:", opts: ["معبد", "مقبرة", "مجلس"], ans: 0, exp: "معبد / بيت صلاة." },
+      { id: "q41", num: "س 41", section: "part1", ins: 3, q: "يشير النقش (3) إلى:", opts: ["ضعف السلطة", "قوة السلطة الحاكمة", "الاضطهاد"], ans: 1, exp: "قوة السلطة الحاكمة." },
+      { id: "q41b", num: "كشكول (3)", section: "part1", ins: 3, q: "γυναικός تعني:", opts: ["أخت", "ابنة", "زوجة"], ans: 2, exp: "زوجة." },
+      { id: "q41c", num: "كشكول (3)", section: "part1", ins: 3, q: "ἀδελφῆς تعني:", opts: ["أخت", "أم", "ملكة"], ans: 0, exp: "أخت." },
+
+      { id: "q42", num: "س 42", section: "part1", ins: 4, q: "نوع النقش (4 - إيزيس هام جدًا):", opts: ["شرفي", "إهدائي", "شاهد قبر"], ans: 1, exp: "نقش إهدائي." },
+      { id: "q43", num: "س 43", section: "part1", ins: 4, q: "تاريخ النقش (4):", opts: ["34/35 م", "51 ق.م", "117–137 م (هادريان)"], ans: 2, exp: "117–137 م (عصر هادريان).", warn: "تنبيه س 43: مكتوب «ق.م» في ملف الأسئلة، والصحيح من الكشكول م (هادريان)." },
+      { id: "q44", num: "س 44", section: "part1", ins: 4, q: "مكان النقش (4):", opts: ["المنشأة - سوهاج", "الفيوم", "روما"], ans: 0, exp: "المنشأة - سوهاج." },
+      { id: "q45", num: "س 45", section: "part1", ins: 4, q: "ἀνέθηκα تشير إلى:", opts: ["أبني", "أُكرّس / أنذر", "أدفن"], ans: 1, exp: "أُكرّس / أنذر." },
+      { id: "q46", num: "س 46", section: "part1", ins: 4, q: "τέμενος تشير إلى:", opts: ["قبر", "مدينة", "معبد"], ans: 2, exp: "معبد." },
+      { id: "q46b", num: "كشكول (4)", section: "part1", ins: 4, q: "صاحب الإهداء في نقش (4):", opts: ["كيلسوس", "سارابيون", "ميناندروس"], ans: 0, exp: "كيلسوس." },
+      { id: "q46c", num: "كشكول (4)", section: "part1", ins: 4, q: "شيد المدينة البطلمية (بطليموس):", opts: ["بطليموس الثالث", "بطليموس الأول", "هادريان"], ans: 1, exp: "بطليموس الأول (سوتير)." },
+
+      { id: "q47", num: "س 47", section: "part1", ins: 5, q: "نوع النقش (5 - ميناندروس):", opts: ["إهدائي", "شرفي", "جنائزي"], ans: 2, exp: "نقش جنائزي." },
+      { id: "q48", num: "س 48", section: "part1", ins: 5, q: "تاريخ النقش (5):", opts: ["القرن 2 م", "القرن 4 ق.م", "القرن 6 م"], ans: 0, exp: "القرن 2 م." },
+      { id: "q49", num: "س 49", section: "part1", ins: 5, q: "مكان النقش (5):", opts: ["روما", "ساردس - تركيا", "ميلوس"], ans: 1, exp: "ساردس - تركيا." },
+      { id: "q50", num: "س 50", section: "part1", ins: 5, q: "μνημεῖον تشير إلى:", opts: ["معبد", "تمثال", "مقبرة"], ans: 2, exp: "مقبرة." },
+      { id: "q51", num: "س 51", section: "part1", ins: 5, q: "συμβίῳ تشير إلى:", opts: ["زوجة", "ابنة", "أم"], ans: 0, exp: "زوجة." },
+      { id: "q51b", num: "كشكول (5)", section: "part1", ins: 5, q: "المعتق المذكور في النقش (5):", opts: ["أبولونيوس", "أونيسيموس", "كيلسوس"], ans: 1, exp: "أونيسيموس." },
+
+      { id: "q52", num: "س 52", section: "part1", ins: 6, q: "نوع النقش (6 - ماركيلا):", opts: ["شرفي", "إهدائي", "جنائزي"], ans: 2, exp: "نقش جنائزي." },
+      { id: "q53", num: "س 53", section: "part1", ins: 6, q: "تاريخ النقش (6):", opts: ["القرن 3–4 م", "القرن 1 ق.م", "القرن 6 م"], ans: 0, exp: "القرن 3–4 م." },
+      { id: "q54", num: "س 54", section: "part1", ins: 6, q: "مكان النقش (6):", opts: ["ساردس", "روما - إيطاليا", "الأناضول"], ans: 1, exp: "روما - إيطاليا." },
+      { id: "q54b", num: "كشكول (6)", section: "part1", ins: 6, q: "عمر ماركيلا عند الوفاة:", opts: ["16 عامًا", "28 عامًا", "20 عامًا"], ans: 2, exp: "20 عامًا." },
+      { id: "q54c", num: "كشكول (6)", section: "part1", ins: 6, q: "الذي كرس النقش (6):", opts: ["أمها", "زوجها", "أبوها"], ans: 0, exp: "أمها.", warn: "تنبيه نقش 6: الكشكول يترجم «عبئًا صغيرًا»، والنص فيه οὐκ ὀλίγου أي ليس صغيرًا." },
+
+      { id: "q55", num: "س 55", section: "part1", ins: 7, q: "نوع النقش (7 - ماركوس أولبيوس):", opts: ["شرفي", "شاهد قبر", "إهدائي"], ans: 1, exp: "شاهد قبر." },
+      { id: "q56", num: "س 56", section: "part1", ins: 7, q: "تاريخ النقش (7):", opts: ["القرن 4 م", "القرن 1 ق.م", "القرن 2 م"], ans: 2, exp: "القرن 2 م." },
+      { id: "q57", num: "س 57", section: "part1", ins: 7, q: "مكان النقش (7):", opts: ["روما - إيطاليا", "مصر", "اليونان"], ans: 0, exp: "روما - إيطاليا." },
+      { id: "q58", num: "س 58", section: "part1", ins: 7, q: "العمر عند الوفاة (7):", opts: ["6 سنوات و9 أشهر", "9 سنوات و6 أشهر", "20 سنة"], ans: 1, exp: "9 سنوات و6 أشهر." },
+      { id: "q59", num: "س 59", section: "part1", ins: 7, q: "سبب الوفاة (7):", opts: ["الولادة", "المرض", "الغرق (جرته الحوريات)"], ans: 2, exp: "الغرق (raptus a Nymphis)." },
+
+      { id: "q60", num: "س 60", section: "part1", ins: 8, q: "نوع النقش (8 - بوبليكيوس نيكيفوروس):", opts: ["شرفي", "جنائزي", "إهدائي"], ans: 0, exp: "نقش شرفي." },
+      { id: "q61", num: "س 61", section: "part1", ins: 8, q: "تاريخ النقش (8):", opts: ["القرن 4 م", "القرن 2 م", "القرن 3 ق.م"], ans: 1, exp: "القرن 2 م." },
+      { id: "q62", num: "س 62", section: "part1", ins: 8, q: "مكان النقش (8):", opts: ["الفيوم", "روما", "ساردس - تركيا"], ans: 2, exp: "ساردس - تركيا." },
+      { id: "q63", num: "س 63", section: "part1", ins: 8, q: "βουλή تشير إلى:", opts: ["مجلس الشورى", "الجمعية الشعبية", "السوق"], ans: 0, exp: "مجلس الشورى." },
+      { id: "q64", num: "س 64", section: "part1", ins: 8, q: "βουλευτήν تشير إلى:", opts: ["مراقب السوق", "عضو مجلس الشورى", "ضابط الشرطة"], ans: 1, exp: "عضو مجلس الشورى." },
+
+      { id: "q65", num: "س 65", section: "part1", ins: 9, q: "نوع النقش (9 - بوبليوس بترونيوس):", opts: ["إهدائي", "شاهد قبر", "شرفي"], ans: 2, exp: "نقش شرفي." },
+      { id: "q66", num: "س 66", section: "part1", ins: 9, q: "تاريخ النقش (9):", opts: ["34/35 م", "51 ق.م", "313 م"], ans: 0, exp: "34/35 م." },
+      { id: "q67", num: "س 67", section: "part1", ins: 9, q: "مكان النقش (9):", opts: ["ميلوس", "ساردس - تركيا", "أسوان"], ans: 1, exp: "ساردس - تركيا." },
+      { id: "q67b", num: "كشكول (9)", section: "part1", ins: 9, q: "كان حاكمًا للمرة:", opts: ["الثانية", "الرابعة", "السادسة"], ans: 2, exp: "السادسة." },
+      { id: "q67c", num: "كشكول (9)", section: "part1", ins: 9, q: "εὐεργεσίας تعني:", opts: ["الخير", "النصر", "الحزن"], ans: 0, exp: "الخير / الإحسان." },
+
+      { id: "q78", num: "س 78", section: "part1", ins: 10, q: "نوع النقش (10 - هام جدًا):", opts: ["شرفي", "شاهد قبر", "إهدائي"], ans: 1, exp: "شاهد قبر." },
+      { id: "q79", num: "س 79", section: "part1", ins: 10, q: "تاريخ النقش (10):", opts: ["القرن 2 م", "القرن 4 م", "القرن 6 م"], ans: 2, exp: "القرن 6 م." },
+      { id: "q80", num: "س 80", section: "part1", ins: 10, q: "مكان النقش (10):", opts: ["الفيوم", "سوهاج", "روما"], ans: 0, exp: "الفيوم." },
+      { id: "q81", num: "س 81", section: "part1", ins: 10, q: "Κύριε:", opts: ["اسم شهر", "اسم مقدس", "دورة زراعية"], ans: 1, exp: "اسم مقدس." },
+      { id: "q82", num: "س 82", section: "part1", ins: 10, q: "θὼθ:", opts: ["اسم مقدس", "اسم شخص", "شهر مصري"], ans: 2, exp: "شهر مصري." },
+      { id: "q83", num: "س 83", section: "part1", ins: 10, q: "ἰνδικτιῶνος:", opts: ["دورة زراعية", "لقب إمبراطور", "اسم مدينة"], ans: 0, exp: "دورة زراعية." },
+
+      { id: "q84", num: "س 84", section: "part1", ins: 11, q: "نوع النقش (11 - هام جدًا):", opts: ["إهدائي", "شرفي", "شاهد قبر"], ans: 2, exp: "شاهد قبر." },
+      { id: "q85", num: "س 85", section: "part1", ins: 11, q: "تاريخ النقش (11):", opts: ["القرن 4 م", "القرن 1 م", "القرن 2 ق.م"], ans: 0, exp: "القرن 4 م." },
+      { id: "q86", num: "س 86", section: "part1", ins: 11, q: "مكان النقش (11):", opts: ["تركيا", "مصر", "إيطاليا"], ans: 1, exp: "مصر." },
+      { id: "q87", num: "س 87", section: "part1", ins: 11, q: "ΘΥ:", opts: ["شهر مصري", "حروف زائدة", "اسم مقدس"], ans: 2, exp: "اسم مقدس." },
+
+      { id: "q88", num: "س 88", section: "part1", ins: 12, q: "نوع النقش (12 - كوادراتوس):", opts: ["شرفي", "جنائزي", "إهدائي"], ans: 0, exp: "نقش شرفي." },
+      { id: "q89", num: "س 89", section: "part1", ins: 12, q: "تاريخ النقش (12):", opts: ["القرن 4 م", "القرن 1 م", "القرن 6 م"], ans: 1, exp: "القرن 1 م." },
+      { id: "q90", num: "س 90", section: "part1", ins: 12, q: "مكان النقش (12):", opts: ["روما", "الفيوم", "ساردس - تركيا"], ans: 2, exp: "ساردس - تركيا." },
+      { id: "q91", num: "س 91", section: "part1", ins: 12, q: "σωτῆρα:", opts: ["المنقذ", "المؤسس", "الحاكم"], ans: 0, exp: "المنقذ." },
+      { id: "q92", num: "س 92", section: "part1", ins: 12, q: "κτίστην:", opts: ["المنقذ", "المؤسس", "العضو"], ans: 1, exp: "المؤسس." },
+
+      { id: "q88r", num: "س 88 (مكرر)", section: "part1", ins: 13, q: "نوع النقش (13 - هادريانوس):", opts: ["إهدائي", "جنائزي", "شرفي"], ans: 1, exp: "نقش جنائزي." },
+      { id: "q89r", num: "س 89 (مكرر)", section: "part1", ins: 13, q: "تاريخ النقش (13):", opts: ["القرن 6 م", "القرن 1 ق.م", "القرن 2 م"], ans: 2, exp: "القرن 2 م." },
+      { id: "q90r", num: "س 90 (مكرر)", section: "part1", ins: 13, q: "مكان النقش (13):", opts: ["ساردس - تركيا", "روما", "مصر"], ans: 0, exp: "ساردس - تركيا." },
+      { id: "q91r", num: "س 91 (مكرر)", section: "part1", ins: 13, q: "στολάτης ματρώνης تشير إلى:", opts: ["طبقة العبيد", "طبقة الفرسان", "مجلس الشورى"], ans: 1, exp: "طبقة الفرسان.", warn: "تنبيه نقش 13: الكشكول يترجم «أنا هادريانة»، والنص فيه υἱός أي ابن." },
+      { id: "q92r", num: "س 92 (مكرر)", section: "part1", ins: 13, q: "العمر عند الوفاة (13):", opts: ["20 عامًا", "28 عامًا", "16 عامًا"], ans: 2, exp: "16 عامًا." },
+
+      { id: "q93", num: "س 93", section: "part1", ins: 14, q: "نوع النقش (14 - ديوس):", opts: ["شاهد قبر", "شرفي", "إهدائي"], ans: 0, exp: "شاهد قبر." },
+      { id: "q94", num: "س 94", section: "part1", ins: 14, q: "تاريخ النقش (14):", opts: ["القرن 4 ق.م", "القرن 2 م", "القرن 6 م"], ans: 1, exp: "القرن 2 م." },
+      { id: "q95", num: "س 95", section: "part1", ins: 14, q: "مكان النقش (14):", opts: ["الفيوم", "ميلوس", "الأناضول - تركيا"], ans: 2, exp: "الأناضول - تركيا." },
+      { id: "q96", num: "س 96", section: "part1", ins: 14, q: "العمر عند الوفاة (14):", opts: ["28 عامًا", "16 عامًا", "20 عامًا"], ans: 0, exp: "28 عامًا (ἔτη κη)." },
+
+      { id: "q97", num: "س 97", section: "part1", ins: 15, q: "نوع النقش (15 - كارفينيا):", opts: ["إهدائي", "شاهد قبر", "شرفي"], ans: 1, exp: "شاهد قبر." },
+      { id: "q98", num: "س 98", section: "part1", ins: 15, q: "تاريخ النقش (15):", opts: ["القرن 4 م", "القرن 3 ق.م", "القرن 1 م"], ans: 2, exp: "القرن 1 م." },
+      { id: "q99", num: "س 99", section: "part1", ins: 15, q: "مكان النقش (15):", opts: ["روما - إيطاليا", "ساردس", "أسوان"], ans: 0, exp: "روما - إيطاليا." },
+      { id: "q100", num: "س 100", section: "part1", ins: 15, q: "liberta تشير إلى:", opts: ["الزوجة", "العتيقة أو المحررة", "الابنة"], ans: 1, exp: "العتيقة أو المحررة." },
+      { id: "q101", num: "س 101", section: "part1", ins: 15, q: "العمر عند الوفاة (15):", opts: ["9 سنوات", "16 عامًا", "20 عامًا"], ans: 2, exp: "20 عامًا." },
+
+      { id: "q97r", num: "س 97 (مكرر)", section: "part1", ins: 16, q: "نوع النقش (16 - يوليا دوناتا):", opts: ["شاهد قبر", "جنائزي يوناني", "شرفي"], ans: 0, exp: "شاهد قبر." },
+      { id: "q98r", num: "س 98 (مكرر)", section: "part1", ins: 16, q: "تاريخ النقش (16):", opts: ["القرن 4 م", "القرن 1 م", "القرن 6 م"], ans: 1, exp: "القرن 1 م (تنبيه: الكشكول يقول القرن الأول ق.م).", warn: "تنبيه نقش 16: الأسئلة تقول القرن 1 م والكشكول يقول القرن الأول ق.م." },
+      { id: "q99r", num: "س 99 (مكرر)", section: "part1", ins: 16, q: "مكان النقش (16):", opts: ["الفيوم", "ساردس", "روما - إيطاليا"], ans: 2, exp: "روما - إيطاليا." },
+      { id: "q101r", num: "س 101 (مكرر)", section: "part1", ins: 16, q: "سبب الوفاة (16):", opts: ["أثناء الولادة", "الغرق", "المرض"], ans: 0, exp: "أثناء الولادة." },
+      { id: "q101b", num: "كشكول (16)", section: "part1", ins: 16, q: "ossa تعني:", opts: ["قبر", "العظام", "الروح"], ans: 1, exp: "العظام." },
+
+      // Part 2: Papyrus & Inscriptions
+      { id: "q1", num: "س 1", section: "part2_papyrus", q: "النقوش والعملة والكتابات من مصادر دراسة الحضارات ضمن:", opts: ["العناصر الحديثة", "العناصر القديمة", "العناصر الشفوية"], ans: 1, exp: "العناصر القديمة." },
+      { id: "q2", num: "س 2", section: "part2_papyrus", q: "تشترك النقوش مع البردي في:", opts: ["المادة", "سهولة التلف", "اللغة وأحوال المجتمع"], ans: 2, exp: "اللغة وأحوال المجتمع." },
+      { id: "q3", num: "س 3", section: "part2_papyrus", q: "تُصنع النقوش من:", opts: ["الرخام والصخر", "الورق", "الخشب"], ans: 0, exp: "الرخام والصخر." },
+      { id: "q4", num: "س 4", section: "part2_papyrus", q: "يُصنع البردي من:", opts: ["الصخر", "الورق (نبات البردي)", "الرخام"], ans: 1, exp: "نبات البردي / الورق." },
+      { id: "q13", num: "س 13", section: "part2_papyrus", q: "من المقارنة بين البردي والنقوش:", opts: ["النقوش سهلة التلف", "كلاهما صعب التلف", "البردي أصدق لكنه سهل التلف"], ans: 2, exp: "البردي أصدق تفصيلًا لكنه أسرع تلفًا." },
+      { id: "q14", num: "س 14", section: "part2_papyrus", q: "كثرة ألقاب الحاكم تدل غالبًا على أن السلطة المركزية البطلمية:", opts: ["ضعيفة", "قوية", "مستقرة"], ans: 0, exp: "ضعيفة." },
+      { id: "q15", num: "س 15", section: "part2_papyrus", q: "النقوش:", opts: ["تذكر كل شيء", "لا تذكر كل شيء", "تطابق البردي دائمًا"], ans: 1, exp: "لا تذكر كل شيء." },
+
+      // Part 2: Publishing Tools
+      { id: "q5", num: "س 5", section: "part2_tools", q: "القوسان [ ] يدلان على:", opts: ["حروف زائدة", "اختصار", "ثقب أو نقص في النص"], ans: 2, exp: "ثقب أو نقص في النص." },
+      { id: "q6", num: "س 6", section: "part2_tools", q: "القوسان ( ) يدلان على:", opts: ["اختصار أو رمز", "خطأ مصحح", "نقص"], ans: 0, exp: "اختصار أو رمز." },
+      { id: "q7", num: "س 7", section: "part2_tools", q: "القوسان < > يدلان على:", opts: ["حروف زائدة", "خطأ وتم تصحيحه", "حروف غير مؤكدة"], ans: 1, exp: "خطأ وتم تصحيحه." },
+      { id: "q8", num: "س 8", section: "part2_tools", q: "القوسان { } يدلان على:", opts: ["ثقب", "اختصار", "حروف زائدة"], ans: 2, exp: "حروف زائدة." },
+      { id: "q12", num: "س 12", section: "part2_tools", q: "الحروف غير المتأكد منها يعبر عنها بـ:", opts: ["نقط أسفل الحروف", "خط فوقها", "قوسين مربعين"], ans: 0, exp: "نقط أسفل الحروف." },
+
+      // Part 2: Dating
+      { id: "q16", num: "س 16", section: "part2_dating", q: "من طرق تأريخ البردي والنقوش:", opts: ["شخصية معروفة فقط", "الشخصية المعروفة والدورة الزراعية وطريقة الكتابة", "طريقة الكتابة فقط"], ans: 1, exp: "الشخصية المعروفة والدورة الزراعية وطريقة الكتابة." },
+      { id: "q17", num: "س 17", section: "part2_dating", q: "يعتمد التاريخ البطلمي على:", opts: ["سنة القنصلية", "الدورة الزراعية", "لقب واسم الملك"], ans: 2, exp: "لقب واسم الملك." },
+      { id: "q18", num: "س 18", section: "part2_dating", q: "يعتمد التأريخ الروماني على:", opts: ["لقب الإمبراطور وسنة قنصلية الوالي", "اسم الملك فقط", "شكل الحجر"], ans: 0, exp: "لقب الإمبراطور وسنة قنصلية الوالي." },
+
+      // Part 2: Nomina Sacra
+      { id: "q19", num: "س 19", section: "part2_nomina", q: "كتبت الأسماء المقدسة مشفرة بسبب:", opts: ["ضيق الحجر", "الاضطهادات والخوف من الانكشاف", "الزخرفة"], ans: 1, exp: "الاضطهادات والخوف من الانكشاف." },
+      { id: "q20", num: "س 20", section: "part2_nomina", q: "سُمي عهد دقلديانوس (284–305م) عصر الشهداء بسبب أمره بـ:", opts: ["بناء المعابد", "الاعتراف بالمسيحية", "حرق الأناجيل"], ans: 2, exp: "حرق الأناجيل." },
+      { id: "q21", num: "س 21", section: "part2_nomina", q: "عدد الأسماء المقدسة:", opts: ["15", "10", "20"], ans: 0, exp: "15 اسمًا مقدسًا." },
+      { id: "q22", num: "س 22", section: "part2_nomina", q: "استمر التشفير حتى عهد:", opts: ["نيرون", "قسطنطين", "هادريان"], ans: 1, exp: "قسطنطين." },
+      { id: "q23", num: "س 23", section: "part2_nomina", q: "في 313م اعترف قسطنطين بالمسيحية:", opts: ["ديانة رسمية وحيدة", "ديانة محظورة", "ديانة ضمن الأديان"], ans: 2, exp: "ديانة ضمن الأديان." },
+      { id: "q24", num: "س 24", section: "part2_nomina", q: "في 381م جعل المسيحية ديانة رسمية:", opts: ["ثيودوسيوس", "قسطنطين", "دقلديانوس"], ans: 0, exp: "ثيودوسيوس." },
+      { id: "q25", num: "س 25", section: "part2_nomina", q: "كتابة Κύριος كاملة تشير غالبًا إلى:", opts: ["القرن 1 م", "أواخر القرن 4 أو أوائل 5 م", "القرن 2 ق.م"], ans: 1, exp: "أواخر القرن 4 أو أوائل 5 م." },
+      { id: "q68", num: "س 68", section: "part2_nomina", q: "الأسماء المقدسة نوع من:", opts: ["التأريخ", "الزخرفة", "الاختصار والتشفير"], ans: 2, exp: "الاختصار والتشفير." },
+      { id: "q69", num: "س 69", section: "part2_nomina", q: "من طرق اختصارها:", opts: ["الأول والأخير، أو الأول والثاني، أو الأول والأوسط والأخير", "الأخير فقط", "حذف الأول"], ans: 0, exp: "الأول والأخير، أو الأول والثاني، أو الأول والأوسط والأخير." },
+      { id: "q70", num: "س 70", section: "part2_nomina", q: "دخلت المسيحية مصر في القرن الأول على يد:", opts: ["قسطنطين", "مار مرقس", "ثيودوسيوس"], ans: 1, exp: "مار مرقس." },
+      { id: "q71", num: "س 71", section: "part2_nomina", q: "بدأ الاضطهاد بنيرون، وبلغ أقصاه في عهد:", opts: ["قسطنطين", "هادريان", "دقلديانوس"], ans: 2, exp: "دقلديانوس.", warn: "تنبيه س 71: ملف الأسئلة كتب قسطنطين خطأً، وس 20 وس 72 يؤكدان دقلديانوس." },
+      { id: "q72", num: "س 72", section: "part2_nomina", q: "اضطهد دقلديانوس المسيحيين لأن ديانتهم تهدد:", opts: ["عبادة الإمبراطور", "الزراعة", "التجارة"], ans: 0, exp: "عبادة الإمبراطور." },
+      { id: "q73", num: "س 73", section: "part2_nomina", q: "من بنود المراسيم الثلاثة:", opts: ["بناء الكنائس", "حرق الكتاب المقدس وهدم الكنائس وإلزام الناس بالسجود أو القرابين", "الاعتراف بالمسيحية"], ans: 1, exp: "حرق الكتاب المقدس وهدم الكنائس وإلزام الناس بالسجود للإمبراطور أو تقديم القرابين." },
+      { id: "q74", num: "س 74", section: "part2_nomina", q: "من أسباب محاربة الدين (صياغة غير واضحة):", opts: ["قلة أتباعه", "اختفاؤه", "سرعة انتشاره"], ans: 2, exp: "سرعة انتشاره.", warn: "تنبيه س 74: الصياغة الأصلية غير واضحة؛ يُنصح بسؤال الدكتور." },
+      { id: "q76", num: "س 76", section: "part2_nomina", q: "في حالة الجر تُختصر ΘΥ و ΚΥ إلى:", opts: ["ΟΥ (أو ΟΕ) و ΚΥ", "ΟΕ و ΚΕ", "ΟΝ و ΚΝ"], ans: 0, exp: "ΟΥ (أو ΟΕ) و ΚΥ." },
+      { id: "q77", num: "س 77", section: "part2_nomina", q: "ارتبط انتهاء الخوف بحلم قسطنطين ووصوله في:", opts: ["مايو 305 م", "أكتوبر 312 م", "يناير 381 م"], ans: 1, exp: "أكتوبر 312 م." }
+    ];
+
+    // ==================== STATE ====================
     let state = {
-      examQuestions: [],
-      answers: {},
-      currentIndex: 0,
-      instantMode: true,
-      examTitle: '',
-      timerSeconds: 0,
-      timerInterval: null,
-      timerHidden: false,
-      lastWrongQuestions: [],
+      theme: localStorage.getItem("epigraphy_theme") || "light",
+      answers: JSON.parse(localStorage.getItem("epigraphy_answers") || "{}"),
+      order: QUESTIONS_DATA.map(q => q.id),
+      reviewWrongOnly: false,
+      sectionFilter: "all"
     };
 
-    function init() {
-      const savedTheme = localStorage.getItem(STORAGE_THEME) || 'light';
-      document.documentElement.classList.toggle('dark', savedTheme === 'dark');
-
-      document.getElementById('stat-total-q').textContent = QUESTIONS.length;
-      document.getElementById('badge-all-count').textContent = `${QUESTIONS.length} سؤال`;
-      document.getElementById('badge-imp-count').textContent = `${QUESTIONS.filter(q => q.important).length} سؤال`;
-      document.getElementById('badge-p1-count').textContent = `${QUESTIONS.filter(q => q.part === 1).length} سؤال`;
-      document.getElementById('badge-p2-count').textContent = `${QUESTIONS.filter(q => q.part === 2).length} سؤال`;
-
-      updateBestScoreUI();
-      renderSectionsGrid();
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => box.classList.add("hidden"), 2600);
     }
 
-    function toggleTheme() {
-      const isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem(STORAGE_THEME, isDark ? 'dark' : 'light');
-    }
-
-    function updateBestScoreUI() {
-      const best = localStorage.getItem(STORAGE_BEST);
-      document.getElementById('best-score-badge').textContent = best !== null ? `${best}%` : '--%';
-    }
-
-    function renderSectionsGrid() {
-      const grid = document.getElementById('sections-grid');
-      grid.innerHTML = TOPICS.map(t => {
-        const count = QUESTIONS.filter(q => q.topic === t.id).length;
-        return `
-          <button onclick="startExam('topic', '${t.id}')" class="text-right p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-brand-400 dark:hover:border-brand-500 hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-3">
-            <div class="flex items-center justify-between w-full">
-              <span class="text-2xl">${t.icon}</span>
-              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${count} سؤال</span>
-            </div>
-            <div class="font-bold text-sm text-slate-900 dark:text-white leading-snug">${t.title}</div>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function shuffleArray(arr) {
-      const a = [...arr];
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
-      return a;
-    }
-
-    function switchView(viewId) {
-      ['view-dashboard', 'view-exam', 'view-results'].forEach(id => {
-        document.getElementById(id).classList.add('hidden');
-      });
-      document.getElementById(viewId).classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function startTimer() {
-      stopTimer();
-      state.timerSeconds = 0;
-      const el = document.getElementById('header-timer');
-      el.classList.remove('hidden');
-      el.classList.add('flex');
-      document.getElementById('timer-text').textContent = '00:00';
-      state.timerInterval = setInterval(() => {
-        state.timerSeconds++;
-        if (!state.timerHidden) {
-          const m = String(Math.floor(state.timerSeconds / 60)).padStart(2, '0');
-          const s = String(state.timerSeconds % 60).padStart(2, '0');
-          document.getElementById('timer-text').textContent = `${m}:${s}`;
-        }
-      }, 1000);
-    }
-
-    function stopTimer() {
-      if (state.timerInterval) {
-        clearInterval(state.timerInterval);
-        state.timerInterval = null;
-      }
-      const el = document.getElementById('header-timer');
-      el.classList.add('hidden');
-      el.classList.remove('flex');
-    }
-
-    function toggleTimerVisibility() {
-      state.timerHidden = !state.timerHidden;
-      const txt = document.getElementById('timer-text');
-      if (state.timerHidden) {
-        txt.textContent = '••:••';
+    // ==================== THEME & PRINT ====================
+    function applyTheme() {
+      const html = document.documentElement;
+      if (state.theme === "dark") {
+        html.classList.add("dark");
+        document.getElementById("themeIcon").textContent = "☀️";
+        document.getElementById("themeLabel").textContent = "نهاري";
       } else {
-        const m = String(Math.floor(state.timerSeconds / 60)).padStart(2, '0');
-        const s = String(state.timerSeconds % 60).padStart(2, '0');
-        txt.textContent = `${m}:${s}`;
+        html.classList.remove("dark");
+        document.getElementById("themeIcon").textContent = "🌙";
+        document.getElementById("themeLabel").textContent = "داكن";
       }
+      localStorage.setItem("epigraphy_theme", state.theme);
     }
 
-    function startExam(type, topicId = null, customList = null) {
-      state.instantMode = document.getElementById('opt-instant').checked;
-      const shuffleQ = document.getElementById('opt-shuffle-q').checked;
-      const shuffleO = document.getElementById('opt-shuffle-o').checked;
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme();
+    });
 
-      let selected = [];
-      if (customList) {
-        selected = [...customList];
-        state.examTitle = 'إعادة الأسئلة الخاطئة فقط';
-      } else if (type === 'all') {
-        selected = [...QUESTIONS];
-        state.examTitle = 'الامتحان الشامل';
-      } else if (type === 'important') {
-        selected = QUESTIONS.filter(q => q.important);
-        state.examTitle = 'النقوش الهامة جدًا (4 و 10 و 11)';
-      } else if (type === 'part1') {
-        selected = QUESTIONS.filter(q => q.part === 1);
-        state.examTitle = 'الجزء الأول: الـ 16 نقشًا';
-      } else if (type === 'part2') {
-        selected = QUESTIONS.filter(q => q.part === 2);
-        state.examTitle = 'الجزء الثاني: باقي المعلومات';
-      } else if (type === 'topic') {
-        const t = TOPICS.find(item => item.id === topicId);
-        selected = QUESTIONS.filter(q => q.topic === topicId);
-        state.examTitle = t.title;
-      }
+    // ==================== TABS ====================
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => {
+          b.classList.remove("bg-blue-700", "text-white");
+          b.classList.add("bg-slate-100", "dark:bg-slate-800", "text-slate-700", "dark:text-slate-300");
+        });
+        btn.classList.add("bg-blue-700", "text-white");
+        btn.classList.remove("bg-slate-100", "dark:bg-slate-800", "text-slate-700", "dark:text-slate-300");
 
-      if (shuffleQ) selected = shuffleArray(selected);
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+        document.getElementById("tab-" + target).classList.remove("hidden");
+      });
+    });
 
-      state.examQuestions = selected.map(q => {
-        let displayOpts = q.opts.map((text, origIdx) => ({ text, origIdx }));
-        if (shuffleO) displayOpts = shuffleArray(displayOpts);
-        return { ...q, displayOpts };
+    // ==================== RENDER DASHBOARD ====================
+    function renderDashboard() {
+      const tbody = document.getElementById("topicsTableBody");
+      tbody.innerHTML = TOPICS_DATA.map(r => `
+        <tr>
+          <td class="py-2.5 px-2 font-bold">${r.topic}</td>
+          <td class="py-2.5 px-2 font-semibold text-blue-700 dark:text-blue-400">${r.questions}</td>
+          <td class="py-2.5 px-2">${r.pages}</td>
+          <td class="py-2.5 px-2 text-slate-600 dark:text-slate-400">${r.type}</td>
+        </tr>
+      `).join("");
+
+      const warnBox = document.getElementById("warningsList");
+      warnBox.innerHTML = WARNINGS_DATA.map(w => `
+        <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-900/60">
+          <span class="inline-block px-2 py-0.5 rounded-md text-xs font-extrabold bg-amber-100 dark:bg-amber-900/50 text-amber-900 dark:text-amber-200 ml-1.5">${w.code}</span>
+          <span class="text-slate-700 dark:text-slate-300">${w.note}</span>
+        </div>
+      `).join("");
+    }
+
+    // ==================== RENDER INSCRIPTIONS ====================
+    let insFilter = "all";
+    let insQuery = "";
+
+    function renderInscriptions() {
+      const grid = document.getElementById("inscriptionsGrid");
+      const filtered = INSCRIPTIONS_DATA.filter(item => {
+        const matchFilter =
+          insFilter === "all" ||
+          (insFilter === "important" && item.important) ||
+          item.type === insFilter;
+        const q = insQuery.trim().toLowerCase();
+        const matchQuery =
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.location.toLowerCase().includes(q) ||
+          item.greek.toLowerCase().includes(q) ||
+          item.vocab.toLowerCase().includes(q);
+        return matchFilter && matchQuery;
       });
 
-      state.answers = {};
-      state.currentIndex = 0;
-
-      document.getElementById('exam-title').textContent = state.examTitle;
-      document.getElementById('exam-mode-label').textContent = state.instantMode
-        ? 'وضع المذاكرة (التصحيح الفوري)'
-        : 'وضع الاختبار النهائي';
-
-      startTimer();
-      switchView('view-exam');
-      renderQuestion();
-      renderGrids();
-    }
-
-    function renderQuestion() {
-      const q = state.examQuestions[state.currentIndex];
-      const total = state.examQuestions.length;
-      const topic = TOPICS.find(t => t.id === q.topic);
-      const userAns = state.answers[state.currentIndex];
-      const isAnswered = userAns !== undefined;
-
-      document.getElementById('q-counter').textContent = `سؤال ${state.currentIndex + 1} من ${total}`;
-      document.getElementById('answered-counter').textContent = `تمت الإجابة على ${Object.keys(state.answers).length}`;
-      document.getElementById('progress-bar').style.width = `${((state.currentIndex + 1) / total) * 100}%`;
-
-      document.getElementById('q-topic-badge').textContent = topic ? topic.title : '';
-      document.getElementById('q-ref-label').textContent = q.ref;
-
-      const impBadge = document.getElementById('q-important-badge');
-      impBadge.classList.toggle('hidden', !q.important);
-
-      const inscHeader = document.getElementById('q-insc-header');
-      if (q.insc) {
-        inscHeader.textContent = `📜 ${q.insc}`;
-        inscHeader.classList.remove('hidden');
-      } else {
-        inscHeader.classList.add('hidden');
-      }
-
-      document.getElementById('q-text').innerHTML = q.q;
-
-      const optsContainer = document.getElementById('q-options');
-      optsContainer.innerHTML = q.displayOpts.map((opt, idx) => {
-        let classes = 'border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/50 hover:border-brand-400 dark:hover:border-brand-500 text-slate-800 dark:text-slate-100';
-        let letterClasses = 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700';
-
-        if (state.instantMode && isAnswered) {
-          if (opt.origIdx === q.ans) {
-            classes = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/25 text-emerald-900 dark:text-emerald-100';
-            letterClasses = 'bg-emerald-500 text-white border-emerald-500';
-          } else if (opt.origIdx === userAns) {
-            classes = 'border-rose-500 bg-rose-50 dark:bg-rose-900/25 text-rose-900 dark:text-rose-100';
-            letterClasses = 'bg-rose-500 text-white border-rose-500';
-          } else {
-            classes = 'border-slate-200 dark:border-slate-800 bg-slate-50/30 dark:bg-slate-800/20 text-slate-400 dark:text-slate-500 opacity-75';
-          }
-        } else if (!state.instantMode && userAns === opt.origIdx) {
-          classes = 'border-brand-600 bg-brand-50 dark:bg-brand-900/30 text-brand-900 dark:text-brand-100 ring-1 ring-brand-500';
-          letterClasses = 'bg-brand-600 text-white border-brand-600';
-        }
-
-        const disabledAttr = (state.instantMode && isAnswered) ? 'disabled' : '';
-        return `
-          <button onclick="selectOption(${opt.origIdx})" ${disabledAttr}
-            class="w-full text-right p-3.5 sm:p-4 rounded-xl border-2 transition-all flex items-center gap-3.5 ${classes} ${disabledAttr ? 'cursor-default' : 'cursor-pointer active:scale-[0.99]'}">
-            <span class="w-8 h-8 rounded-lg border shrink-0 flex items-center justify-center font-bold text-sm ${letterClasses}">
-              ${ARABIC_LETTERS[idx]}
-            </span>
-            <span class="font-semibold text-sm sm:text-base leading-snug">${opt.text}</span>
-          </button>
-        `;
-      }).join('');
-
-      // Note box
-      const noteBox = document.getElementById('q-note-box');
-      if (q.note) {
-        document.getElementById('q-note-text').textContent = q.note;
-        noteBox.classList.remove('hidden');
-      } else {
-        noteBox.classList.add('hidden');
-      }
-
-      // Feedback box
-      const fb = document.getElementById('q-feedback');
-      const fbText = document.getElementById('q-feedback-text');
-      if (state.instantMode && isAnswered) {
-        const isCorrect = userAns === q.ans;
-        fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-800', 'dark:bg-emerald-900/25', 'dark:border-emerald-800', 'dark:text-emerald-300', 'bg-rose-50', 'border-rose-300', 'text-rose-800', 'dark:bg-rose-900/25', 'dark:border-rose-800', 'dark:text-rose-300');
-        if (isCorrect) {
-          fb.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-800', 'dark:bg-emerald-900/25', 'dark:border-emerald-800', 'dark:text-emerald-300');
-          fbText.innerHTML = '✅ إجابة صحيحة! أحسنت';
-        } else {
-          fb.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-800', 'dark:bg-rose-900/25', 'dark:border-rose-800', 'dark:text-rose-300');
-          fbText.innerHTML = `❌ إجابة خاطئة — الصحيح: <span class="underline">${q.opts[q.ans]}</span>`;
-        }
-      } else {
-        fb.classList.add('hidden');
-      }
-
-      document.getElementById('btn-prev').disabled = state.currentIndex === 0;
-      const btnNext = document.getElementById('btn-next');
-      if (state.currentIndex === total - 1) {
-        btnNext.innerHTML = 'إنهاء الامتحان';
-        btnNext.onclick = finishExam;
-      } else {
-        btnNext.innerHTML = `التالي <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>`;
-        btnNext.onclick = nextQuestion;
-      }
-    }
-
-    function selectOption(origIdx) {
-      state.answers[state.currentIndex] = origIdx;
-      renderQuestion();
-      renderGrids();
-    }
-
-    function prevQuestion() {
-      if (state.currentIndex > 0) {
-        state.currentIndex--;
-        renderQuestion();
-        renderGrids();
-      }
-    }
-
-    function nextQuestion() {
-      if (state.currentIndex < state.examQuestions.length - 1) {
-        state.currentIndex++;
-        renderQuestion();
-        renderGrids();
-      }
-    }
-
-    function jumpToQuestion(idx) {
-      state.currentIndex = idx;
-      renderQuestion();
-      renderGrids();
-      document.getElementById('mobile-grid-modal').classList.add('hidden');
-    }
-
-    function renderGrids() {
-      const html = state.examQuestions.map((q, idx) => {
-        const userAns = state.answers[idx];
-        const isCurrent = idx === state.currentIndex;
-        let style = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-transparent';
-
-        if (userAns !== undefined) {
-          if (state.instantMode) {
-            style = userAns === q.ans
-              ? 'bg-emerald-500 text-white border-emerald-500'
-              : 'bg-rose-500 text-white border-rose-500';
-          } else {
-            style = 'bg-brand-600 text-white border-brand-600';
-          }
-        }
-        if (isCurrent) {
-          style += ' ring-2 ring-offset-2 ring-brand-500 dark:ring-offset-slate-900';
-        }
-        return `<button onclick="jumpToQuestion(${idx})" class="h-9 rounded-lg text-xs font-bold border transition-all ${style}">${idx + 1}</button>`;
-      }).join('');
-
-      document.getElementById('question-grid').innerHTML = html;
-      document.getElementById('mobile-question-grid').innerHTML = html;
-    }
-
-    function toggleGridDrawer() {
-      document.getElementById('mobile-grid-modal').classList.toggle('hidden');
-    }
-
-    function openConfirmModal(title, msg, onOk) {
-      document.getElementById('confirm-title').textContent = title;
-      document.getElementById('confirm-msg').textContent = msg;
-      document.getElementById('confirm-ok-btn').onclick = () => {
-        closeConfirmModal();
-        onOk();
-      };
-      document.getElementById('confirm-modal').classList.remove('hidden');
-    }
-
-    function closeConfirmModal() {
-      document.getElementById('confirm-modal').classList.add('hidden');
-    }
-
-    function confirmExit() {
-      openConfirmModal('العودة للرئيسية', 'هل تريد مغادرة الامتحان الحالي؟ سيتم فقدان التقدم غير المحفوظ.', goHome);
-    }
-
-    function goHome() {
-      stopTimer();
-      updateBestScoreUI();
-      switchView('view-dashboard');
-    }
-
-    function finishExam() {
-      stopTimer();
-      const total = state.examQuestions.length;
-      let correct = 0, wrong = 0, unanswered = 0;
-      state.lastWrongQuestions = [];
-      const topicStats = {};
-
-      state.examQuestions.forEach((q, idx) => {
-        if (!topicStats[q.topic]) topicStats[q.topic] = { total: 0, correct: 0 };
-        topicStats[q.topic].total++;
-
-        const ua = state.answers[idx];
-        if (ua === undefined) {
-          unanswered++;
-          state.lastWrongQuestions.push(QUESTIONS.find(item => item.id === q.id));
-        } else if (ua === q.ans) {
-          correct++;
-          topicStats[q.topic].correct++;
-        } else {
-          wrong++;
-          state.lastWrongQuestions.push(QUESTIONS.find(item => item.id === q.id));
-        }
-      });
-
-      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
-      const prevBest = Number(localStorage.getItem(STORAGE_BEST) || 0);
-      if (pct > prevBest) {
-        localStorage.setItem(STORAGE_BEST, pct);
-      }
-
-      document.getElementById('result-percent').textContent = `${pct}%`;
-      document.getElementById('res-correct').textContent = correct;
-      document.getElementById('res-wrong').textContent = wrong;
-      document.getElementById('res-unanswered').textContent = unanswered;
-
-      const gradeEl = document.getElementById('result-grade-label');
-      const circle = document.getElementById('result-circle');
-      circle.setAttribute('stroke-dasharray', `${pct}, 100`);
-
-      if (pct >= 85) {
-        gradeEl.textContent = 'ممتاز 🌟';
-        circle.setAttribute('class', 'circle stroke-emerald-500');
-      } else if (pct >= 70) {
-        gradeEl.textContent = 'جيد جدًا 👍';
-        circle.setAttribute('class', 'circle stroke-brand-600');
-      } else if (pct >= 50) {
-        gradeEl.textContent = 'مقبول 💪';
-        circle.setAttribute('class', 'circle stroke-amber-500');
-      } else {
-        gradeEl.textContent = 'تحتاج مراجعة 📚';
-        circle.setAttribute('class', 'circle stroke-rose-500');
-      }
-
-      const m = String(Math.floor(state.timerSeconds / 60)).padStart(2, '0');
-      const s = String(state.timerSeconds % 60).padStart(2, '0');
-      document.getElementById('result-subtitle').textContent = `${state.examTitle} — الوقت المستغرق: ${m}:${s}`;
-
-      // Topic Breakdown UI
-      const bd = document.getElementById('topic-breakdown');
-      bd.innerHTML = Object.entries(topicStats).map(([tid, st]) => {
-        const t = TOPICS.find(item => item.id === tid);
-        const tp = Math.round((st.correct / st.total) * 100);
-        const barColor = tp >= 80 ? 'bg-emerald-500' : tp >= 50 ? 'bg-brand-600' : 'bg-rose-500';
-        return `
-          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70 space-y-2">
-            <div class="flex items-center justify-between text-xs font-bold">
-              <span class="text-slate-800 dark:text-slate-100">${t.icon} ${t.title}</span>
-              <span class="text-slate-600 dark:text-slate-300">${st.correct}/${st.total}</span>
+      grid.innerHTML = filtered.map(item => `
+        <article class="rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-blue-700 text-white text-xs font-extrabold flex items-center justify-center">${item.id}</span>
+                <h3 class="font-extrabold text-base">${item.title}</h3>
+              </div>
+              <div class="flex items-center gap-1.5">
+                ${item.important ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 dark:bg-amber-900/50 dark:text-amber-200">هام جدًا</span>' : ''}
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800">${item.type}</span>
+              </div>
             </div>
-            <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
-              <div class="h-full ${barColor} rounded-full" style="width:${tp}%"></div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 flex flex-wrap gap-3 mb-3">
+              <span>📅 ${item.date}</span>
+              <span>📍 ${item.location}</span>
             </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700 epigraphy-text text-sm leading-relaxed mb-3">
+              ${item.greek}
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300"><strong>المفردات:</strong> ${item.vocab}</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${item.notes}</p>
           </div>
-        `;
-      }).join('');
-
-      const retryBtn = document.getElementById('btn-retry-wrong');
-      if (state.lastWrongQuestions.length > 0) {
-        retryBtn.classList.remove('hidden');
-        retryBtn.textContent = `إعادة الأسئلة الخاطئة فقط (${state.lastWrongQuestions.length})`;
-      } else {
-        retryBtn.classList.add('hidden');
-      }
-
-      switchView('view-results');
-      filterReview('all');
+          <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+            <button onclick="jumpToInsQuestions(${item.id})" type="button" class="text-xs font-bold text-blue-700 dark:text-blue-400 hover:underline">
+              اختبر نفسك في أسئلة هذا النقش ←
+            </button>
+          </div>
+        </article>
+      `).join("") || '<div class="col-span-full text-center py-10 text-slate-500">لا توجد نقوش مطابقة للبحث.</div>';
     }
 
-    function retryWrongAnswers() {
-      if (state.lastWrongQuestions.length > 0) {
-        startExam('custom', null, state.lastWrongQuestions);
-      }
+    function jumpToInsQuestions(insId) {
+      document.querySelector('[data-tab="exam"]').click();
+      state.sectionFilter = "part1";
+      state.reviewWrongOnly = false;
+      document.getElementById("examSectionFilter").value = "part1";
+      renderQuestions(insId);
+      showToast(`عرض أسئلة النقش رقم (${insId})`);
     }
 
-    function filterReview(mode) {
-      ['all', 'wrong', 'correct'].forEach(m => {
-        const btn = document.getElementById(`filter-${m}`);
-        btn.className = m === mode
-          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-600 text-white transition-colors'
-          : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors';
+    document.querySelectorAll(".ins-filter").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".ins-filter").forEach(b => b.classList.remove("ring-2", "ring-blue-600"));
+        btn.classList.add("ring-2", "ring-blue-600");
+        insFilter = btn.dataset.filter;
+        renderInscriptions();
       });
+    });
 
-      const list = document.getElementById('review-list');
-      const items = state.examQuestions.map((q, idx) => {
-        const ua = state.answers[idx];
-        const isCorrect = ua === q.ans;
-        return { q, idx, ua, isCorrect };
-      }).filter(item => {
-        if (mode === 'correct') return item.isCorrect;
-        if (mode === 'wrong') return !item.isCorrect;
-        return true;
-      });
+    document.getElementById("insSearch").addEventListener("input", e => {
+      insQuery = e.target.value;
+      renderInscriptions();
+    });
 
-      if (items.length === 0) {
-        list.innerHTML = `<div class="p-8 text-center rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-sm font-semibold">لا توجد أسئلة في هذا التصنيف.</div>`;
+    // ==================== RENDER EXAM ====================
+    function updateStats() {
+      const total = QUESTIONS_DATA.length;
+      const entries = Object.values(state.answers);
+      const answered = entries.length;
+      const correct = entries.filter(v => v.isCorrect).length;
+      const wrong = answered - correct;
+      const pct = answered ? Math.round((correct / answered) * 100) : 0;
+
+      document.getElementById("statAnswered").textContent = `${answered} / ${total}`;
+      document.getElementById("statCorrect").textContent = correct;
+      document.getElementById("statWrong").textContent = wrong;
+      document.getElementById("statPercent").textContent = `${pct}%`;
+      localStorage.setItem("epigraphy_answers", JSON.stringify(state.answers));
+    }
+
+    function renderQuestions(highlightInsId = null) {
+      const container = document.getElementById("questionsContainer");
+      const mapById = Object.fromEntries(QUESTIONS_DATA.map(q => [q.id, q]));
+      let list = state.order.map(id => mapById[id]).filter(Boolean);
+
+      if (state.sectionFilter !== "all") {
+        list = list.filter(q => q.section === state.sectionFilter);
+      }
+      if (highlightInsId) {
+        list = list.filter(q => q.ins === highlightInsId);
+      }
+      if (state.reviewWrongOnly) {
+        list = list.filter(q => state.answers[q.id] && !state.answers[q.id].isCorrect);
+      }
+
+      if (!list.length) {
+        container.innerHTML = `<div class="rounded-2xl p-8 text-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500">لا توجد أسئلة في هذا التصفية حاليًا.</div>`;
         return;
       }
 
-      list.innerHTML = items.map(({ q, ua, isCorrect }) => {
-        const borderClass = isCorrect ? 'border-emerald-200 dark:border-emerald-800/60' : 'border-rose-200 dark:border-rose-800/60';
-        const badge = isCorrect
-          ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">صحيحة</span>`
-          : `<span class="px-2.5 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 text-[11px] font-bold">${ua === undefined ? 'لم تُجب' : 'خاطئة'}</span>`;
-
+      container.innerHTML = list.map(q => {
+        const userAns = state.answers[q.id];
         return `
-          <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border ${borderClass} shadow-sm space-y-2.5">
+          <div class="rounded-2xl p-4 sm:p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="text-xs font-bold text-slate-400">${q.ref}</span>
-                ${badge}
-                ${q.important ? `<span class="px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 text-[10px] font-extrabold">🔥 هام جدًا</span>` : ''}
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300">${q.num}</span>
+              ${q.warn ? '<span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-900/50 text-amber-900 dark:text-amber-200">⚠️ تنبيه / خلاف في الملف</span>' : ''}
+            </div>
+            <p class="font-bold text-sm sm:text-base">${q.q}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              ${q.opts.map((opt, idx) => {
+                let cls = "border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800";
+                if (userAns) {
+                  if (idx === q.ans) cls = "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 font-bold";
+                  else if (idx === userAns.chosen) cls = "border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200";
+                }
+                return `
+                  <button onclick="selectAnswer('${q.id}', ${idx})" type="button" class="text-right px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition ${cls}">
+                    ${["أ) ", "ب) ", "ج) "][idx] || ""}${opt}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+            ${userAns ? `
+              <div class="p-3 rounded-xl text-xs sm:text-sm ${userAns.isCorrect ? "bg-emerald-50/80 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-200" : "bg-rose-50/80 dark:bg-rose-950/30 text-rose-900 dark:text-rose-200"}">
+                <strong>${userAns.isCorrect ? "✓ إجابة صحيحة:" : "✕ إجابة غير صحيحة:"}</strong> ${q.exp}
+                ${q.warn ? `<div class="mt-1 text-amber-800 dark:text-amber-300 font-semibold">${q.warn}</div>` : ""}
               </div>
-              ${q.insc ? `<span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">${q.insc}</span>` : ''}
-            </div>
-            <div class="font-bold text-sm sm:text-base text-slate-900 dark:text-white leading-relaxed">${q.q}</div>
-            <div class="text-xs sm:text-sm space-y-1 pt-1">
-              <div class="text-emerald-700 dark:text-emerald-400 font-semibold">✅ الإجابة الصحيحة: ${q.opts[q.ans]}</div>
-              ${(!isCorrect && ua !== undefined) ? `<div class="text-rose-600 dark:text-rose-400 font-semibold">❌ إجابتك: ${q.opts[ua]}</div>` : ''}
-            </div>
-            ${q.note ? `<div class="text-xs p-2.5 rounded-lg bg-amber-50 dark:bg-amber-900/20 text-amber-800 dark:text-amber-200 border border-amber-200 dark:border-amber-800/50">⚠️ ${q.note}</div>` : ''}
+            ` : ""}
           </div>
         `;
-      }).join('');
+      }).join("");
     }
 
-    init();
+    function selectAnswer(qId, idx) {
+      const q = QUESTIONS_DATA.find(item => item.id === qId);
+      if (!q) return;
+      state.answers[qId] = { chosen: idx, isCorrect: idx === q.ans };
+      updateStats();
+      renderQuestions();
+    }
+
+    document.getElementById("examSectionFilter").addEventListener("change", e => {
+      state.sectionFilter = e.target.value;
+      state.reviewWrongOnly = false;
+      renderQuestions();
+    });
+
+    document.getElementById("shuffleBtn").addEventListener("click", () => {
+      for (let i = state.order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.order[i], state.order[j]] = [state.order[j], state.order[i]];
+      }
+      renderQuestions();
+      showToast("تم خلط ترتيب الأسئلة");
+    });
+
+    document.getElementById("reviewWrongBtn").addEventListener("click", () => {
+      state.reviewWrongOnly = !state.reviewWrongOnly;
+      renderQuestions();
+      showToast(state.reviewWrongOnly ? "عرض الأسئلة الخاطئة فقط" : "عرض جميع الأسئلة");
+    });
+
+    document.getElementById("resetExamBtn").addEventListener("click", () => {
+      state.answers = {};
+      state.reviewWrongOnly = false;
+      state.sectionFilter = "all";
+      document.getElementById("examSectionFilter").value = "all";
+      updateStats();
+      renderQuestions();
+      showToast("تمت إعادة ضبط الاختبار");
+    });
+
+    // ==================== INIT ====================
+    applyTheme();
+    renderDashboard();
+    renderInscriptions();
+    updateStats();
+    renderQuestions();
   </script>
 </body>
 </html>
